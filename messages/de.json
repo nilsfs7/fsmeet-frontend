@@ -712,16 +712,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "Event Feedback",
-    "inputMessage": "Nachricht",
-    "inputMessagePlaceholder": "Jegliches Feedback zum Event ist willkommen!",
-    "btnSubmit": "Senden"
+    "inputRating": "Gesamtbewertung",
+    "inputMessage": "Kommentar (optional)",
+    "inputMessagePlaceholder": "Was lief gut? Was könnte besser sein?",
+    "btnSubmit": "Senden",
+    "toastRatingRequired": "Bitte wähle eine Sternebewertung aus.",
+    "toastAlreadyRated": "Du hast dieses Event bereits bewertet.",
+    "textNotFinished": "Feedback ist erst möglich, wenn das Event beendet ist.",
+    "textNotParticipant": "Nur registrierte Teilnehmer können dieses Event bewerten.",
+    "ratingStarLabel": "{count, plural, one {# Stern} other {# Sterne}}"
   },
   "/events/eventid/feedback/list": {
     "pageTitle": "Event-Feedback",
     "textNoFeedback": "Noch kein Feedback.",
-    "tableColDate": "Datum",
-    "tableColSender": "Absender",
-    "tableColMessage": "Nachricht"
+    "averageOutOf": "{average} von 5",
+    "ratingCount": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
+    "ratingStarLabel": "{count, plural, one {# Stern} other {# Sterne}}",
+    "distributionLabel": "Verteilung der Bewertungen",
+    "btnShowMore": "Mehr anzeigen",
+    "btnShowLess": "Weniger anzeigen"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Event nicht gefunden",

@@ -737,16 +737,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "इवेंट फीडबैक",
-    "inputMessage": "संदेश",
-    "inputMessagePlaceholder": "कोई भी फीडबैक अत्यंत सराहनीय है!",
-    "btnSubmit": "सबमिट करें"
+    "inputRating": "कुल रेटिंग",
+    "inputMessage": "टिप्पणी (वैकल्पिक)",
+    "inputMessagePlaceholder": "क्या अच्छा रहा? क्या बेहतर हो सकता था?",
+    "btnSubmit": "सबमिट करें",
+    "toastRatingRequired": "कृपया स्टार रेटिंग चुनें।",
+    "toastAlreadyRated": "आप इस इवेंट को पहले ही रेटिंग दे चुके हैं।",
+    "textNotFinished": "इवेंट खत्म होने के बाद ही फीडबैक दिया जा सकता है।",
+    "textNotParticipant": "केवल पंजीकृत प्रतिभागी ही इस इवेंट को रेटिंग दे सकते हैं।",
+    "ratingStarLabel": "{count} स्टार"
   },
   "/events/eventid/feedback/list": {
     "pageTitle": "इवेंट फीडबैक",
     "textNoFeedback": "अभी तक कोई फीडबैक नहीं।",
-    "tableColDate": "तारीख",
-    "tableColSender": "भेजने वाला",
-    "tableColMessage": "संदेश"
+    "averageOutOf": "5 में से {average}",
+    "ratingCount": "{count} रेटिंग",
+    "ratingStarLabel": "{count} स्टार",
+    "distributionLabel": "रेटिंग का वितरण",
+    "btnShowMore": "और दिखाएँ",
+    "btnShowLess": "कम दिखाएँ"
   },
   "/events/eventid/not-found": {
     "textNotFound": "इवेंट नहीं मिला",
