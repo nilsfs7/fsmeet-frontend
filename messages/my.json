@@ -737,16 +737,23 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "Maklum Balas Acara",
-    "inputMessage": "Mesej",
-    "inputMessagePlaceholder": "Sebarang maklum balas amat dihargai!",
-    "btnSubmit": "Hantar"
+    "inputRating": "Penilaian keseluruhan",
+    "inputMessage": "Komen (pilihan)",
+    "inputMessagePlaceholder": "Apa yang berjalan baik? Apa yang boleh diperbaiki?",
+    "btnSubmit": "Hantar",
+    "toastRatingRequired": "Sila pilih penilaian bintang.",
+    "toastAlreadyRated": "Anda sudah menilai acara ini.",
+    "textNotFinished": "Maklum balas hanya boleh diberikan selepas acara tamat.",
+    "textNotParticipant": "Hanya peserta berdaftar boleh menilai acara ini.",
+    "ratingStarLabel": "{count} bintang"
   },
   "/events/eventid/feedback/list": {
     "pageTitle": "Maklum balas acara",
     "textNoFeedback": "Belum ada maklum balas.",
-    "tableColDate": "Tarikh",
-    "tableColSender": "Penghantar",
-    "tableColMessage": "Mesej"
+    "averageOutOf": "{average} daripada 5",
+    "ratingCount": "{count} penilaian",
+    "ratingStarLabel": "{count} bintang",
+    "distributionLabel": "Taburan penilaian"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Acara tidak ditemui",

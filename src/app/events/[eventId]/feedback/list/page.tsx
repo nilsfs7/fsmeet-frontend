@@ -6,7 +6,7 @@ import Navigation from '@/components/navigation';
 import PageTitle from '@/components/page-title';
 import { getTranslations } from 'next-intl/server';
 import { cn } from '@/lib/utils';
-import { getEvent, getEventFeedbacks } from '@/infrastructure/clients/event.client';
+import { getEvent, getEventFeedbackOverview } from '@/infrastructure/clients/event.client';
 import { auth } from '@/auth';
 import { AdministrativeUser } from '@/domain/enums/administrative-user';
 import { isEventAdminOrMaintainer } from '@/functions/is-event-admin-or-maintrainer';
@@ -25,7 +25,7 @@ export default async function EventFeedbackListPage(props: { params: Promise<{ e
     redirect(`${routeEvents}/${params.eventId}`);
   }
 
-  const feedbacks = await getEventFeedbacks(params.eventId, session);
+  const overview = await getEventFeedbackOverview(params.eventId, session);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -36,7 +36,7 @@ export default async function EventFeedbackListPage(props: { params: Promise<{ e
       <div className={cn('mt-2 min-h-0 flex-1 overflow-y-auto pb-6 scrollbar-none', constrainedContentClass)}>
         <div className="flex flex-col gap-3 text-sm">
           <div className="min-h-0 min-w-0 overflow-x-auto scrollbar-none">
-            <EventFeedbackList feedbacks={feedbacks} />
+            <EventFeedbackList overview={overview} />
           </div>
         </div>
       </div>

@@ -27,7 +27,8 @@ import { UpdatePaymentMethodSepaBodyDto } from './dtos/event/payment/update-paym
 import { UpdatePaymentMethodStripeBodyDto } from './dtos/event/payment/update-payment-method-stripe.body.dto';
 import { CreateEventResponseDto } from './dtos/event/create-event.response.dto';
 import { defaultHeaders } from './default-headers';
-import { ReadEventFeedbackResponseDto } from './dtos/event/read-event-feedback.response.dto';
+import { ReadEventFeedbackOverviewResponseDto } from './dtos/event/read-event-feedback.response.dto';
+import { CreateEventFeedbackBodyDto } from './dtos/event/create-event-feedback.body.dto';
 import { DeleteEventCommentBodyDto } from './dtos/event/delete-comment.body.dto';
 import { DeleteEventSubCommentBodyDto } from './dtos/event/delete-sub-comment.body.dto';
 import { TShirtSize } from '../../domain/enums/t-shirt-size';
@@ -554,12 +555,21 @@ export async function deleteSubComment(eventId: string, subCommentId: string, se
   }
 }
 
-export async function createEventFeedback(eventId: string, message: string, session: Session | null): Promise<void> {
+/** Error of a failed feedback submit; `status` is the HTTP status code of the backend response (409 = already rated). */
+export class EventFeedbackError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'EventFeedbackError';
+    this.status = status;
+  }
+}
+
+export async function createEventFeedback(eventId: string, rating: number, message: string | null, session: Session | null): Promise<void> {
   const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/events/${eventId}/feedback`;
 
-  const body = JSON.stringify({
-    message: message,
-  });
+  const body = JSON.stringify(new CreateEventFeedbackBodyDto(rating, message));
 
   const response = await fetch(url, {
     method: 'POST',
@@ -573,12 +583,12 @@ export async function createEventFeedback(eventId: string, message: string, sess
   if (response.ok) {
     console.info('Creating event feedback successful');
   } else {
-    const error = await response.json();
-    throw Error(error.message);
+    const error = await response.json().catch(() => ({}));
+    throw new EventFeedbackError(error.message, response.status);
   }
 }
 
-export async function getEventFeedbacks(eventId: string, session: Session | null): Promise<ReadEventFeedbackResponseDto[]> {
+export async function getEventFeedbackOverview(eventId: string, session: Session | null): Promise<ReadEventFeedbackOverviewResponseDto> {
   const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/events/${eventId}/feedback`;
 
   const response = await fetch(url, {

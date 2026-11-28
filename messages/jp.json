@@ -737,16 +737,23 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "イベントフィードバック",
-    "inputMessage": "メッセージ",
-    "inputMessagePlaceholder": "どんなフィードバックでも大歓迎です！",
-    "btnSubmit": "送信"
+    "inputRating": "総合評価",
+    "inputMessage": "コメント(任意)",
+    "inputMessagePlaceholder": "良かった点は?改善できる点は?",
+    "btnSubmit": "送信",
+    "toastRatingRequired": "星の評価を選択してください。",
+    "toastAlreadyRated": "このイベントはすでに評価済みです。",
+    "textNotFinished": "フィードバックはイベント終了後に送信できます。",
+    "textNotParticipant": "登録済みの参加者のみがこのイベントを評価できます。",
+    "ratingStarLabel": "星{count}つ"
   },
   "/events/eventid/feedback/list": {
     "pageTitle": "イベントのフィードバック",
     "textNoFeedback": "まだフィードバックはありません。",
-    "tableColDate": "日付",
-    "tableColSender": "送信者",
-    "tableColMessage": "メッセージ"
+    "averageOutOf": "5点満点中 {average}",
+    "ratingCount": "{count}件の評価",
+    "ratingStarLabel": "星{count}つ",
+    "distributionLabel": "評価の分布"
   },
   "/events/eventid/not-found": {
     "textNotFound": "イベントが見つかりませんでした",
