@@ -753,7 +753,9 @@
     "averageOutOf": "{average} من 5",
     "ratingCount": "{count} تقييم",
     "ratingStarLabel": "{count} نجوم",
-    "distributionLabel": "توزيع التقييمات"
+    "distributionLabel": "توزيع التقييمات",
+    "btnShowMore": "عرض المزيد",
+    "btnShowLess": "عرض أقل"
   },
   "/events/eventid/not-found": {
     "textNotFound": "لم يتم العثور على الفعالية",

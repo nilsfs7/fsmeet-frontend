@@ -7,6 +7,9 @@ import { StarRating } from '@/components/common/star-rating';
 import { ReadEventFeedbackOverviewResponseDto, ReadEventFeedbackResponseDto } from '@/infrastructure/clients/dtos/event/read-event-feedback.response.dto';
 import { isValidDate, toDate } from '@/lib/date';
 import { toIntlLocale } from '@/lib/format-date';
+import { routeUsers } from '@/domain/constants/routes';
+import Link from 'next/link';
+import { EventFeedbackMessage } from './event-feedback-message';
 import EventFeedbackSummary from './event-feedback-summary';
 
 interface EventFeedbackListProps {
@@ -48,11 +51,15 @@ const EventFeedbackList = ({ overview }: EventFeedbackListProps) => {
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <div className="flex min-w-0 items-center gap-2">
                 <StarRating value={feedback.rating} starClassName="h-4 w-4" label={t('ratingStarLabel', { count: feedback.rating })} />
-                {feedback.user?.username && <span className="min-w-0 truncate text-sm font-medium text-foreground">{feedback.user.username}</span>}
+                {feedback.user?.username && (
+                  <Link href={`${routeUsers}/${encodeURIComponent(feedback.user.username)}`} className="min-w-0 truncate text-sm font-medium text-brand-strong underline-offset-2 hover:underline">
+                    {feedback.user.username}
+                  </Link>
+                )}
               </div>
               <span className="text-xs text-muted-foreground">{formatCreatedAt(feedback.createdAt)}</span>
             </div>
-            {feedback.message && <p className="whitespace-pre-wrap break-words text-sm text-foreground">{feedback.message}</p>}
+            {feedback.message && <EventFeedbackMessage message={feedback.message} />}
           </li>
         ))}
       </ul>

@@ -753,7 +753,9 @@
     "averageOutOf": "{average} out of 5",
     "ratingCount": "{count, plural, one {# rating} other {# ratings}}",
     "ratingStarLabel": "{count, plural, one {# star} other {# stars}}",
-    "distributionLabel": "Distribution of ratings"
+    "distributionLabel": "Distribution of ratings",
+    "btnShowMore": "Show more",
+    "btnShowLess": "Show less"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Event not found",

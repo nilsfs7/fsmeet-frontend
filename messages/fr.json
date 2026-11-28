@@ -728,7 +728,9 @@
     "averageOutOf": "{average} sur 5",
     "ratingCount": "{count, plural, one {# note} other {# notes}}",
     "ratingStarLabel": "{count, plural, one {# étoile} other {# étoiles}}",
-    "distributionLabel": "Répartition des notes"
+    "distributionLabel": "Répartition des notes",
+    "btnShowMore": "Afficher plus",
+    "btnShowLess": "Afficher moins"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Événement introuvable",

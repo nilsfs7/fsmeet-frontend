@@ -753,7 +753,9 @@
     "averageOutOf": "5点満点中 {average}",
     "ratingCount": "{count}件の評価",
     "ratingStarLabel": "星{count}つ",
-    "distributionLabel": "評価の分布"
+    "distributionLabel": "評価の分布",
+    "btnShowMore": "もっと見る",
+    "btnShowLess": "閉じる"
   },
   "/events/eventid/not-found": {
     "textNotFound": "イベントが見つかりませんでした",

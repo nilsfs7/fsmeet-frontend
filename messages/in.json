@@ -753,7 +753,9 @@
     "averageOutOf": "5 में से {average}",
     "ratingCount": "{count} रेटिंग",
     "ratingStarLabel": "{count} स्टार",
-    "distributionLabel": "रेटिंग का वितरण"
+    "distributionLabel": "रेटिंग का वितरण",
+    "btnShowMore": "और दिखाएँ",
+    "btnShowLess": "कम दिखाएँ"
   },
   "/events/eventid/not-found": {
     "textNotFound": "इवेंट नहीं मिला",

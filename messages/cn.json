@@ -753,7 +753,9 @@
     "averageOutOf": "{average} / 5",
     "ratingCount": "{count} 条评分",
     "ratingStarLabel": "{count} 星",
-    "distributionLabel": "评分分布"
+    "distributionLabel": "评分分布",
+    "btnShowMore": "显示更多",
+    "btnShowLess": "收起"
   },
   "/events/eventid/not-found": {
     "textNotFound": "未找到活动",

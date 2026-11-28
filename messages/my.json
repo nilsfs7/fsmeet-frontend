@@ -753,7 +753,9 @@
     "averageOutOf": "{average} daripada 5",
     "ratingCount": "{count} penilaian",
     "ratingStarLabel": "{count} bintang",
-    "distributionLabel": "Taburan penilaian"
+    "distributionLabel": "Taburan penilaian",
+    "btnShowMore": "Tunjuk lagi",
+    "btnShowLess": "Tunjuk kurang"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Acara tidak ditemui",
