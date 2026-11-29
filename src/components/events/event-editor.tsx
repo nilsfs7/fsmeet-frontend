@@ -815,121 +815,127 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
             />
           )}
 
-          <p className="min-w-0 text-sm font-medium text-foreground/90">{`${t('lblFreeMethods')}:`}</p>
+          <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-muted/20 p-3 sm:p-4">
+            <p className="min-w-0 text-sm font-semibold leading-tight text-foreground">{t('lblProfessionalMethods')}</p>
 
-          <CheckBox
-            id={'paymentMethodCashEnabled'}
-            label={`- ${t('chbCashAccept')}`}
-            labelTooltip={t('tooltipCashAccept')}
-            value={paymentMethodCashEnabled}
-            onChange={() => {
-              setPaymentMethodCashEnabled(!paymentMethodCashEnabled);
+            {!eventAdmin?.stripeAccountId && (
+              <FieldRow label={t('textCreateStripeAccount')}>
+                <Button asChild variant="action" className={cn(ctaActionButtonClassName, 'w-full sm:w-auto sm:justify-self-end')}>
+                  <Link href={`${routeAccount}/?tab=account`} target="_blank">
+                    {t(`btnCreateStripeAccount`)}
+                  </Link>
+                </Button>
+              </FieldRow>
+            )}
 
-              if (!paymentMethodCashEnabled === true) {
-                disableStripe();
-              }
-            }}
-          />
-
-          <CheckBox
-            id={'paymentMethodSepaEnabled'}
-            label={`- ${t('chbBankSepaAccept')}`}
-            labelTooltip={t('tooltipBankSepaAccept')}
-            value={paymentMethodSepaEnabled}
-            onChange={() => {
-              setPaymentMethodSepaEnabled(!paymentMethodSepaEnabled);
-
-              if (!paymentMethodSepaEnabled === true) {
-                disableStripe();
-              }
-            }}
-          />
-
-          {paymentMethodSepaEnabled && (
-            <>
-              <TextInput
-                id={'paymentMethodSepaBank'}
-                label={t('inputBankSepaBank')}
-                placeholder="DKB"
-                value={paymentMethodSepaBank}
-                onChange={e => {
-                  setPaymentMethodSepaBank(e.currentTarget.value);
-                }}
-              />
-
-              <TextInput
-                id={'paymentMethodSepaRecipient'}
-                label={t('inputBankSepaRecipeint')}
-                placeholder="DFFB e.V."
-                value={paymentMethodSepaRecipient}
-                onChange={e => {
-                  setPaymentMethodSepaRecipient(e.currentTarget.value);
-                }}
-              />
-
-              <TextInput
-                id={'paymentMethodSepaIban'}
-                label={t('inputBankSepaIban')}
-                placeholder="DE01 2345 0000 6789 8765 43"
-                value={paymentMethodSepaIban}
-                onChange={e => {
-                  setPaymentMethodSepaIban(e.currentTarget.value);
-                }}
-              />
-
-              <TextInput
-                id={'paymentMethodSepaReference'}
-                label={t('inputBankSepaReference')}
-                placeholder="superball-2023"
-                value={paymentMethodSepaReference}
-                onChange={e => {
-                  setPaymentMethodSepaReference(e.currentTarget.value);
-                }}
-              />
-            </>
-          )}
-
-          <p className="min-w-0 text-sm font-medium text-foreground/90">{`${t('lblProfessionalMethods')}:`}</p>
-
-          {!eventAdmin?.stripeAccountId && (
-            <FieldRow label={t('textCreateStripeAccount')}>
-              <Button asChild variant="action" className={cn(ctaActionButtonClassName, 'w-full sm:w-auto sm:justify-self-end')}>
-                <Link href={`${routeAccount}/?tab=account`} target="_blank">
-                  {t(`btnCreateStripeAccount`)}
-                </Link>
-              </Button>
-            </FieldRow>
-          )}
-
-          <CheckBox
-            id={'paymentMethodStripeEnabled'}
-            label={`- ${t('chbStripeAccept')}`}
-            labelTooltip={t('tooltipStripeAccept')}
-            value={paymentMethodStripeEnabled}
-            disabled={!eventAdmin?.stripeAccountId}
-            onChange={() => {
-              setPaymentMethodStripeEnabled(!paymentMethodStripeEnabled);
-
-              if (!paymentMethodStripeEnabled === true) {
-                setPaymentMethodCashEnabled(false);
-                setPaymentMethodSepaEnabled(false);
-              } else {
-                disableStripe();
-              }
-            }}
-          />
-
-          {paymentMethodStripeEnabled && (
             <CheckBox
-              id={'paymentMethodStripeCoverProviderFeeEnabled'}
-              label={`${t('chbStripeCoverProviderFee')}`}
-              labelTooltip={t('tooltipStripeCoverProviderFee')}
-              value={paymentMethodStripeCoverProviderFee}
+              id={'paymentMethodStripeEnabled'}
+              label={t('chbStripeAccept')}
+              labelTooltip={t('tooltipStripeAccept')}
+              value={paymentMethodStripeEnabled}
+              disabled={!eventAdmin?.stripeAccountId}
               onChange={() => {
-                setPaymentMethodStripeCoverProviderFee(!paymentMethodStripeCoverProviderFee);
+                setPaymentMethodStripeEnabled(!paymentMethodStripeEnabled);
+
+                if (!paymentMethodStripeEnabled === true) {
+                  setPaymentMethodCashEnabled(false);
+                  setPaymentMethodSepaEnabled(false);
+                } else {
+                  disableStripe();
+                }
               }}
             />
-          )}
+
+            {paymentMethodStripeEnabled && (
+              <div className="ms-1 flex min-w-0 flex-col gap-3 border-l-2 border-border/70 pl-3">
+                <CheckBox
+                  id={'paymentMethodStripeCoverProviderFeeEnabled'}
+                  label={t('chbStripeCoverProviderFee')}
+                  labelTooltip={t('tooltipStripeCoverProviderFee')}
+                  value={paymentMethodStripeCoverProviderFee}
+                  onChange={() => {
+                    setPaymentMethodStripeCoverProviderFee(!paymentMethodStripeCoverProviderFee);
+                  }}
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-muted/20 p-3 sm:p-4">
+            <p className="min-w-0 text-sm font-semibold leading-tight text-foreground">{t('lblFreeMethods')}</p>
+
+            <CheckBox
+              id={'paymentMethodCashEnabled'}
+              label={t('chbCashAccept')}
+              labelTooltip={t('tooltipCashAccept')}
+              value={paymentMethodCashEnabled}
+              onChange={() => {
+                setPaymentMethodCashEnabled(!paymentMethodCashEnabled);
+
+                if (!paymentMethodCashEnabled === true) {
+                  disableStripe();
+                }
+              }}
+            />
+
+            <CheckBox
+              id={'paymentMethodSepaEnabled'}
+              label={t('chbBankSepaAccept')}
+              labelTooltip={t('tooltipBankSepaAccept')}
+              value={paymentMethodSepaEnabled}
+              onChange={() => {
+                setPaymentMethodSepaEnabled(!paymentMethodSepaEnabled);
+
+                if (!paymentMethodSepaEnabled === true) {
+                  disableStripe();
+                }
+              }}
+            />
+
+            {paymentMethodSepaEnabled && (
+              <div className="ms-1 flex min-w-0 flex-col gap-3 border-l-2 border-border/70 pl-3">
+                <TextInput
+                  id={'paymentMethodSepaBank'}
+                  label={t('inputBankSepaBank')}
+                  placeholder="DKB"
+                  value={paymentMethodSepaBank}
+                  onChange={e => {
+                    setPaymentMethodSepaBank(e.currentTarget.value);
+                  }}
+                />
+
+                <TextInput
+                  id={'paymentMethodSepaRecipient'}
+                  label={t('inputBankSepaRecipeint')}
+                  placeholder="DFFB e.V."
+                  value={paymentMethodSepaRecipient}
+                  onChange={e => {
+                    setPaymentMethodSepaRecipient(e.currentTarget.value);
+                  }}
+                />
+
+                <TextInput
+                  id={'paymentMethodSepaIban'}
+                  label={t('inputBankSepaIban')}
+                  placeholder="DE01 2345 0000 6789 8765 43"
+                  value={paymentMethodSepaIban}
+                  onChange={e => {
+                    setPaymentMethodSepaIban(e.currentTarget.value);
+                  }}
+                />
+
+                <TextInput
+                  id={'paymentMethodSepaReference'}
+                  label={t('inputBankSepaReference')}
+                  placeholder="superball-2023"
+                  value={paymentMethodSepaReference}
+                  onChange={e => {
+                    setPaymentMethodSepaReference(e.currentTarget.value);
+                  }}
+                />
+              </div>
+            )}
+          </div>
         </>
       )}
 
