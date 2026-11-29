@@ -34,9 +34,9 @@ export function FieldLabel({
             aria-label={label}
             aria-expanded={open}
             className={cn(
-              className,
               'w-fit max-w-full self-start justify-self-start text-left',
               'cursor-help underline decoration-dotted decoration-muted-foreground underline-offset-2',
+              className,
             )}
             onClick={e => {
               e.preventDefault();

@@ -42,6 +42,7 @@ import { UserVerificationState } from '../../domain/enums/user-verification-stat
 import { LicenseType } from '../../domain/enums/license-type';
 import { cn } from '@/lib/utils';
 import { IconPhotoUp } from '@tabler/icons-react';
+import { FieldLabel } from '../common/field-label';
 
 const EDITOR_CARD_CLASS = cn(
   'flex w-full max-w-2xl min-w-0 flex-col overflow-y-auto scrollbar-none',
@@ -63,10 +64,14 @@ function SectionHeader({ title, first = false }: { title: string; first?: boolea
   );
 }
 
-function FieldRow({ label, children }: { label: string; children: ReactNode }) {
+function FieldRow({ id, label, tooltip, children }: { id?: string; label: string; tooltip?: string; children: ReactNode }) {
   return (
     <div className={FIELD_ROW_CLASS}>
-      <div className={FIELD_LABEL_CLASS}>{label}</div>
+      {tooltip && id ? (
+        <FieldLabel id={id} label={label} tooltip={tooltip} className={FIELD_LABEL_CLASS} />
+      ) : (
+        <div className={FIELD_LABEL_CLASS}>{label}</div>
+      )}
       <div className={FIELD_CONTROL_CLASS}>{children}</div>
     </div>
   );
@@ -482,6 +487,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         <CheckBox
           id={'isWffaRanked'}
           label={t('chbIsWffaRanked')}
+          labelTooltip={t('tooltipIsWffaRanked')}
           value={isWffaRanked}
           disabled={!isEventAdmin(event, session)}
           onChange={() => {
@@ -648,6 +654,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         label={t('inputTrailerUrl')}
         placeholder="https://www.youtube.com/watch?v=JsPpmzMODQQ"
         value={trailerUrl || ''}
+        labelTooltip={t('tooltipTrailerUrl')}
         onChange={e => {
           setTrailerUrl(e.currentTarget.value || null);
         }}
@@ -658,6 +665,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         label={t('inputLivestreamUrl')}
         placeholder="https://www.youtube.com/watch?v=gwiE0fXnByg"
         value={livestreamUrl || ''}
+        labelTooltip={t('tooltipLivestreamUrl')}
         onChange={e => {
           setLivestreamUrl(e.currentTarget.value || null);
         }}
@@ -668,6 +676,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         label={t('inputMessengerInvitationUrl')}
         placeholder="https://chat.whatsapp.com/FcFFSq0ybgT4tsk48ZQoxJ"
         value={messengerInvitationUrl || ''}
+        labelTooltip={t('tooltipMessengerInvitationUrl')}
         onChange={e => {
           setMessengerInvitationUrl(e.currentTarget.value || null);
         }}
@@ -753,7 +762,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
 
       <SectionHeader title={t('sectionPayment')} />
 
-      <FieldRow label={t('cbPaymentCurrency')}>
+      <FieldRow id="paymentCurrency" label={t('cbPaymentCurrency')} tooltip={t('tooltipPaymentCurrency')}>
         <ComboBox
           menus={menuCurrencies}
           value={currency}
@@ -811,6 +820,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
           <CheckBox
             id={'paymentMethodCashEnabled'}
             label={`- ${t('chbCashAccept')}`}
+            labelTooltip={t('tooltipCashAccept')}
             value={paymentMethodCashEnabled}
             onChange={() => {
               setPaymentMethodCashEnabled(!paymentMethodCashEnabled);
@@ -824,6 +834,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
           <CheckBox
             id={'paymentMethodSepaEnabled'}
             label={`- ${t('chbBankSepaAccept')}`}
+            labelTooltip={t('tooltipBankSepaAccept')}
             value={paymentMethodSepaEnabled}
             onChange={() => {
               setPaymentMethodSepaEnabled(!paymentMethodSepaEnabled);
@@ -893,6 +904,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
           <CheckBox
             id={'paymentMethodStripeEnabled'}
             label={`- ${t('chbStripeAccept')}`}
+            labelTooltip={t('tooltipStripeAccept')}
             value={paymentMethodStripeEnabled}
             disabled={!eventAdmin?.stripeAccountId}
             onChange={() => {
@@ -911,6 +923,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
             <CheckBox
               id={'paymentMethodStripeCoverProviderFeeEnabled'}
               label={`${t('chbStripeCoverProviderFee')}`}
+              labelTooltip={t('tooltipStripeCoverProviderFee')}
               value={paymentMethodStripeCoverProviderFee}
               onChange={() => {
                 setPaymentMethodStripeCoverProviderFee(!paymentMethodStripeCoverProviderFee);
@@ -982,6 +995,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
       <CheckBox
         id={'showUserCountryFlag'}
         label={t('chbShowUserCountryFlag')}
+        labelTooltip={t('tooltipShowUserCountryFlag')}
         value={showUserCountryFlag}
         onChange={() => {
           setShowUserCountryFlag(!showUserCountryFlag);
@@ -1014,6 +1028,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
       <CheckBox
         id={'notifyOnRegistration'}
         label={t('chbNotifyOnRegistration')}
+        labelTooltip={t('tooltipNotifyOnRegistration')}
         value={notifyOnRegistration}
         onChange={() => {
           setNotifyOnRegistration(!notifyOnRegistration);
@@ -1022,6 +1037,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
       <CheckBox
         id={'allowComments'}
         label={t('chbAllowCommentsAndQuestions')}
+        labelTooltip={t('tooltipAllowComments')}
         value={allowComments}
         onChange={() => {
           setAllowComments(!allowComments);
@@ -1031,6 +1047,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         <CheckBox
           id={'notifyOnComment'}
           label={t('chbNotifyOnComment')}
+          labelTooltip={t('tooltipNotifyOnComment')}
           value={notifyOnComment}
           onChange={() => {
             setNotifyOnComment(!notifyOnComment);
