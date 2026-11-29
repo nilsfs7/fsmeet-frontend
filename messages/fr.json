@@ -312,6 +312,7 @@
     "adminPanelBtnManageAttachmentsToolTip": "Documents",
     "adminPanelBtnManageEventStateToolTip": "État de l'événement",
     "adminPanelBtnViewStatisticsToolTip": "Statistiques",
+    "adminPanelBtnViewFeedbackToolTip": "Voir les retours",
     "adminPanelBtnManageArenaScreenToolTip": "Écran Arène",
     "adminPanelBtnUpgradePro": "Licence Pro",
     "adminPanelBtnUpgradeProToolTip": "Comparer Free et Pro pour cet événement.",
@@ -711,9 +712,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "Retour d'éxpérience sur l'événement",
-    "inputMessage": "Message",
-    "inputMessagePlaceholder": "Tout retour d'expérience est grandement apprécié !",
-    "btnSubmit": "Soumettre"
+    "inputRating": "Note globale",
+    "inputMessage": "Commentaire (facultatif)",
+    "inputMessagePlaceholder": "Qu'est-ce qui s'est bien passé ? Qu'est-ce qui pourrait être amélioré ?",
+    "btnSubmit": "Soumettre",
+    "toastRatingRequired": "Veuillez sélectionner une note en étoiles.",
+    "toastAlreadyRated": "Vous avez déjà noté cet événement.",
+    "textNotFinished": "Les retours sont possibles une fois l'événement terminé.",
+    "textNotParticipant": "Seuls les participants inscrits peuvent noter cet événement.",
+    "ratingStarLabel": "{count, plural, one {# étoile} other {# étoiles}}"
+  },
+  "/events/eventid/feedback/list": {
+    "pageTitle": "Retours sur l'événement",
+    "textNoFeedback": "Aucun retour pour le moment.",
+    "averageOutOf": "{average} sur 5",
+    "ratingCount": "{count, plural, one {# note} other {# notes}}",
+    "ratingStarLabel": "{count, plural, one {# étoile} other {# étoiles}}",
+    "distributionLabel": "Répartition des notes",
+    "btnShowMore": "Afficher plus",
+    "btnShowLess": "Afficher moins"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Événement introuvable",

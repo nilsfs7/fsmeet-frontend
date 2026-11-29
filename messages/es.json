@@ -312,6 +312,7 @@
     "adminPanelBtnManageAttachmentsToolTip": "Documentos",
     "adminPanelBtnManageEventStateToolTip": "Estado del evento",
     "adminPanelBtnViewStatisticsToolTip": "Estadística",
+    "adminPanelBtnViewFeedbackToolTip": "Ver comentarios",
     "adminPanelBtnManageArenaScreenToolTip": "Pantalla Arena",
     "adminPanelBtnUpgradePro": "Licencia Pro",
     "adminPanelBtnUpgradeProToolTip": "Compara Free y Pro para este evento.",
@@ -711,9 +712,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "Comentarios sobre el evento",
-    "inputMessage": "Mensaje",
-    "inputMessagePlaceholder": "Cualquier comentario sobre el acto será bienvenido",
-    "btnSubmit": "Enviar"
+    "inputRating": "Valoración general",
+    "inputMessage": "Comentario (opcional)",
+    "inputMessagePlaceholder": "¿Qué salió bien? ¿Qué se podría mejorar?",
+    "btnSubmit": "Enviar",
+    "toastRatingRequired": "Selecciona una valoración de estrellas.",
+    "toastAlreadyRated": "Ya has valorado este evento.",
+    "textNotFinished": "Solo se puede dar opinión cuando el evento haya terminado.",
+    "textNotParticipant": "Solo los participantes registrados pueden valorar este evento.",
+    "ratingStarLabel": "{count, plural, one {# estrella} other {# estrellas}}"
+  },
+  "/events/eventid/feedback/list": {
+    "pageTitle": "Comentarios sobre el evento",
+    "textNoFeedback": "Todavía no hay comentarios.",
+    "averageOutOf": "{average} de 5",
+    "ratingCount": "{count, plural, one {# valoración} other {# valoraciones}}",
+    "ratingStarLabel": "{count, plural, one {# estrella} other {# estrellas}}",
+    "distributionLabel": "Distribución de las valoraciones",
+    "btnShowMore": "Mostrar más",
+    "btnShowLess": "Mostrar menos"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Evento no encontrado",

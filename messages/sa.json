@@ -337,6 +337,7 @@
     "adminPanelBtnManageAttachmentsToolTip": "المستندات",
     "adminPanelBtnManageEventStateToolTip": "حالة الفعالية",
     "adminPanelBtnViewStatisticsToolTip": "الإحصائيات",
+    "adminPanelBtnViewFeedbackToolTip": "عرض الملاحظات",
     "adminPanelBtnManageArenaScreenToolTip": "شاشة الأرينا",
     "adminPanelBtnUpgradePro": "ترقية Pro",
     "adminPanelBtnUpgradeProToolTip": "قارن بين الإصدار المجاني وPro لهذا الحدث.",
@@ -736,9 +737,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "ملاحظات الفعالية",
-    "inputMessage": "رسالة",
-    "inputMessagePlaceholder": "أي ملاحظات محل تقدير كبير!",
-    "btnSubmit": "إرسال"
+    "inputRating": "التقييم العام",
+    "inputMessage": "تعليق (اختياري)",
+    "inputMessagePlaceholder": "ما الذي سار بشكل جيد؟ وما الذي يمكن تحسينه؟",
+    "btnSubmit": "إرسال",
+    "toastRatingRequired": "يرجى اختيار تقييم بالنجوم.",
+    "toastAlreadyRated": "لقد قمت بتقييم هذه الفعالية بالفعل.",
+    "textNotFinished": "يمكن إرسال الملاحظات بعد انتهاء الفعالية.",
+    "textNotParticipant": "يمكن للمشاركين المسجلين فقط تقييم هذه الفعالية.",
+    "ratingStarLabel": "{count} نجوم"
+  },
+  "/events/eventid/feedback/list": {
+    "pageTitle": "ملاحظات الفعالية",
+    "textNoFeedback": "لا توجد ملاحظات بعد.",
+    "averageOutOf": "{average} من 5",
+    "ratingCount": "{count} تقييم",
+    "ratingStarLabel": "{count} نجوم",
+    "distributionLabel": "توزيع التقييمات",
+    "btnShowMore": "عرض المزيد",
+    "btnShowLess": "عرض أقل"
   },
   "/events/eventid/not-found": {
     "textNotFound": "لم يتم العثور على الفعالية",

@@ -337,6 +337,7 @@
     "adminPanelBtnManageAttachmentsToolTip": "Documents",
     "adminPanelBtnManageEventStateToolTip": "Event state",
     "adminPanelBtnViewStatisticsToolTip": "Statistics",
+    "adminPanelBtnViewFeedbackToolTip": "View feedback",
     "adminPanelBtnManageArenaScreenToolTip": "Arena screen",
     "adminPanelBtnUpgradePro": "Upgrade to Pro",
     "adminPanelBtnUpgradeProToolTip": "Compare Free and Pro for this event.",
@@ -736,9 +737,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "Event Feedback",
-    "inputMessage": "Message",
-    "inputMessagePlaceholder": "Any feedback is highly appreciated!",
-    "btnSubmit": "Submit"
+    "inputRating": "Overall rating",
+    "inputMessage": "Comment (optional)",
+    "inputMessagePlaceholder": "What went well? What could be improved?",
+    "btnSubmit": "Submit",
+    "toastRatingRequired": "Please select a star rating.",
+    "toastAlreadyRated": "You have already rated this event.",
+    "textNotFinished": "Feedback can be given once the event has ended.",
+    "textNotParticipant": "Only registered participants can rate this event.",
+    "ratingStarLabel": "{count, plural, one {# star} other {# stars}}"
+  },
+  "/events/eventid/feedback/list": {
+    "pageTitle": "Event Feedback",
+    "textNoFeedback": "No feedback yet.",
+    "averageOutOf": "{average} out of 5",
+    "ratingCount": "{count, plural, one {# rating} other {# ratings}}",
+    "ratingStarLabel": "{count, plural, one {# star} other {# stars}}",
+    "distributionLabel": "Distribution of ratings",
+    "btnShowMore": "Show more",
+    "btnShowLess": "Show less"
   },
   "/events/eventid/not-found": {
     "textNotFound": "Event not found",

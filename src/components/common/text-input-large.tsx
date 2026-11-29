@@ -27,6 +27,7 @@ const TextInputLarge = ({ id, label, labelOnTop = true, placeholder, defValue, v
       id={id}
       className={inputClass}
       placeholder={placeholder}
+      maxLength={maxInputLength}
       defaultValue={defValue}
       value={value}
       onChange={onChange}

@@ -337,6 +337,7 @@
     "adminPanelBtnManageAttachmentsToolTip": "文档",
     "adminPanelBtnManageEventStateToolTip": "活动状态",
     "adminPanelBtnViewStatisticsToolTip": "统计",
+    "adminPanelBtnViewFeedbackToolTip": "查看反馈",
     "adminPanelBtnManageArenaScreenToolTip": "竞技场屏幕",
     "adminPanelBtnUpgradePro": "升级 Pro",
     "adminPanelBtnUpgradeProToolTip": "比较此活动的免费版与 Pro。",
@@ -736,9 +737,25 @@
   },
   "/events/eventid/feedback": {
     "pageTitle": "活动反馈",
-    "inputMessage": "留言",
-    "inputMessagePlaceholder": "任何反馈都非常感谢！",
-    "btnSubmit": "提交"
+    "inputRating": "总体评分",
+    "inputMessage": "留言(选填)",
+    "inputMessagePlaceholder": "哪些方面做得好?哪些方面可以改进?",
+    "btnSubmit": "提交",
+    "toastRatingRequired": "请选择星级评分。",
+    "toastAlreadyRated": "你已经评价过此活动。",
+    "textNotFinished": "活动结束后才能提交反馈。",
+    "textNotParticipant": "只有已报名的参与者才能评价此活动。",
+    "ratingStarLabel": "{count} 星"
+  },
+  "/events/eventid/feedback/list": {
+    "pageTitle": "活动反馈",
+    "textNoFeedback": "暂无反馈。",
+    "averageOutOf": "{average} / 5",
+    "ratingCount": "{count} 条评分",
+    "ratingStarLabel": "{count} 星",
+    "distributionLabel": "评分分布",
+    "btnShowMore": "显示更多",
+    "btnShowLess": "收起"
   },
   "/events/eventid/not-found": {
     "textNotFound": "未找到活动",
