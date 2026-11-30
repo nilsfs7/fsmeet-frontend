@@ -15,10 +15,13 @@ interface IComboboxProps {
   searchEnabled?: boolean;
   label?: string;
   className?: string;
+  id?: string;
+  required?: boolean;
+  error?: string;
   onChange: (value: any) => void;
 }
 
-const ComboBox = ({ menus, value, searchEnabled = false, label, className, onChange }: IComboboxProps) => {
+const ComboBox = ({ menus, value, searchEnabled = false, label, className, id, required, error, onChange }: IComboboxProps) => {
   const t = useTranslations('global/ui');
   const resolvedLabel = label ?? t('select');
   const [open, setOpen] = React.useState(false);
@@ -26,7 +29,7 @@ const ComboBox = ({ menus, value, searchEnabled = false, label, className, onCha
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" aria-expanded={open} className={cn('min-w-[140px] justify-between bg-transparent hover:border-primary truncate', className)}>
+        <Button id={id} variant="outline" role="combobox" aria-expanded={open} aria-required={required || undefined} aria-invalid={error ? true : undefined} aria-describedby={error && id ? `${id}-error` : undefined} className={cn('min-w-[140px] justify-between bg-transparent hover:border-primary truncate', error && 'border-critical focus-visible:ring-critical/30', className)}>
           <div className="truncate">{value ? menus.find(menu => menu.value === value)?.text : resolvedLabel}</div>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>

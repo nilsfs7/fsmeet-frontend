@@ -3,6 +3,7 @@ import { UserVerificationState } from '@/domain/enums/user-verification-state';
 import { JobProfileState } from '@/domain/enums/job-profile-state';
 import { JobPreferredTravelMethod } from '@/domain/enums/job-preferred-travel-method';
 import { CurrencyCode } from '@/domain/enums/currency-code';
+import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
 import { User } from '@/domain/types/user';
 import { Session } from 'next-auth';
 import { DeleteUserBodyDto } from './dtos/user/delete-user.body.dto';
@@ -43,6 +44,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       gender: data.gender,
       countryCode: data.countryCode,
       continentalCode: data.continentalCode,
+      spokenLanguages: normalizeSpokenLanguages(data.spokenLanguages),
       age: data.age,
       freestyleSince: data.freestyleSince,
       instagramHandle: data.instagramHandle,
@@ -54,6 +56,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       jobOfferShows: data.job?.offerShows,
       jobOfferWalkActs: data.job?.offerWalkActs,
       jobOfferWorkshops: data.job?.offerWorkshops,
+      jobBio: data.job?.bio ?? null,
       birthday: data.private?.birthday,
       tShirtSize: data.private?.tShirtSize,
       houseNumber: data.private?.houseNumber,
@@ -132,6 +135,7 @@ export async function getUsers(type?: UserType, gender?: Gender, countryCode?: s
       gender: data.gender,
       countryCode: data.countryCode,
       continentalCode: data.continentalCode,
+      spokenLanguages: normalizeSpokenLanguages(data.spokenLanguages),
       age: data.age,
       freestyleSince: data.freestyleSince,
       instagramHandle: data.instagramHandle,
@@ -143,6 +147,7 @@ export async function getUsers(type?: UserType, gender?: Gender, countryCode?: s
       jobOfferShows: data.job?.offerShows,
       jobOfferWalkActs: data.job?.offerWalkActs,
       jobOfferWorkshops: data.job?.offerWorkshops,
+      jobBio: data.job?.bio ?? null,
       birthday: data.private?.birthday,
       tShirtSize: data.private?.tShirtSize,
       houseNumber: data.private?.houseNumber,
@@ -247,6 +252,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.nickName,
     user.gender,
     user.countryCode,
+    normalizeSpokenLanguages(user.spokenLanguages),
     user.freestyleSince,
     user.instagramHandle,
     user.tikTokHandle,
@@ -255,6 +261,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.jobOfferShows,
     user.jobOfferWalkActs,
     user.jobOfferWorkshops,
+    user.jobBio?.trim() ? user.jobBio.trim() : null,
     new UpdatePrivateUserInfoBodyDto(
       user.birthday,
       //@ts-ignore TODO
@@ -299,6 +306,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.jobOfferShows = user.private?.jobOfferShows;
     user.jobOfferWalkActs = user.private?.jobOfferWalkActs;
     user.jobOfferWorkshops = user.private?.jobOfferWorkshops;
+    user.jobBio = user.job?.bio ?? null;
     user.jobShowExperience = user.private?.jobShowExperience;
     user.jobCarAvailable = user.private?.jobCarAvailable;
     user.jobPreferredTravelMethod = user.private?.jobPreferredTravelMethod ?? JobPreferredTravelMethod.PUBLIC_TRANSPORT;
@@ -307,6 +315,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.phoneCountryCode = user.private?.phoneCountryCode;
     user.phoneNumber = user.private?.phoneNumber;
     user.preferredLanguageCode = user.private?.preferredLanguageCode;
+    user.spokenLanguages = normalizeSpokenLanguages(user.spokenLanguages);
 
     console.info('Updating user info successful');
 

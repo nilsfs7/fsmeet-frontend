@@ -15,6 +15,8 @@ export type User = {
   gender?: string;
   countryCode?: string;
   continentalCode?: string;
+  /** Spoken language codes (ISO 639-1), strongest first. */
+  spokenLanguages?: string[];
   age?: number;
   freestyleSince?: number;
   instagramHandle?: string;
@@ -36,6 +38,8 @@ export type User = {
   jobOfferShows?: boolean;
   jobOfferWalkActs?: boolean;
   jobOfferWorkshops?: boolean;
+  /** Public artist description for FreestyleActs. */
+  jobBio?: string | null;
   jobShowExperience?: ShowExperience;
   jobCarAvailable?: boolean;
   jobPreferredTravelMethod?: JobPreferredTravelMethod;
