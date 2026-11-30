@@ -68,6 +68,7 @@
   "/account": {
     "pageTitle": "账户设置",
     "pageDescription": "管理你的个人资料、地图标记、工作和账户。",
+    "requiredLegend": "* 必填项",
     "profilePictureAddPicture": "添加图片",
     "profilePictureNoFileChosen": "未选择文件",
     "btnSave": "保存",
@@ -206,9 +207,17 @@
     "toastStripeDashboardSession": "你的会话已过期，请重新登录。",
     "btnFinishStripeSetup": "完成 Stripe 设置",
     "btnContactSupport": "联系客服",
+    "errFirstNameRequired": "请输入名字。",
+    "errGenderRequired": "请选择性别。",
+    "errCountryRequired": "请选择国家。",
     "errWebsiteInvalid": "请输入有效的网址，例如 https://example.com。",
     "errCityRequiredForPin": "请输入城市以在地图上发布你的标记，或取消勾选发布。",
-    "toastFixErrors": "保存前请修正标出的字段。"
+    "toastFixErrors": "保存前请修正标出的字段。",
+    "visibilityPublic": "Publicly visible",
+    "visibilitySharedLegend": "Shared only in certain cases",
+    "visibilitySharedEventHost": "Shared with the event host only when you register for an event",
+    "visibilityBirthday": "Only your age is public; your date of birth stays private",
+    "visibilityCity": "Only public if you publish your city on the Freestyler Map"
   },
   "/account/deleted": {
     "textGoodbye": "再见！",

@@ -68,6 +68,7 @@
   "/account": {
     "pageTitle": "Impostazioni account",
     "pageDescription": "Gestisci il tuo profilo, il segnaposto sulla mappa, i lavori e l'account.",
+    "requiredLegend": "* Campo obbligatorio",
     "profilePictureAddPicture": "Aggiungi foto",
     "profilePictureNoFileChosen": "Nessun file selezionato",
     "btnSave": "Salva",
@@ -206,9 +207,17 @@
     "toastStripeDashboardSession": "La tua sessione è scaduta. Accedi di nuovo.",
     "btnFinishStripeSetup": "Completa la configurazione di Stripe",
     "btnContactSupport": "Contatta l'assistenza",
+    "errFirstNameRequired": "Inserisci un nome.",
+    "errGenderRequired": "Seleziona un genere.",
+    "errCountryRequired": "Seleziona un paese.",
     "errWebsiteInvalid": "Inserisci un indirizzo web valido, ad esempio https://example.com.",
     "errCityRequiredForPin": "Inserisci una città per pubblicare il tuo segnaposto sulla mappa oppure deseleziona la pubblicazione.",
-    "toastFixErrors": "Correggi i campi evidenziati prima di salvare."
+    "toastFixErrors": "Correggi i campi evidenziati prima di salvare.",
+    "visibilityPublic": "Visibile pubblicamente",
+    "visibilitySharedLegend": "Condiviso solo in certi casi",
+    "visibilitySharedEventHost": "Condiviso con l'organizzatore solo quando ti iscrivi a un evento",
+    "visibilityBirthday": "Solo la tua età è pubblica; la data di nascita resta privata",
+    "visibilityCity": "Pubblico solo se pubblichi la tua città sulla Freestyler Map"
   },
   "/account/deleted": {
     "textGoodbye": "Arrivederci!",

@@ -68,6 +68,7 @@
   "/account": {
     "pageTitle": "تنظیمات حساب",
     "pageDescription": "پروفایل، نشانگر نقشه، کارها و حساب خود را مدیریت کنید.",
+    "requiredLegend": "* فیلد الزامی",
     "profilePictureAddPicture": "افزودن عکس",
     "profilePictureNoFileChosen": "فایلی انتخاب نشده است",
     "btnSave": "ذخیره",
@@ -206,9 +207,17 @@
     "toastStripeDashboardSession": "نشست شما منقضی شده است. دوباره وارد شوید.",
     "btnFinishStripeSetup": "تکمیل راه‌اندازی Stripe",
     "btnContactSupport": "تماس با پشتیبانی",
+    "errFirstNameRequired": "لطفاً نام را وارد کنید.",
+    "errGenderRequired": "لطفاً جنسیت را انتخاب کنید.",
+    "errCountryRequired": "لطفاً کشور را انتخاب کنید.",
     "errWebsiteInvalid": "یک آدرس وب معتبر وارد کنید؛ مثلاً https://example.com.",
     "errCityRequiredForPin": "برای انتشار نشانگر خود روی نقشه، شهر را وارد کنید یا تیک انتشار را بردارید.",
-    "toastFixErrors": "پیش از ذخیره، فیلدهای مشخص‌شده را اصلاح کنید."
+    "toastFixErrors": "پیش از ذخیره، فیلدهای مشخص‌شده را اصلاح کنید.",
+    "visibilityPublic": "Publicly visible",
+    "visibilitySharedLegend": "Shared only in certain cases",
+    "visibilitySharedEventHost": "Shared with the event host only when you register for an event",
+    "visibilityBirthday": "Only your age is public; your date of birth stays private",
+    "visibilityCity": "Only public if you publish your city on the Freestyler Map"
   },
   "/account/deleted": {
     "textGoodbye": "خدانگهدار!",

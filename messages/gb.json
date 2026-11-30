@@ -68,6 +68,7 @@
   "/account": {
     "pageTitle": "Account Settings",
     "pageDescription": "Manage your profile, map pin, jobs and account.",
+    "requiredLegend": "* Required field",
     "profilePictureAddPicture": "Add picture",
     "profilePictureNoFileChosen": "No file chosen",
     "btnSave": "Save",
@@ -206,9 +207,17 @@
     "toastStripeDashboardSession": "Your session has expired. Please log in again.",
     "btnFinishStripeSetup": "Finish Stripe setup",
     "btnContactSupport": "Contact support",
+    "errFirstNameRequired": "Please enter a first name.",
+    "errGenderRequired": "Please select a gender.",
+    "errCountryRequired": "Please select a country.",
     "errWebsiteInvalid": "Please enter a valid web address, e.g. https://example.com.",
     "errCityRequiredForPin": "Enter a city to publish your pin on the map, or untick publishing.",
-    "toastFixErrors": "Please fix the highlighted fields before saving."
+    "toastFixErrors": "Please fix the highlighted fields before saving.",
+    "visibilityPublic": "Publicly visible",
+    "visibilitySharedLegend": "Shared only in certain cases",
+    "visibilitySharedEventHost": "Shared with the event host only when you register for an event",
+    "visibilityBirthday": "Only your age is public; your date of birth stays private",
+    "visibilityCity": "Only public if you publish your city on the Freestyler Map"
   },
   "/account/deleted": {
     "textGoodbye": "Goodbye!",

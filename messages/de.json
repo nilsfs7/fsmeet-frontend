@@ -68,6 +68,7 @@
   "/account": {
     "pageTitle": "Profileinstellungen",
     "pageDescription": "Verwalte dein Profil, deinen Kartenpin, Jobs und dein Konto.",
+    "requiredLegend": "* Pflichtfeld",
     "profilePictureAddPicture": "Bild hochladen",
     "profilePictureNoFileChosen": "Keine Datei ausgewählt",
     "btnSave": "Speichern",
@@ -206,9 +207,17 @@
     "toastStripeDashboardSession": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
     "btnFinishStripeSetup": "Stripe-Einrichtung abschließen",
     "btnContactSupport": "Support kontaktieren",
+    "errFirstNameRequired": "Bitte gib einen Vornamen ein.",
+    "errGenderRequired": "Bitte wähle ein Geschlecht aus.",
+    "errCountryRequired": "Bitte wähle ein Land aus.",
     "errWebsiteInvalid": "Bitte gib eine gültige Webadresse ein, z. B. https://example.com.",
     "errCityRequiredForPin": "Gib eine Stadt ein, um deinen Pin auf der Karte zu veröffentlichen, oder entferne den Haken.",
-    "toastFixErrors": "Bitte korrigiere die markierten Felder vor dem Speichern."
+    "toastFixErrors": "Bitte korrigiere die markierten Felder vor dem Speichern.",
+    "visibilityPublic": "Öffentlich sichtbar",
+    "visibilitySharedLegend": "Nur in bestimmten Fällen geteilt",
+    "visibilitySharedEventHost": "Wird nur bei einer Event-Registrierung mit dem Veranstalter geteilt",
+    "visibilityBirthday": "Nur dein Alter ist öffentlich, das Geburtsdatum bleibt privat",
+    "visibilityCity": "Nur öffentlich, wenn du deine Stadt auf der Freestyler Map veröffentlichst"
   },
   "/account/deleted": {
     "textGoodbye": "Mach's gut!",

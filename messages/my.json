@@ -68,6 +68,7 @@
   "/account": {
     "pageTitle": "Tetapan Akaun",
     "pageDescription": "Urus profil, pin peta, kerja dan akaun anda.",
+    "requiredLegend": "* Medan wajib",
     "profilePictureAddPicture": "Tambah gambar",
     "profilePictureNoFileChosen": "No file chosen",
     "btnSave": "Simpan",
@@ -206,9 +207,17 @@
     "toastStripeDashboardSession": "Sesi anda telah tamat. Sila log masuk semula.",
     "btnFinishStripeSetup": "Lengkapkan persediaan Stripe",
     "btnContactSupport": "Hubungi sokongan",
+    "errFirstNameRequired": "Sila masukkan nama pertama.",
+    "errGenderRequired": "Sila pilih jantina.",
+    "errCountryRequired": "Sila pilih negara.",
     "errWebsiteInvalid": "Sila masukkan alamat web yang sah, cth. https://example.com.",
     "errCityRequiredForPin": "Masukkan bandar untuk menyiarkan pin anda pada peta, atau nyahtanda penyiaran.",
-    "toastFixErrors": "Sila betulkan medan yang ditanda sebelum menyimpan."
+    "toastFixErrors": "Sila betulkan medan yang ditanda sebelum menyimpan.",
+    "visibilityPublic": "Publicly visible",
+    "visibilitySharedLegend": "Shared only in certain cases",
+    "visibilitySharedEventHost": "Shared with the event host only when you register for an event",
+    "visibilityBirthday": "Only your age is public; your date of birth stays private",
+    "visibilityCity": "Only public if you publish your city on the Freestyler Map"
   },
   "/account/deleted": {
     "textGoodbye": "Selamat tinggal!",
