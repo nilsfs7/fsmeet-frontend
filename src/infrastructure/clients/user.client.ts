@@ -56,6 +56,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       jobOfferShows: data.job?.offerShows,
       jobOfferWalkActs: data.job?.offerWalkActs,
       jobOfferWorkshops: data.job?.offerWorkshops,
+      jobBio: data.job?.bio ?? null,
       birthday: data.private?.birthday,
       tShirtSize: data.private?.tShirtSize,
       houseNumber: data.private?.houseNumber,
@@ -146,6 +147,7 @@ export async function getUsers(type?: UserType, gender?: Gender, countryCode?: s
       jobOfferShows: data.job?.offerShows,
       jobOfferWalkActs: data.job?.offerWalkActs,
       jobOfferWorkshops: data.job?.offerWorkshops,
+      jobBio: data.job?.bio ?? null,
       birthday: data.private?.birthday,
       tShirtSize: data.private?.tShirtSize,
       houseNumber: data.private?.houseNumber,
@@ -259,6 +261,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.jobOfferShows,
     user.jobOfferWalkActs,
     user.jobOfferWorkshops,
+    user.jobBio?.trim() ? user.jobBio.trim() : null,
     new UpdatePrivateUserInfoBodyDto(
       user.birthday,
       //@ts-ignore TODO
@@ -303,6 +306,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.jobOfferShows = user.private?.jobOfferShows;
     user.jobOfferWalkActs = user.private?.jobOfferWalkActs;
     user.jobOfferWorkshops = user.private?.jobOfferWorkshops;
+    user.jobBio = user.job?.bio ?? null;
     user.jobShowExperience = user.private?.jobShowExperience;
     user.jobCarAvailable = user.private?.jobCarAvailable;
     user.jobPreferredTravelMethod = user.private?.jobPreferredTravelMethod ?? JobPreferredTravelMethod.PUBLIC_TRANSPORT;

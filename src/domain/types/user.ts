@@ -38,6 +38,8 @@ export type User = {
   jobOfferShows?: boolean;
   jobOfferWalkActs?: boolean;
   jobOfferWorkshops?: boolean;
+  /** Public artist description for FreestyleActs. */
+  jobBio?: string | null;
   jobShowExperience?: ShowExperience;
   jobCarAvailable?: boolean;
   jobPreferredTravelMethod?: JobPreferredTravelMethod;

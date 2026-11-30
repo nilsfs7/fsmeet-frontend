@@ -217,7 +217,11 @@
     "visibilitySharedLegend": "Nur in bestimmten Fällen geteilt",
     "visibilitySharedEventHost": "Wird nur bei einer Event-Registrierung mit dem Veranstalter geteilt",
     "visibilityBirthday": "Nur dein Alter ist öffentlich, das Geburtsdatum bleibt privat",
-    "visibilityCity": "Nur öffentlich, wenn du deine Stadt auf der Freestyler Map veröffentlichst"
+    "visibilityCity": "Nur öffentlich, wenn du deine Stadt auf der Freestyler Map veröffentlichst",
+    "tabJobBio": "Bio",
+    "tabJobBioPlaceholder": "Kurze Beschreibung für dein FreestyleActs-Profil.",
+    "tabGeneralWffaId": "WFFA-ID {id}",
+    "tabGeneralWffaIdTooltip": "Wird von der WFFA vergeben und kann nicht geändert werden"
   },
   "/account/deleted": {
     "textGoodbye": "Mach's gut!",

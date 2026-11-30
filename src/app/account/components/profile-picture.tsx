@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { FieldVisibilityIcon } from '@/components/common/field-label';
+import { FieldLabel, FieldVisibilityIcon } from '@/components/common/field-label';
 import { IconCamera, IconUserCircle } from '@tabler/icons-react';
 
 interface IProfilePicture {
@@ -14,10 +14,17 @@ interface IProfilePicture {
   displayName?: string;
   /** Server-side image URL; the locally cached one (set after an upload) wins. */
   imageUrl?: string;
+  /** Public WFFA ID assigned by the federation; omitted or empty hides the chip. */
+  wffaId?: string | null;
+}
+
+/** Shows "WFFA-ID 10428" even when the stored value is "WFFA-10428". */
+function wffaChipId(raw: string): string {
+  return raw.trim().replace(/^wffa[-–—\s]*/i, '');
 }
 
 /** Account header: avatar (links to picture upload), name, username and quick actions. */
-export const ProfilePicture = ({ username, displayName, imageUrl: initialImageUrl }: IProfilePicture) => {
+export const ProfilePicture = ({ username, displayName, imageUrl: initialImageUrl, wffaId }: IProfilePicture) => {
   const t = useTranslations('/account');
 
   const [imageUrl, setImageUrl] = useState(initialImageUrl || '');
@@ -46,6 +53,19 @@ export const ProfilePicture = ({ username, displayName, imageUrl: initialImageUr
           <FieldVisibilityIcon visibility="public" tooltip={t('visibilityPublic')} />
         </div>
         <div className="truncate text-sm text-muted-foreground">@{username}</div>
+        {wffaId?.trim() && (
+          <div className="mt-2 flex justify-center sm:justify-start">
+            <span className="inline-flex h-6 items-center gap-1 rounded-full border border-border bg-muted/70 px-2.5 leading-none">
+              <FieldLabel
+                id="wffaId"
+                label={t('tabGeneralWffaId', { id: wffaChipId(wffaId) })}
+                tooltip={t('tabGeneralWffaIdTooltip')}
+                className="inline-flex h-4 items-center self-center text-xs font-medium leading-none text-foreground"
+              />
+              <FieldVisibilityIcon visibility="public" tooltip={t('visibilityPublic')} className="p-0 self-center" />
+            </span>
+          </div>
+        )}
         {!imageUrl && <div className="mt-1 text-xs text-muted-foreground">{t('profilePictureAddPicture')}</div>}
       </div>
 

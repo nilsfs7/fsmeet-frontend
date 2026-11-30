@@ -18,6 +18,7 @@ import { JOB_TERMS_VERSION, jobTermsAcceptedVersionStorageKey } from '@/domain/c
 import { JobsTermsAddendumText } from '@/app/account/components/jobs-terms-addendum-text';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import TextInput from '@/components/common/text-input';
+import TextInputLarge from '@/components/common/text-input-large';
 import { getLabelForFirstName } from '@/functions/get-label-for-first-name';
 import { getPlaceholderByUserType } from '@/functions/get-placeholder-by-user-type';
 import ComboBox from '@/components/common/combo-box';
@@ -51,6 +52,7 @@ import { ActionButtonCopyToClipboard } from '@/components/common/action-button-c
 import { menuSupportedLanguages } from '../../../domain/constants/menus/menu-supported-languages';
 import { SpokenLanguagesEditor } from './spoken-languages-editor';
 import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
+import { JOB_BIO_MAX_LENGTH } from '@/infrastructure/clients/dtos/user/update-user.body.dto';
 import { cn } from '@/lib/utils';
 import {
   IconAdjustmentsHorizontal,
@@ -240,6 +242,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
       jobOfferShows: userInfo.jobOfferShows,
       jobOfferWalkActs: userInfo.jobOfferWalkActs,
       jobOfferWorkshops: userInfo.jobOfferWorkshops,
+      jobBio: userInfo.jobBio?.trim() ? userInfo.jobBio.trim() : null,
       jobShowExperience: userInfo.jobShowExperience,
       jobCarAvailable: userInfo.jobCarAvailable,
       jobPreferredTravelMethod: userInfo.jobCarAvailable ? userInfo.jobPreferredTravelMethod : JobPreferredTravelMethod.PUBLIC_TRANSPORT,
@@ -420,6 +423,13 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
   const handleOfferWorkshopsChanged = (value: boolean) => {
     const newUserInfo = Object.assign({}, userInfo);
     newUserInfo.jobOfferWorkshops = value;
+    setUserInfo(newUserInfo);
+    cacheUserInfo(newUserInfo);
+  };
+
+  const handleJobBioChanged = (value: string) => {
+    const newUserInfo = Object.assign({}, userInfo);
+    newUserInfo.jobBio = value;
     setUserInfo(newUserInfo);
     cacheUserInfo(newUserInfo);
   };
@@ -1153,6 +1163,20 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                     value={userInfo.jobOfferWorkshops}
                     onChange={e => {
                       handleOfferWorkshopsChanged(!userInfo.jobOfferWorkshops);
+                    }}
+                  />
+
+                  <TextInputLarge
+                    id="jobBio"
+                    label={t('tabJobBio')}
+                    placeholder={t('tabJobBioPlaceholder')}
+                    value={userInfo.jobBio ?? ''}
+                    maxInputLength={JOB_BIO_MAX_LENGTH}
+                    resizable
+                    visibility="public"
+                    visibilityTooltip={t('visibilityPublic')}
+                    onChange={e => {
+                      handleJobBioChanged(e.currentTarget.value);
                     }}
                   />
                 </SettingsCard>
