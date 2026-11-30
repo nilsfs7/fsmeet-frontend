@@ -18,9 +18,11 @@ import { JOB_TERMS_VERSION, jobTermsAcceptedVersionStorageKey } from '@/domain/c
 import { JobsTermsAddendumText } from '@/app/account/components/jobs-terms-addendum-text';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import TextInput from '@/components/common/text-input';
+import TextInputLarge from '@/components/common/text-input-large';
 import { getLabelForFirstName } from '@/functions/get-label-for-first-name';
 import { getPlaceholderByUserType } from '@/functions/get-placeholder-by-user-type';
 import ComboBox from '@/components/common/combo-box';
+import { FieldLabel, FieldVisibilityIcon, type FieldVisibility } from '@/components/common/field-label';
 import { menuGender } from '@/domain/constants/menus/menu-gender';
 import { menuCountries } from '@/domain/constants/menus/menu-countries';
 import { prefixRequired } from '@/functions/prefix-required';
@@ -48,6 +50,9 @@ import { isNaturalPerson } from '@/functions/is-natural-person';
 import Separator from '@/components/separator';
 import { ActionButtonCopyToClipboard } from '@/components/common/action-button-copy-to-clipboard';
 import { menuSupportedLanguages } from '../../../domain/constants/menus/menu-supported-languages';
+import { SpokenLanguagesEditor } from './spoken-languages-editor';
+import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
+import { JOB_BIO_MAX_LENGTH } from '@/infrastructure/clients/dtos/user/update-user.body.dto';
 import { cn } from '@/lib/utils';
 import {
   IconAdjustmentsHorizontal,
@@ -68,6 +73,8 @@ import {
   IconSparkles,
   IconTrash,
   IconUser,
+  IconWorld,
+  IconLock,
 } from '@tabler/icons-react';
 import { buildFreestyleActsFreestylerUrl } from '@/lib/freestyleacts-url';
 import CurInput from '@/components/common/currency-input';
@@ -80,11 +87,49 @@ const FIELD_CONTROL_CLASS = 'min-w-0 w-full [&>button]:w-full [&_button[aria-has
 const FIELD_CONTROL_TALL_INNER = 'flex min-h-10 w-full min-w-0 items-center';
 const SECTION_H2 = 'text-base font-semibold leading-tight text-foreground';
 
-function FieldRow({ label, children }: { label: string; children: ReactNode }) {
+function FieldRow({
+  id,
+  label,
+  tooltip,
+  required,
+  error,
+  visibility,
+  visibilityTooltip,
+  children,
+}: {
+  id?: string;
+  label: string;
+  tooltip?: string;
+  required?: boolean;
+  error?: string;
+  visibility?: FieldVisibility;
+  visibilityTooltip?: string;
+  children: ReactNode;
+}) {
+  const errorId = id ? `${id}-error` : undefined;
+  const visibilityIcon = visibility && visibilityTooltip ? <FieldVisibilityIcon visibility={visibility} tooltip={visibilityTooltip} /> : null;
+
   return (
     <div className={FIELD_ROW_CLASS}>
-      <div className={FIELD_LABEL_CLASS}>{label}</div>
+      {id ? (
+        <FieldLabel id={id} label={label} tooltip={tooltip} required={required} visibility={visibility} visibilityTooltip={visibilityTooltip} className={FIELD_LABEL_CLASS} />
+      ) : (
+        <div className={cn(FIELD_LABEL_CLASS, 'inline-flex items-center gap-1')}>
+          {label}
+          {required && (
+            <span className="ms-0.5 text-critical" aria-hidden="true">
+              *
+            </span>
+          )}
+          {visibilityIcon}
+        </div>
+      )}
       <div className={FIELD_CONTROL_CLASS}>{children}</div>
+      {error && (
+        <p id={errorId} className="text-xs font-medium text-critical" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -114,10 +159,13 @@ function SettingsCard({ title, description, icon, tone = 'default', children }: 
 }
 
 /** Label/value row with the action on the right on wider screens. */
-function SettingsRow({ label, children }: { label: ReactNode; children: ReactNode }) {
+function SettingsRow({ label, visibility, visibilityTooltip, children }: { label: ReactNode; visibility?: FieldVisibility; visibilityTooltip?: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <div className="min-w-0 text-sm text-foreground">{label}</div>
+      <div className="inline-flex min-w-0 items-center gap-1.5 text-sm text-foreground">
+        <span className="min-w-0">{label}</span>
+        {visibility && visibilityTooltip && <FieldVisibilityIcon visibility={visibility} tooltip={visibilityTooltip} />}
+      </div>
       <div className="flex min-w-0 flex-wrap items-center gap-2">{children}</div>
     </div>
   );
@@ -143,7 +191,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
   const [userInfo, setUserInfo] = useState<User>(user);
   /** Inline errors show once a field was touched or a save attempt was blocked. */
-  const [touched, setTouched] = useState<{ website?: boolean; city?: boolean }>({});
+  const [touched, setTouched] = useState<{ website?: boolean; city?: boolean; firstName?: boolean; gender?: boolean; countryCode?: boolean }>({});
   const validationErrors = validateUserInfo(userInfo);
   const [jobMileageFeeDisplay, setJobMileageFeeDisplay] = useState(() =>
     user.jobMileageFee != null ? String(convertCurrencyIntegerToDecimal(user.jobMileageFee, user.jobCurrencyCode ?? CurrencyCode.EUR)).replace('.', ',') : '',
@@ -174,6 +222,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
       nickName: nickNameAdjusted,
       gender: userInfo.gender,
       countryCode: userInfo.countryCode,
+      spokenLanguages: normalizeSpokenLanguages(userInfo.spokenLanguages),
       freestyleSince: userInfo.freestyleSince,
       instagramHandle: userInfo.instagramHandle,
       tikTokHandle: userInfo.tikTokHandle,
@@ -193,6 +242,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
       jobOfferShows: userInfo.jobOfferShows,
       jobOfferWalkActs: userInfo.jobOfferWalkActs,
       jobOfferWorkshops: userInfo.jobOfferWorkshops,
+      jobBio: userInfo.jobBio?.trim() ? userInfo.jobBio.trim() : null,
       jobShowExperience: userInfo.jobShowExperience,
       jobCarAvailable: userInfo.jobCarAvailable,
       jobPreferredTravelMethod: userInfo.jobCarAvailable ? userInfo.jobPreferredTravelMethod : JobPreferredTravelMethod.PUBLIC_TRANSPORT,
@@ -255,6 +305,14 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
     setUserInfo(newUserInfo);
     cacheUserInfo(newUserInfo);
   };
+
+  const handleSpokenLanguagesChanged = (value: string[]) => {
+    const newUserInfo = Object.assign({}, userInfo);
+    newUserInfo.spokenLanguages = normalizeSpokenLanguages(value);
+    setUserInfo(newUserInfo);
+    cacheUserInfo(newUserInfo);
+  };
+
 
   const handleFreestyleSinceChanged = (value: string) => {
     const newUserInfo = Object.assign({}, userInfo);
@@ -365,6 +423,13 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
   const handleOfferWorkshopsChanged = (value: boolean) => {
     const newUserInfo = Object.assign({}, userInfo);
     newUserInfo.jobOfferWorkshops = value;
+    setUserInfo(newUserInfo);
+    cacheUserInfo(newUserInfo);
+  };
+
+  const handleJobBioChanged = (value: string) => {
+    const newUserInfo = Object.assign({}, userInfo);
+    newUserInfo.jobBio = value;
     setUserInfo(newUserInfo);
     cacheUserInfo(newUserInfo);
   };
@@ -616,8 +681,18 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
   useEffect(
     () =>
       onUserSaveBlocked(errors => {
-        setTouched({ website: true, city: true });
-        const target = errors.website ? { tab: 'general', field: 'website' } : errors.city ? { tab: 'map', field: 'city' } : undefined;
+        setTouched({ website: true, city: true, firstName: true, gender: true, countryCode: true });
+        const target = errors.firstName
+          ? { tab: 'general', field: 'firstName' }
+          : errors.gender
+            ? { tab: 'general', field: 'gender' }
+            : errors.countryCode
+              ? { tab: 'general', field: 'countryCode' }
+              : errors.website
+                ? { tab: 'general', field: 'website' }
+                : errors.city
+                  ? { tab: 'map', field: 'city' }
+                  : undefined;
         if (!target) return;
         switchTab(router, target.tab);
         setTimeout(() => {
@@ -742,6 +817,17 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
         <p>{t('dlgAccountDeleteAccountText')}</p>
       </Dialog>
 
+      <ul className="mb-1 flex w-full max-w-2xl flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-5">
+        <li className="inline-flex items-center gap-1.5">
+          <IconWorld className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+          {t('visibilityPublic')}
+        </li>
+        <li className="inline-flex items-center gap-1.5">
+          <IconLock className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+          {t('visibilitySharedLegend')}
+        </li>
+      </ul>
+
       <Tabs defaultValue={tab || `general`} className="flex w-full max-w-2xl flex-col">
         <TabsList className="max-w-full shrink-0 flex-nowrap justify-start self-center overflow-x-auto scrollbar-none">
           <TabsTrigger
@@ -789,11 +875,18 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
         {/* General */}
         <TabsContent value="general" className={TAB_CONTENT_CLASS}>
           <SettingsCard title={t('tabGeneralSectionGeneral')} icon={<IconUser stroke={1.75} aria-hidden />}>
+            <p className="text-sm text-muted-foreground">{t('requiredLegend')}</p>
+
             <TextInput
               id={'firstName'}
+              visibility="public"
+              visibilityTooltip={t('visibilityPublic')}
               label={getLabelForFirstName(userInfo.type, tf)}
               placeholder={getPlaceholderByUserType(userInfo.type).firstName}
               value={userInfo.firstName}
+              required
+              error={touched.firstName && validationErrors.firstName ? t('errFirstNameRequired') : undefined}
+              onBlur={() => setTouched(prev => ({ ...prev, firstName: true }))}
               onChange={e => {
                 handleFirstNameChanged(e.currentTarget.value);
               }}
@@ -803,6 +896,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
               <>
                 <TextInput
                   id={'lastName'}
+                  visibility="public"
+                  visibilityTooltip={t('visibilityPublic')}
                   label={t('tabGeneralLastName')}
                   value={userInfo.lastName}
                   onChange={e => {
@@ -813,6 +908,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                 {user.type !== UserType.FAN && (
                   <TextInput
                     id={'nickName'}
+                    visibility="public"
+                    visibilityTooltip={t('visibilityPublic')}
                     label={t('tabGeneralArtistName')}
                     value={userInfo.nickName}
                     onChange={e => {
@@ -821,28 +918,40 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                   />
                 )}
 
-                <FieldRow label={t('tabGeneralGender')}>
+                <FieldRow id="gender" visibility="public" visibilityTooltip={t('visibilityPublic')} label={t('tabGeneralGender')} required error={touched.gender && validationErrors.gender ? t('errGenderRequired') : undefined}>
                   <ComboBox
+                    id="gender"
                     menus={menuGender}
                     value={userInfo.gender || ''}
+                    required
+                    error={touched.gender && validationErrors.gender ? t('errGenderRequired') : undefined}
                     onChange={(value: any) => {
+                      setTouched(prev => ({ ...prev, gender: true }));
                       handleGenderChanged(value);
                     }}
                   />
                 </FieldRow>
 
-                <FieldRow label={t('tabGeneralCountry')}>
+                <FieldRow id="countryCode" visibility="public" visibilityTooltip={t('visibilityPublic')} label={t('tabGeneralCountry')} required error={touched.countryCode && validationErrors.countryCode ? t('errCountryRequired') : undefined}>
                   <ComboBox
+                    id="countryCode"
                     menus={menuCountries}
                     value={userInfo.countryCode ? userInfo.countryCode : ''}
                     searchEnabled={true}
+                    required
+                    error={touched.countryCode && validationErrors.countryCode ? t('errCountryRequired') : undefined}
                     onChange={(value: any) => {
+                      setTouched(prev => ({ ...prev, countryCode: true }));
                       handleCountryCodeChanged(value);
                     }}
                   />
                 </FieldRow>
 
-                <FieldRow label={t('tabGeneralBirthday')}>
+                <FieldRow id="spokenLanguages" visibility="public" visibilityTooltip={t('visibilityPublic')} label={t('tabGeneralSpokenLanguages')} tooltip={t('tabGeneralSpokenLanguagesTooltip')}>
+                  <SpokenLanguagesEditor languages={normalizeSpokenLanguages(userInfo.spokenLanguages)} onChange={handleSpokenLanguagesChanged} />
+                </FieldRow>
+
+                <FieldRow label={t('tabGeneralBirthday')} id="birthday" visibility="shared" visibilityTooltip={t('visibilityBirthday')}>
                   <div className={FIELD_CONTROL_TALL_INNER}>
                     <DatePicker
                       date={userInfo.birthday ? toDate(userInfo.birthday) : undefined}
@@ -857,7 +966,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                 </FieldRow>
 
                 {user.type !== UserType.FAN && (
-                  <FieldRow label={t('tabGeneralFreestyleSince')}>
+                  <FieldRow label={t('tabGeneralFreestyleSince')} id="freestyleSince" visibility="public" visibilityTooltip={t('visibilityPublic')}>
                     <ComboBox
                       menus={menuFreestyleSinceWithUnspecified}
                       value={userInfo.freestyleSince ? userInfo.freestyleSince.toString() : menuFreestyleSinceWithUnspecified[0].value}
@@ -868,7 +977,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                   </FieldRow>
                 )}
 
-                <FieldRow label={t('tabGeneralShirtSize')}>
+                <FieldRow label={t('tabGeneralShirtSize')} id="tShirtSize" visibility="shared" visibilityTooltip={t('visibilitySharedEventHost')}>
                   <ComboBox
                     menus={menuTShirtSizesWithUnspecified}
                     value={userInfo.tShirtSize ? userInfo.tShirtSize : menuTShirtSizesWithUnspecified[0].value}
@@ -886,6 +995,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <TextInput
                   id={'instagramHandle'}
+                  visibility="public"
+                  visibilityTooltip={t('visibilityPublic')}
                   label={t('tabGeneralInstagramHandle')}
                   placeholder="@dffb_org"
                   value={userInfo.instagramHandle}
@@ -896,6 +1007,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
                 <TextInput
                   id={'tikTokHandle'}
+                  visibility="public"
+                  visibilityTooltip={t('visibilityPublic')}
                   label={t('tabGeneralTikTokHandle')}
                   placeholder="@dffb_org"
                   value={userInfo.tikTokHandle}
@@ -906,6 +1019,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
                 <TextInput
                   id={'youTubeHandle'}
+                  visibility="public"
+                  visibilityTooltip={t('visibilityPublic')}
                   label={t('tabGeneralYouTubeHandle')}
                   placeholder="@dffb_org"
                   value={userInfo.youTubeHandle}
@@ -916,6 +1031,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
                 <TextInput
                   id={'website'}
+                  visibility="public"
+                  visibilityTooltip={t('visibilityPublic')}
                   label={t('tabGeneralWebsite')}
                   placeholder="https://dffb.org"
                   value={userInfo.website}
@@ -936,6 +1053,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
             <SettingsCard title={t('tabMapSectionLocation')} icon={<IconMapPin stroke={1.75} aria-hidden />}>
               <TextInput
                 id={'city'}
+                visibility="shared"
+                visibilityTooltip={t('visibilityCity')}
                 label={t('tabMapCity')}
                 placeholder="Munich"
                 value={userInfo.city}
@@ -972,7 +1091,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
         {user.type !== UserType.FAN && (
           <TabsContent value="jobs" className={TAB_CONTENT_CLASS}>
             <SettingsCard title={t('tabJobsSectionListing')} icon={<IconBriefcase stroke={1.75} aria-hidden />}>
-              <SettingsRow label={t('tabJobsListingStatus')}>
+              <SettingsRow label={t('tabJobsListingStatus')} visibility="public" visibilityTooltip={t('visibilityPublic')}>
                 <Label text={userInfo.jobProfileState || JobProfileState.NOT_APPROVED} />
               </SettingsRow>
 
@@ -1016,6 +1135,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                 <SettingsCard title={t('tabJobSectionOffer')} icon={<IconSparkles stroke={1.75} aria-hidden />}>
                   <CheckBox
                     id={'offeringShow'}
+                    visibility="public"
+                    visibilityTooltip={t('visibilityPublic')}
                     label={t('tabJobOfferingShow')}
                     value={userInfo.jobOfferShows}
                     onChange={e => {
@@ -1025,6 +1146,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
                   <CheckBox
                     id={'offeringWalkAct'}
+                    visibility="public"
+                    visibilityTooltip={t('visibilityPublic')}
                     label={t('tabJobOfferingWalkact')}
                     value={userInfo.jobOfferWalkActs}
                     onChange={e => {
@@ -1034,17 +1157,34 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
                   <CheckBox
                     id={'offeringWorkshop'}
+                    visibility="public"
+                    visibilityTooltip={t('visibilityPublic')}
                     label={t('tabJobOfferingWorkshop')}
                     value={userInfo.jobOfferWorkshops}
                     onChange={e => {
                       handleOfferWorkshopsChanged(!userInfo.jobOfferWorkshops);
                     }}
                   />
+
+                  <TextInputLarge
+                    id="jobBio"
+                    label={t('tabJobBio')}
+                    placeholder={t('tabJobBioPlaceholder')}
+                    value={userInfo.jobBio ?? ''}
+                    maxInputLength={JOB_BIO_MAX_LENGTH}
+                    resizable
+                    visibility="public"
+                    visibilityTooltip={t('visibilityPublic')}
+                    onChange={e => {
+                      handleJobBioChanged(e.currentTarget.value);
+                    }}
+                  />
                 </SettingsCard>
 
                 <SettingsCard title={t('tabJobSectionContact')} icon={<IconPhone stroke={1.75} aria-hidden />}>
-                  <FieldRow label={t('tabJobPhoneCountryCode')}>
+                  <FieldRow label={t('tabJobPhoneCountryCode')} id="phoneCountryCode" visibility="shared" visibilityTooltip={t('visibilitySharedEventHost')}>
                     <ComboBox
+                      id="phoneCountryCode"
                       menus={menuPhoneCountryCodesWithUnspecified}
                       value={userInfo.phoneCountryCode ? userInfo.phoneCountryCode.toString() : menuPhoneCountryCodesWithUnspecified[0].value}
                       searchEnabled={true}
@@ -1056,6 +1196,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
 
                   <TextInput
                     id={'phoneNumber'}
+                    visibility="shared"
+                    visibilityTooltip={t('visibilitySharedEventHost')}
                     label={t('tabJobPhoneNumber')}
                     type="tel"
                     placeholder="1516 123456"
@@ -1151,7 +1293,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
           {user.type !== UserType.FAN && (
             <>
               <SettingsCard title={t('tabAccountSectionVerification')} icon={<IconRosetteDiscountCheck stroke={1.75} aria-hidden />}>
-                <SettingsRow label={t('tabAccountVerificationStatus')}>
+                <SettingsRow label={t('tabAccountVerificationStatus')} visibility="public" visibilityTooltip={t('visibilityPublic')}>
                   <Label text={userInfo?.verificationState || 'n/a'} />
                 </SettingsRow>
 
