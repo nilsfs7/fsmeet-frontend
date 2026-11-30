@@ -21,6 +21,7 @@ import TextInput from '@/components/common/text-input';
 import { getLabelForFirstName } from '@/functions/get-label-for-first-name';
 import { getPlaceholderByUserType } from '@/functions/get-placeholder-by-user-type';
 import ComboBox from '@/components/common/combo-box';
+import { FieldLabel } from '@/components/common/field-label';
 import { menuGender } from '@/domain/constants/menus/menu-gender';
 import { menuCountries } from '@/domain/constants/menus/menu-countries';
 import { prefixRequired } from '@/functions/prefix-required';
@@ -48,6 +49,8 @@ import { isNaturalPerson } from '@/functions/is-natural-person';
 import Separator from '@/components/separator';
 import { ActionButtonCopyToClipboard } from '@/components/common/action-button-copy-to-clipboard';
 import { menuSupportedLanguages } from '../../../domain/constants/menus/menu-supported-languages';
+import { SpokenLanguagesEditor } from './spoken-languages-editor';
+import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
 import { cn } from '@/lib/utils';
 import {
   IconAdjustmentsHorizontal,
@@ -80,10 +83,14 @@ const FIELD_CONTROL_CLASS = 'min-w-0 w-full [&>button]:w-full [&_button[aria-has
 const FIELD_CONTROL_TALL_INNER = 'flex min-h-10 w-full min-w-0 items-center';
 const SECTION_H2 = 'text-base font-semibold leading-tight text-foreground';
 
-function FieldRow({ label, children }: { label: string; children: ReactNode }) {
+function FieldRow({ id, label, tooltip, children }: { id?: string; label: string; tooltip?: string; children: ReactNode }) {
   return (
     <div className={FIELD_ROW_CLASS}>
-      <div className={FIELD_LABEL_CLASS}>{label}</div>
+      {tooltip && id ? (
+        <FieldLabel id={id} label={label} tooltip={tooltip} className={FIELD_LABEL_CLASS} />
+      ) : (
+        <div className={FIELD_LABEL_CLASS}>{label}</div>
+      )}
       <div className={FIELD_CONTROL_CLASS}>{children}</div>
     </div>
   );
@@ -174,6 +181,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
       nickName: nickNameAdjusted,
       gender: userInfo.gender,
       countryCode: userInfo.countryCode,
+      spokenLanguages: normalizeSpokenLanguages(userInfo.spokenLanguages),
       freestyleSince: userInfo.freestyleSince,
       instagramHandle: userInfo.instagramHandle,
       tikTokHandle: userInfo.tikTokHandle,
@@ -255,6 +263,14 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
     setUserInfo(newUserInfo);
     cacheUserInfo(newUserInfo);
   };
+
+  const handleSpokenLanguagesChanged = (value: string[]) => {
+    const newUserInfo = Object.assign({}, userInfo);
+    newUserInfo.spokenLanguages = normalizeSpokenLanguages(value);
+    setUserInfo(newUserInfo);
+    cacheUserInfo(newUserInfo);
+  };
+
 
   const handleFreestyleSinceChanged = (value: string) => {
     const newUserInfo = Object.assign({}, userInfo);
@@ -840,6 +856,10 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                       handleCountryCodeChanged(value);
                     }}
                   />
+                </FieldRow>
+
+                <FieldRow id="spokenLanguages" label={t('tabGeneralSpokenLanguages')} tooltip={t('tabGeneralSpokenLanguagesTooltip')}>
+                  <SpokenLanguagesEditor languages={normalizeSpokenLanguages(userInfo.spokenLanguages)} onChange={handleSpokenLanguagesChanged} />
                 </FieldRow>
 
                 <FieldRow label={t('tabGeneralBirthday')}>

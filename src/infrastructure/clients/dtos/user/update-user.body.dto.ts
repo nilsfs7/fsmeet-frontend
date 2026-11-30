@@ -8,6 +8,7 @@ export class UpdateUserBodyDto {
   nickName: string;
   gender: Gender;
   countryCode: string;
+  spokenLanguages: string[];
   freestyleSince: number;
   instagramHandle: string;
   tikTokHandle: string;
@@ -25,6 +26,7 @@ export class UpdateUserBodyDto {
     nickName: string,
     gender: Gender,
     countryCode: string,
+    spokenLanguages: string[],
     freestyleSince: number,
     instagramHandle: string,
     tikTokHandle: string,
@@ -41,6 +43,7 @@ export class UpdateUserBodyDto {
     this.nickName = nickName;
     this.gender = gender;
     this.countryCode = countryCode;
+    this.spokenLanguages = spokenLanguages;
     this.freestyleSince = freestyleSince;
     this.instagramHandle = instagramHandle;
     this.tikTokHandle = tikTokHandle;

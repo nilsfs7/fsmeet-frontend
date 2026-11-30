@@ -3,6 +3,7 @@ import { UserVerificationState } from '@/domain/enums/user-verification-state';
 import { JobProfileState } from '@/domain/enums/job-profile-state';
 import { JobPreferredTravelMethod } from '@/domain/enums/job-preferred-travel-method';
 import { CurrencyCode } from '@/domain/enums/currency-code';
+import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
 import { User } from '@/domain/types/user';
 import { Session } from 'next-auth';
 import { DeleteUserBodyDto } from './dtos/user/delete-user.body.dto';
@@ -43,6 +44,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       gender: data.gender,
       countryCode: data.countryCode,
       continentalCode: data.continentalCode,
+      spokenLanguages: normalizeSpokenLanguages(data.spokenLanguages),
       age: data.age,
       freestyleSince: data.freestyleSince,
       instagramHandle: data.instagramHandle,
@@ -132,6 +134,7 @@ export async function getUsers(type?: UserType, gender?: Gender, countryCode?: s
       gender: data.gender,
       countryCode: data.countryCode,
       continentalCode: data.continentalCode,
+      spokenLanguages: normalizeSpokenLanguages(data.spokenLanguages),
       age: data.age,
       freestyleSince: data.freestyleSince,
       instagramHandle: data.instagramHandle,
@@ -247,6 +250,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.nickName,
     user.gender,
     user.countryCode,
+    normalizeSpokenLanguages(user.spokenLanguages),
     user.freestyleSince,
     user.instagramHandle,
     user.tikTokHandle,
@@ -307,6 +311,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.phoneCountryCode = user.private?.phoneCountryCode;
     user.phoneNumber = user.private?.phoneNumber;
     user.preferredLanguageCode = user.private?.preferredLanguageCode;
+    user.spokenLanguages = normalizeSpokenLanguages(user.spokenLanguages);
 
     console.info('Updating user info successful');
 

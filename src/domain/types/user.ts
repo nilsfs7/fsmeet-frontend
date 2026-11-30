@@ -15,6 +15,8 @@ export type User = {
   gender?: string;
   countryCode?: string;
   continentalCode?: string;
+  /** Spoken language codes (ISO 639-1), strongest first. */
+  spokenLanguages?: string[];
   age?: number;
   freestyleSince?: number;
   instagramHandle?: string;
