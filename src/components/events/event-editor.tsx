@@ -68,7 +68,7 @@ function FieldRow({ id, label, tooltip, children }: { id?: string; label: string
   return (
     <div className={FIELD_ROW_CLASS}>
       {tooltip && id ? (
-        <FieldLabel id={id} label={label} tooltip={tooltip} className={FIELD_LABEL_CLASS} />
+        <FieldLabel id={id} label={label} tooltip={tooltip} className={cn(FIELD_LABEL_CLASS, 'self-center')} />
       ) : (
         <div className={FIELD_LABEL_CLASS}>{label}</div>
       )}
@@ -245,6 +245,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
       console.error(`${username} already assigned in maintainers list.`);
     } else {
       addUserToMaintainerList(username);
+      setMaintainerToAddUsername(undefined);
     }
   };
 
@@ -943,37 +944,46 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
       {(editorMode === EditorMode.CREATE || isEventAdmin(event, session)) && (
         <>
           <SectionHeader title={t('sectionMaintainers')} />
-          <p className="min-w-0 text-sm text-foreground/90">{t('cbMaintainers')}</p>
-          <div className="flex min-w-0 flex-col gap-3">
-            {users.length > 0 &&
-              maintainers.map((maintainer, index) => (
-                <div key={`maintainer-${maintainer.username}-${index}`} className="flex min-w-0 items-center justify-between gap-2 py-0.5">
-                  <div className="min-w-0 flex-1">
-                    <UserCard
-                      user={
-                        users.filter(user => {
-                          return user.username === maintainer.username;
-                        })[0]
-                      }
-                      showUserCountryFlag={showUserCountryFlag}
-                    />
-                  </div>
-                  <ActionButton
-                    action={Action.DELETE}
-                    onClick={() => {
-                      handleDeleteMaintainerClicked(maintainer);
-                    }}
-                  />
-                </div>
-              ))}
+          <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-muted/20 p-3 sm:p-4">
+            {maintainers.length > 0 ? (
+              <ul className="flex min-w-0 flex-col gap-2">
+                {maintainers.map((maintainer, index) => {
+                  const user = users.find(u => u.username === maintainer.username);
+                  if (!user) return null;
 
-            <div className="flex min-w-0 flex-col items-stretch gap-2 sm:flex-row sm:items-end sm:gap-2">
-              <div className="min-w-0 w-full flex-1">
+                  return (
+                    <li key={`maintainer-${maintainer.username}-${index}`} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                      <div className="min-w-0">
+                        <UserCard user={user} showUserCountryFlag={showUserCountryFlag} />
+                      </div>
+                      <ActionButton
+                        action={Action.DELETE}
+                        onClick={() => {
+                          handleDeleteMaintainerClicked(maintainer);
+                        }}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="min-w-0 text-sm text-muted-foreground">{t('cbMaintainers')}</p>
+            )}
+
+            <div
+              className={cn(
+                'grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center',
+                maintainers.length > 0 && 'border-t border-border/60 pt-3',
+              )}
+            >
+              <div className="min-w-0">
                 <ComboBox
-                  menus={users.map(user => {
-                    const displayName = user.lastName ? `${user.firstName} ${user.lastName} (${user.username})` : `${user.firstName} (${user.username})`;
-                    return { text: displayName, value: user.username };
-                  })}
+                  menus={users
+                    .filter(user => !maintainers.some(m => m.username === user.username))
+                    .map(user => {
+                      const displayName = user.lastName ? `${user.firstName} ${user.lastName} (${user.username})` : `${user.firstName} (${user.username})`;
+                      return { text: displayName, value: user.username };
+                    })}
                   value={maintainerToAddUsername || ''}
                   searchEnabled={true}
                   onChange={(value: string) => {
@@ -981,7 +991,7 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
                   }}
                 />
               </div>
-              <div className="flex shrink-0 justify-end sm:pb-0.5">
+              <div className="justify-self-end">
                 <ActionButton
                   action={Action.ADD}
                   onClick={() => {
