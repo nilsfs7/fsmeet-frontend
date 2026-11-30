@@ -850,7 +850,7 @@
     "pageOverviewRegistrationStatus": "وضعیت شما",
     "pageOverviewRequireVisa": "به ویزا نیاز دارید؟",
     "pageOverviewBtnRequestVisa": "درخواست دعوت‌نامه",
-    "pageParticipantSectionTravelInfoDescription": "تاریخ‌های سفر را انتخاب کنید (اختیاری).",
+    "pageParticipantSectionTravelInfoDescription": "تاریخ‌های سفر را انتخاب کنید.",
     "pageParticipantSectionTravelInfoArrivalDate": "ورود",
     "pageParticipantSectionTravelInfoDepartureDate": "خروج از محل",
     "pageParticipantSectionUserInfoDescription": "اطلاعات شخصی را وارد کنید.",
@@ -894,7 +894,11 @@
     "statusPending": "در انتظار",
     "statusApproved": "تأییدشده",
     "statusDenied": "ردشده",
-    "daysLeft": "{count, plural, one {# روز باقی مانده} other {# روز باقی مانده}}"
+    "daysLeft": "{count, plural, one {# روز باقی مانده} other {# روز باقی مانده}}",
+    "requiredLegend": "* فیلد الزامی",
+    "errRequiredMissing": "لطفاً همه فیلدهای الزامی را پر کنید.",
+    "errCompetitionRequired": "حداقل یک رقابت را انتخاب کنید.",
+    "errShirtSizeRequired": "یک سایز تی‌شرت انتخاب کنید."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "ثبت‌نام با موفقیت ارسال شد.",
@@ -1125,7 +1129,9 @@
     "errRegistrationOrder": "مهلت ثبت‌نام نباید پیش از شروع ثبت‌نام باشد.",
     "errRegistrationAfterStart": "مهلت ثبت‌نام نباید پس از شروع رویداد باشد.",
     "reviewHintUnlisted": "رویدادتان تا زمان تأیید مدیر در فهرست عمومی قرار نمی‌گیرد. پس از ایجاد می‌توانید همه جزئیات دیگر را اضافه کنید.",
-    "pageEventTypeLaterHint": "محل، هزینه‌ها و مسابقات پس از ایجاد رویداد اضافه می‌شوند."
+    "pageEventTypeLaterHint": "محل، هزینه‌ها و مسابقات پس از ایجاد رویداد اضافه می‌شوند.",
+    "requiredLegend": "* فیلد الزامی",
+    "errRequiredMissing": "لطفاً همه فیلدهای الزامی را پر کنید."
   },
   "/events/manage": {
     "pageTitle": "مدیریت رویدادها",
@@ -1596,7 +1602,8 @@
     "columnTitleDescription": "توضیحات",
     "columnTitleCost": "هزینه",
     "columnTitleSelection": "انتخاب",
-    "cbShirtSize": "سایز تی‌شرت"
+    "cbShirtSize": "سایز تی‌شرت",
+    "hintMandatoryOffering": "این گزینه اجباری است و باید انتخاب شود."
   },
   "global/components/payment-details": {
     "title": "جزئیات پرداخت",

@@ -867,7 +867,7 @@
     "pageOverviewRegistrationStatus": "आपकी स्थिति",
     "pageOverviewRequireVisa": "वीज़ा चाहिए?",
     "pageOverviewBtnRequestVisa": "आमंत्रण पत्र अनुरोध करें",
-    "pageParticipantSectionTravelInfoDescription": "यात्रा की तारीखें चुनें (ऑप्शनल).",
+    "pageParticipantSectionTravelInfoDescription": "यात्रा की तारीखें चुनें.",
     "pageParticipantSectionTravelInfoArrivalDate": "आगमन",
     "pageParticipantSectionTravelInfoDepartureDate": "प्रस्थान",
     "pageParticipantSectionUserInfoDescription": "व्यक्तिगत जानकारी दर्ज करें।",
@@ -911,7 +911,11 @@
     "statusPending": "लंबित",
     "statusApproved": "स्वीकृत",
     "statusDenied": "अस्वीकृत",
-    "daysLeft": "{count, plural, one {# दिन शेष} other {# दिन शेष}}"
+    "daysLeft": "{count, plural, one {# दिन शेष} other {# दिन शेष}}",
+    "requiredLegend": "* अनिवार्य फ़ील्ड",
+    "errRequiredMissing": "कृपया सभी अनिवार्य फ़ील्ड भरें।",
+    "errCompetitionRequired": "कम से कम एक प्रतियोगिता चुनें।",
+    "errShirtSizeRequired": "टी-शर्ट का आकार चुनें।"
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "पंजीकरण सफलतापूर्वक सबमिट हुआ।",
@@ -1142,7 +1146,9 @@
     "errRegistrationOrder": "पंजीकरण की अंतिम तिथि पंजीकरण शुरू होने से पहले नहीं हो सकती।",
     "errRegistrationAfterStart": "पंजीकरण की अंतिम तिथि इवेंट शुरू होने के बाद नहीं हो सकती।",
     "reviewHintUnlisted": "एडमिन की स्वीकृति तक आपका इवेंट सूचीबद्ध नहीं होगा। बाकी विवरण आप बनाने के बाद जोड़ सकते हैं।",
-    "pageEventTypeLaterHint": "स्थान, शुल्क और प्रतियोगिताएँ इवेंट बनने के बाद जोड़ी जाती हैं।"
+    "pageEventTypeLaterHint": "स्थान, शुल्क और प्रतियोगिताएँ इवेंट बनने के बाद जोड़ी जाती हैं।",
+    "requiredLegend": "* अनिवार्य फ़ील्ड",
+    "errRequiredMissing": "कृपया सभी अनिवार्य फ़ील्ड भरें।"
   },
   "/events/manage": {
     "pageTitle": "इवेंट प्रबंधित करें",
@@ -1613,7 +1619,8 @@
     "columnTitleDescription": "विवरण",
     "columnTitleCost": "लागत",
     "columnTitleSelection": "चयन",
-    "cbShirtSize": "टी-शर्ट साइज"
+    "cbShirtSize": "टी-शर्ट साइज",
+    "hintMandatoryOffering": "यह अतिरिक्त वस्तु अनिवार्य है और इसे चुनना होगा।"
   },
   "global/components/payment-details": {
     "title": "भुगतान विवरण",

@@ -867,7 +867,7 @@
     "pageOverviewRegistrationStatus": "你的状态",
     "pageOverviewRequireVisa": "需要签证吗？",
     "pageOverviewBtnRequestVisa": "申请邀请函",
-    "pageParticipantSectionTravelInfoDescription": "选择出行日期（可选）。",
+    "pageParticipantSectionTravelInfoDescription": "选择出行日期。",
     "pageParticipantSectionTravelInfoArrivalDate": "到达",
     "pageParticipantSectionTravelInfoDepartureDate": "离开",
     "pageParticipantSectionUserInfoDescription": "填写个人信息。",
@@ -911,7 +911,11 @@
     "statusPending": "待审核",
     "statusApproved": "已通过",
     "statusDenied": "已拒绝",
-    "daysLeft": "剩余 {count} 天"
+    "daysLeft": "剩余 {count} 天",
+    "requiredLegend": "* 必填项",
+    "errRequiredMissing": "请填写所有必填项。",
+    "errCompetitionRequired": "请至少选择一项比赛。",
+    "errShirtSizeRequired": "请选择 T-shirt 尺码。"
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "报名已成功提交。",
@@ -1142,7 +1146,9 @@
     "errRegistrationOrder": "报名截止不能早于报名开始。",
     "errRegistrationAfterStart": "报名截止不能晚于活动开始。",
     "reviewHintUnlisted": "在管理员批准之前，你的活动不会公开显示。创建后可以补充所有其他信息。",
-    "pageEventTypeLaterHint": "地点、费用和比赛将在活动创建后添加。"
+    "pageEventTypeLaterHint": "地点、费用和比赛将在活动创建后添加。",
+    "requiredLegend": "* 必填项",
+    "errRequiredMissing": "请填写所有必填项。"
   },
   "/events/manage": {
     "pageTitle": "管理活动",
@@ -1613,7 +1619,8 @@
     "columnTitleDescription": "描述",
     "columnTitleCost": "费用",
     "columnTitleSelection": "选择",
-    "cbShirtSize": "T 恤尺码"
+    "cbShirtSize": "T 恤尺码",
+    "hintMandatoryOffering": "此项为必选，必须勾选。"
   },
   "global/components/payment-details": {
     "title": "付款详情",

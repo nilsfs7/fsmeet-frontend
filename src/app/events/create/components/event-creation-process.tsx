@@ -18,6 +18,7 @@ import { toDate, toUtcIso } from '@/lib/date';
 import ActionButton from '@/components/common/action-button';
 import { Action } from '@/domain/enums/action';
 import TextInput from '@/components/common/text-input';
+import { FieldLabel } from '@/components/common/field-label';
 import { DatePicker } from '@/components/common/date-picker';
 import { EventType } from '@/domain/enums/event-type';
 import ComboBox from '@/components/common/combo-box';
@@ -58,10 +59,10 @@ function FieldRow({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /** Stacked label + full-width control (date pickers, combo boxes). */
-function DateField({ label, children }: { label: string; children: ReactNode }) {
+function DateField({ id, label, required, children }: { id?: string; label: string; required?: boolean; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <div className="text-sm font-medium leading-none text-foreground">{label}</div>
+      <FieldLabel id={id ?? ''} label={label} required={required} className="text-sm font-medium leading-none text-foreground" />
       <div className="min-w-0 [&>button]:w-full [&_button[aria-haspopup=dialog]]:w-full">{children}</div>
     </div>
   );
@@ -419,6 +420,14 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
   // explain why "Next" is disabled instead of leaving the user guessing
   const validationHints: string[] = [];
   if (page === CreationProcessPage.GENERAL_DETAILS) {
+    const requiredMissing =
+      !eventName ||
+      (eventType !== EventType.COMPETITION_ONLINE && (!venueCountryCode || venueCountryCode === '')) ||
+      !dateFrom ||
+      !dateTo ||
+      !registrationDateFrom ||
+      !registrationDateTo;
+    if (requiredMissing) validationHints.push(t('errRequiredMissing'));
     if (eventName && eventName.length < 3) validationHints.push(t('errNameTooShort'));
     if (dateFrom && dateTo && dateFrom > dateTo) validationHints.push(t('errDateOrder'));
     if (registrationDateFrom && registrationDateTo && registrationDateFrom > registrationDateTo) validationHints.push(t('errRegistrationOrder'));
@@ -508,6 +517,7 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
                   label={t('pageGeneralDetailsInputName')}
                   placeholder="German Freestyle Football Championship 2023"
                   value={eventName}
+                  required
                   onChange={e => {
                     handleEventNameChanged(e.currentTarget.value);
                   }}
@@ -527,11 +537,13 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
                   )}
 
                   {eventType !== EventType.COMPETITION_ONLINE && (
-                    <DateField label={t('pageGeneralDetailsCbVenueCountry')}>
+                    <DateField id="venueCountry" label={t('pageGeneralDetailsCbVenueCountry')} required>
                       <ComboBox
+                        id="venueCountry"
                         menus={menuCountries}
                         value={venueCountryCode || eventAdmin?.countryCode || ''}
                         searchEnabled={true}
+                        required
                         onChange={(value: any) => {
                           handleVenueCountryCodeChanged(value);
                         }}
@@ -544,11 +556,13 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
               <section className={EDITOR_CARD_CLASS}>
                 <h2 className={SECTION_H2}>{t('sectionEventDates')}</h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <DateField label={t('pageGeneralDetailsDatePickerFrom')}>
+                  <DateField id="dateFrom" label={t('pageGeneralDetailsDatePickerFrom')} required>
                     <DatePicker
+                      id="dateFrom"
                       date={dateFrom ? toDate(dateFrom) : undefined}
                       fromDate={new Date(2020, 0, 1)}
                       toDate={addYears(new Date(), 2)}
+                      required
                       onChange={value => {
                         if (value) {
                           handleDateFromChanged(value);
@@ -556,11 +570,13 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
                       }}
                     />
                   </DateField>
-                  <DateField label={t('pageGeneralDetailsDatePickerTo')}>
+                  <DateField id="dateTo" label={t('pageGeneralDetailsDatePickerTo')} required>
                     <DatePicker
+                      id="dateTo"
                       date={dateTo ? toDate(dateTo) : undefined}
                       fromDate={new Date(2020, 0, 1)}
                       toDate={addYears(new Date(), 2)}
+                      required
                       onChange={value => {
                         if (value) {
                           handleDateToChanged(value);
@@ -574,11 +590,13 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
               <section className={EDITOR_CARD_CLASS}>
                 <h2 className={SECTION_H2}>{t('sectionRegistrationPeriod')}</h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <DateField label={t('pageGeneralDetailsDatePickerRegistrationFrom')}>
+                  <DateField id="registrationDateFrom" label={t('pageGeneralDetailsDatePickerRegistrationFrom')} required>
                     <DatePicker
+                      id="registrationDateFrom"
                       date={registrationDateFrom ? toDate(registrationDateFrom) : undefined}
                       fromDate={new Date(2020, 0, 1)}
                       toDate={addYears(new Date(), 2)}
+                      required
                       onChange={value => {
                         if (value) {
                           handleDateRegistrationFromChanged(value);
@@ -586,11 +604,13 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
                       }}
                     />
                   </DateField>
-                  <DateField label={t('pageGeneralDetailsDatePickerRegistrationTo')}>
+                  <DateField id="registrationDateTo" label={t('pageGeneralDetailsDatePickerRegistrationTo')} required>
                     <DatePicker
+                      id="registrationDateTo"
                       date={registrationDateTo ? toDate(registrationDateTo) : undefined}
                       fromDate={new Date(2020, 0, 1)}
                       toDate={addYears(new Date(), 2)}
+                      required
                       onChange={value => {
                         if (value) {
                           handleDateRegistrationToChanged(value);
@@ -600,6 +620,8 @@ export const EventCreationProcess = ({ eventAdmin }: IEventCreationProcess) => {
                   </DateField>
                 </div>
               </section>
+
+              <p className="text-sm text-muted-foreground">{t('requiredLegend')}</p>
 
               {validationHints.length > 0 && (
                 <ul

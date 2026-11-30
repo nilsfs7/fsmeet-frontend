@@ -842,7 +842,7 @@
     "pageOverviewRegistrationStatus": "Dein Status",
     "pageOverviewRequireVisa": "Brauchst du Visa?",
     "pageOverviewBtnRequestVisa": "Visa-Einladung anfordern",
-    "pageParticipantSectionTravelInfoDescription": "Wähle deine Reisedaten aus (optional).",
+    "pageParticipantSectionTravelInfoDescription": "Wähle deine Reisedaten aus.",
     "pageParticipantSectionTravelInfoArrivalDate": "Ankunft",
     "pageParticipantSectionTravelInfoDepartureDate": "Abreise",
     "pageParticipantSectionUserInfoDescription": "Gib deine Daten an.",
@@ -886,7 +886,11 @@
     "statusPending": "Ausstehend",
     "statusApproved": "Bestätigt",
     "statusDenied": "Abgelehnt",
-    "daysLeft": "{count, plural, one {noch # Tag} other {noch # Tage}}"
+    "daysLeft": "{count, plural, one {noch # Tag} other {noch # Tage}}",
+    "requiredLegend": "* Pflichtfeld",
+    "errRequiredMissing": "Bitte fülle alle Pflichtfelder aus.",
+    "errCompetitionRequired": "Wähle mindestens einen Wettbewerb aus.",
+    "errShirtSizeRequired": "Wähle eine T-Shirt-Größe aus."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "Registrierung erfolgreich eingereicht.",
@@ -1117,7 +1121,9 @@
     "errRegistrationOrder": "Der Anmeldeschluss darf nicht vor dem Anmeldebeginn liegen.",
     "errRegistrationAfterStart": "Der Anmeldeschluss darf nicht nach dem Eventbeginn liegen.",
     "reviewHintUnlisted": "Dein Event bleibt ungelistet, bis ein Admin es freigibt. Alle weiteren Details kannst du nach dem Erstellen ergänzen.",
-    "pageEventTypeLaterHint": "Ort, Gebühren und Wettbewerbe fügst du hinzu, nachdem das Event erstellt wurde."
+    "pageEventTypeLaterHint": "Ort, Gebühren und Wettbewerbe fügst du hinzu, nachdem das Event erstellt wurde.",
+    "requiredLegend": "* Pflichtfeld",
+    "errRequiredMissing": "Bitte fülle alle Pflichtfelder aus."
   },
   "/events/manage": {
     "pageTitle": "Events verwalten",
@@ -1588,7 +1594,8 @@
     "columnTitleDescription": "Beschreibung",
     "columnTitleCost": "Kosten",
     "columnTitleSelection": "Auswahl",
-    "cbShirtSize": "T-Shirt Größe"
+    "cbShirtSize": "T-Shirt Größe",
+    "hintMandatoryOffering": "Dieses Extra ist Pflicht und muss gewählt werden."
   },
   "global/components/payment-details": {
     "title": "Zahlungsdetails",

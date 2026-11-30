@@ -842,7 +842,7 @@
     "pageOverviewRegistrationStatus": "Tu estado",
     "pageOverviewRequireVisa": "¿Necesitas visas?",
     "pageOverviewBtnRequestVisa": "Solicitar una invitación para una visa",
-    "pageParticipantSectionTravelInfoDescription": "Seleccione las fechas de viaje (opcional).",
+    "pageParticipantSectionTravelInfoDescription": "Seleccione las fechas de viaje.",
     "pageParticipantSectionTravelInfoArrivalDate": "Llegada",
     "pageParticipantSectionTravelInfoDepartureDate": "Partida",
     "pageParticipantSectionUserInfoDescription": "Introduzca sus datos.",
@@ -886,7 +886,11 @@
     "statusPending": "Pendiente",
     "statusApproved": "Aprobado",
     "statusDenied": "Rechazado",
-    "daysLeft": "{count, plural, one {Queda # día} other {Quedan # días}}"
+    "daysLeft": "{count, plural, one {Queda # día} other {Quedan # días}}",
+    "requiredLegend": "* Campo obligatorio",
+    "errRequiredMissing": "Completa todos los campos obligatorios.",
+    "errCompetitionRequired": "Selecciona al menos una competición.",
+    "errShirtSizeRequired": "Selecciona una talla de camiseta."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "Registro enviado con éxito.",
@@ -1117,7 +1121,9 @@
     "errRegistrationOrder": "El cierre de inscripción no puede ser anterior a su apertura.",
     "errRegistrationAfterStart": "El cierre de inscripción no puede ser posterior al inicio del evento.",
     "reviewHintUnlisted": "Tu evento permanece oculto hasta que un admin lo apruebe. Puedes añadir el resto de detalles después de crearlo.",
-    "pageEventTypeLaterHint": "La ubicación, las cuotas y las competiciones se añaden después de crear el evento."
+    "pageEventTypeLaterHint": "La ubicación, las cuotas y las competiciones se añaden después de crear el evento.",
+    "requiredLegend": "* Campo obligatorio",
+    "errRequiredMissing": "Completa todos los campos obligatorios."
   },
   "/events/manage": {
     "pageTitle": "Gestionar eventos",
@@ -1588,7 +1594,8 @@
     "columnTitleDescription": "Descripción",
     "columnTitleCost": "Costo",
     "columnTitleSelection": "Selección",
-    "cbShirtSize": "Talla de camiseta"
+    "cbShirtSize": "Talla de camiseta",
+    "hintMandatoryOffering": "Este extra es obligatorio y debe seleccionarse."
   },
   "global/components/payment-details": {
     "title": "Payment Details",

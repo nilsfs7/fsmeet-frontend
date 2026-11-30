@@ -17,6 +17,8 @@ interface IDatePicker {
   defaultMonth?: Date;
   onChange?: (date: Date) => void;
   className?: string;
+  id?: string;
+  required?: boolean;
 }
 
 /** Month to open: selected date, else `defaultMonth`, clamped into [fromDate, toDate] (otherwise react-day-picker starts at today/toDate). */
@@ -28,7 +30,7 @@ function openingMonth(date: Date | undefined, defaultMonth: Date | undefined, fr
   return base;
 }
 
-export const DatePicker = ({ date, fromDate, toDate, defaultMonth, onChange }: IDatePicker) => {
+export const DatePicker = ({ date, fromDate, toDate, defaultMonth, onChange, className, id, required }: IDatePicker) => {
   const t = useTranslations('global/components/date-picker');
   const locale = useLocale();
 
@@ -41,7 +43,12 @@ export const DatePicker = ({ date, fromDate, toDate, defaultMonth, onChange }: I
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant={'outline'} className={cn('w-[168px] justify-start text-left font-normal', !date && 'text-muted-foreground')}>
+        <Button
+          id={id}
+          variant={'outline'}
+          aria-required={required || undefined}
+          className={cn('w-[168px] justify-start text-left font-normal', !date && 'text-muted-foreground', className)}
+        >
           <CalendarIcon className="mr-2 h-4 w-4" />
           <span className="truncate">{date && isValidDate(date) ? formatDateLong(date, locale, false) : t('placeholder')}</span>
         </Button>

@@ -867,7 +867,7 @@
     "pageOverviewRegistrationStatus": "Status Anda",
     "pageOverviewRequireVisa": "Perlu Visa?",
     "pageOverviewBtnRequestVisa": "Mohon Surat Jemputan",
-    "pageParticipantSectionTravelInfoDescription": "Pilih tarikh perjalanan (pilihan).",
+    "pageParticipantSectionTravelInfoDescription": "Pilih tarikh perjalanan.",
     "pageParticipantSectionTravelInfoArrivalDate": "Ketibaan",
     "pageParticipantSectionTravelInfoDepartureDate": "Berlepas",
     "pageParticipantSectionUserInfoDescription": "Masukkan maklumat peribadi.",
@@ -911,7 +911,11 @@
     "statusPending": "Menunggu",
     "statusApproved": "Diluluskan",
     "statusDenied": "Ditolak",
-    "daysLeft": "{count, plural, other {# hari lagi}}"
+    "daysLeft": "{count, plural, other {# hari lagi}}",
+    "requiredLegend": "* Medan wajib",
+    "errRequiredMissing": "Sila isi semua medan wajib.",
+    "errCompetitionRequired": "Pilih sekurang-kurangnya satu pertandingan.",
+    "errShirtSizeRequired": "Pilih saiz T-shirt."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "Pendaftaran berjaya dihantar.",
@@ -1142,7 +1146,9 @@
     "errRegistrationOrder": "Tarikh tutup pendaftaran tidak boleh sebelum pendaftaran dibuka.",
     "errRegistrationAfterStart": "Tarikh tutup pendaftaran tidak boleh selepas acara bermula.",
     "reviewHintUnlisted": "Acara anda kekal tidak disenaraikan sehingga diluluskan oleh admin. Anda boleh menambah butiran lain selepas menciptanya.",
-    "pageEventTypeLaterHint": "Lokasi, yuran dan pertandingan ditambah selepas acara dicipta."
+    "pageEventTypeLaterHint": "Lokasi, yuran dan pertandingan ditambah selepas acara dicipta.",
+    "requiredLegend": "* Medan wajib",
+    "errRequiredMissing": "Sila isi semua medan wajib."
   },
   "/events/manage": {
     "pageTitle": "Urus Acara",
@@ -1613,7 +1619,8 @@
     "columnTitleDescription": "Penerangan",
     "columnTitleCost": "Kos",
     "columnTitleSelection": "Pilihan",
-    "cbShirtSize": "Saiz T-Shirt"
+    "cbShirtSize": "Saiz T-Shirt",
+    "hintMandatoryOffering": "Tambahan ini wajib dan mesti dipilih."
   },
   "global/components/payment-details": {
     "title": "Butiran Pembayaran",

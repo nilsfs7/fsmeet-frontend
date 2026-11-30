@@ -25,6 +25,7 @@ interface IAttendeeChoiceList {
   checked?: EventRegistrationType;
   selectable?: boolean;
   hideVisitorOption?: boolean;
+  required?: boolean;
   onCheckedChange?: (registrationType: EventRegistrationType) => void;
 }
 
@@ -38,6 +39,7 @@ export const AttendeeChoice = ({
   checked,
   selectable = false,
   hideVisitorOption = false,
+  required = false,
   onCheckedChange,
 }: IAttendeeChoiceList) => {
   const t = useTranslations('global/components/attendee-choice');
@@ -78,8 +80,10 @@ export const AttendeeChoice = ({
   return (
     <TooltipProvider delayDuration={200}>
       <RadioGroup
+        id="registrationType"
         className="w-full min-w-0"
         value={checked}
+        aria-required={required || undefined}
         onValueChange={v => {
           if (v && onCheckedChange) onCheckedChange(v as EventRegistrationType);
         }}
