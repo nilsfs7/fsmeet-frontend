@@ -300,7 +300,7 @@
     "dlgEventDeletionTitle": "Event löschen",
     "dlgEventDeletionText": "Möchtest du das Event wirklich löschen?",
     "btnSave": "Speichern",
-    "toastFileTooBig": "Datei zu groß für den Browser-Speicher."
+    "toastFileTooBig": "Das Bild ist zu groß ({size}). Bitte wähle ein kleineres Bild, z. B. als JPEG."
   },
   "/events/eventid": {
     "dlgEventStateTitle": "Event Sichtbarkeit",

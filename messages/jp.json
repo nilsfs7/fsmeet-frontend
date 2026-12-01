@@ -325,7 +325,7 @@
     "dlgEventDeletionTitle": "イベントを削除",
     "dlgEventDeletionText": "このイベントを本当に削除しますか？",
     "btnSave": "保存",
-    "toastFileTooBig": "ファイルが大きすぎてブラウザに保存できません。"
+    "toastFileTooBig": "画像が大きすぎます（{size}）。JPEG など、より小さい画像を選んでください。"
   },
   "/events/eventid": {
     "dlgEventStateTitle": "イベントの公開設定",

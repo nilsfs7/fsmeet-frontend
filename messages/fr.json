@@ -300,7 +300,7 @@
     "dlgEventDeletionTitle": "Supprimer l'événement",
     "dlgEventDeletionText": "Voulez-vous vraiment supprimer cet événement ?",
     "btnSave": "Enregistrer",
-    "toastFileTooBig": "Fichier trop volumineux pour le stockage du navigateur."
+    "toastFileTooBig": "L'image est trop grande ({size}). Veuillez choisir une image plus petite, par exemple en JPEG."
   },
   "/events/eventid": {
     "dlgEventStateTitle": "Visibilité de l'événement",
