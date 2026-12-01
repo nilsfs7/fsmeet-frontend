@@ -325,7 +325,7 @@
     "dlgEventDeletionTitle": "इवेंट हटाएं",
     "dlgEventDeletionText": "क्या आप वास्तव में इस इवेंट को हटाना चाहते हैं?",
     "btnSave": "सहेजें",
-    "toastFileTooBig": "फ़ाइल ब्राउज़र स्टोरेज के लिए बहुत बड़ी है।"
+    "toastFileTooBig": "छवि बहुत बड़ी है ({size})। कृपया छोटी छवि चुनें, जैसे JPEG।"
   },
   "/events/eventid": {
     "dlgEventStateTitle": "इवेंट दृश्यता",

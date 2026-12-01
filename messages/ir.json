@@ -325,7 +325,7 @@
     "dlgEventDeletionTitle": "حذف رویداد",
     "dlgEventDeletionText": "آیا واقعاً می‌خواهید این رویداد را حذف کنید؟",
     "btnSave": "ذخیره",
-    "toastFileTooBig": "فایل برای فضای ذخیره‌سازی مرورگر بیش از حد بزرگ است."
+    "toastFileTooBig": "تصویر خیلی بزرگ است ({size}). لطفاً تصویر کوچک‌تری انتخاب کنید، مثلاً JPEG."
   },
   "/events/eventid": {
     "dlgEventStateTitle": "نمایش رویداد",

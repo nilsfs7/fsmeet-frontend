@@ -325,7 +325,7 @@
     "dlgEventDeletionTitle": "Padam Acara",
     "dlgEventDeletionText": "Adakah anda benar-benar mahu memadam acara ini?",
     "btnSave": "Simpan",
-    "toastFileTooBig": "Fail terlalu besar untuk storan pelayar."
+    "toastFileTooBig": "Imej terlalu besar ({size}). Sila pilih imej yang lebih kecil, misalnya JPEG."
   },
   "/events/eventid": {
     "dlgEventStateTitle": "Keterlihatan Acara",
