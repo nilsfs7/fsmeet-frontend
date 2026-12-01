@@ -43,6 +43,7 @@ import { LicenseType } from '../../domain/enums/license-type';
 import { cn } from '@/lib/utils';
 import { IconPhotoUp } from '@tabler/icons-react';
 import { FieldLabel } from '../common/field-label';
+import { compressImage } from '@/functions/compress-image';
 
 const EDITOR_CARD_CLASS = cn(
   'flex w-full max-w-2xl min-w-0 flex-col overflow-y-auto scrollbar-none',
@@ -154,11 +155,27 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
   const [imgPoster, setImgPoster] = useState<File>();
   const [imgPosterObjectURL, setImgPosterObjectURL] = useState<string>();
 
-  const uploadToClient = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files?.[0]) {
-      const i = e.target.files[0];
-      setImgPoster(i);
-      setImgPosterObjectURL(URL.createObjectURL(i));
+  const uploadToClient = async (e: ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.files?.[0];
+    if (!selected) {
+      return;
+    }
+
+    try {
+      const prepared = await compressImage(selected);
+      setImgPoster(prepared);
+      setImgPosterObjectURL(previous => {
+        if (previous) {
+          URL.revokeObjectURL(previous);
+        }
+        return URL.createObjectURL(prepared);
+      });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      toast.error(message);
+      console.error(message);
+    } finally {
+      e.target.value = '';
     }
   };
 

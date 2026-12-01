@@ -325,7 +325,7 @@
     "dlgEventDeletionTitle": "删除活动",
     "dlgEventDeletionText": "你确定要删除这个活动吗？",
     "btnSave": "保存",
-    "toastFileTooBig": "文件过大，无法保存在浏览器中。"
+    "toastFileTooBig": "图片过大（{size}）。请选择更小的图片，例如 JPEG。"
   },
   "/events/eventid": {
     "dlgEventStateTitle": "活动可见性",

@@ -325,7 +325,7 @@
     "dlgEventDeletionTitle": "حذف الفعالية",
     "dlgEventDeletionText": "هل تريد حقاً حذف هذه الفعالية؟",
     "btnSave": "حفظ",
-    "toastFileTooBig": "الملف أكبر من أن يُحفظ في المتصفح."
+    "toastFileTooBig": "الصورة كبيرة جداً ({size}). يرجى اختيار صورة أصغر، مثلاً بتنسيق JPEG."
   },
   "/events/eventid": {
     "dlgEventStateTitle": "ظهور الفعالية",
