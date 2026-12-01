@@ -867,7 +867,7 @@
     "pageOverviewRegistrationStatus": "حالتك",
     "pageOverviewRequireVisa": "هل تحتاج إلى تأشيرة؟",
     "pageOverviewBtnRequestVisa": "طلب خطاب دعوة",
-    "pageParticipantSectionTravelInfoDescription": "حدد تواريخ السفر (اختياري).",
+    "pageParticipantSectionTravelInfoDescription": "حدد تواريخ السفر.",
     "pageParticipantSectionTravelInfoArrivalDate": "الوصول",
     "pageParticipantSectionTravelInfoDepartureDate": "رحيل",
     "pageParticipantSectionUserInfoDescription": "أدخل المعلومات الشخصية.",
@@ -911,7 +911,11 @@
     "statusPending": "قيد الانتظار",
     "statusApproved": "مقبول",
     "statusDenied": "مرفوض",
-    "daysLeft": "{count, plural, one {متبقٍ يوم واحد} other {متبقٍ # أيام}}"
+    "daysLeft": "{count, plural, one {متبقٍ يوم واحد} other {متبقٍ # أيام}}",
+    "requiredLegend": "* حقل إلزامي",
+    "errRequiredMissing": "يرجى تعبئة جميع الحقول الإلزامية.",
+    "errCompetitionRequired": "اختر مسابقة واحدة على الأقل.",
+    "errShirtSizeRequired": "اختر مقاس التيشيرت."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "تم إرسال التسجيل بنجاح.",
@@ -1142,7 +1146,9 @@
     "errRegistrationOrder": "لا يمكن أن يكون موعد إغلاق التسجيل قبل فتحه.",
     "errRegistrationAfterStart": "لا يمكن أن يكون موعد إغلاق التسجيل بعد بدء الفعالية.",
     "reviewHintUnlisted": "تبقى فعاليتك غير مدرجة حتى يوافق عليها أحد المشرفين. يمكنك إضافة باقي التفاصيل بعد الإنشاء.",
-    "pageEventTypeLaterHint": "تتم إضافة الموقع والرسوم والمسابقات بعد إنشاء الفعالية."
+    "pageEventTypeLaterHint": "تتم إضافة الموقع والرسوم والمسابقات بعد إنشاء الفعالية.",
+    "requiredLegend": "* حقل إلزامي",
+    "errRequiredMissing": "يرجى تعبئة جميع الحقول الإلزامية."
   },
   "/events/manage": {
     "pageTitle": "إدارة الفعاليات",
@@ -1613,7 +1619,8 @@
     "columnTitleDescription": "الوصف",
     "columnTitleCost": "التكلفة",
     "columnTitleSelection": "الاختيار",
-    "cbShirtSize": "مقاس القميص"
+    "cbShirtSize": "مقاس القميص",
+    "hintMandatoryOffering": "هذه الإضافة إلزامية ويجب اختيارها."
   },
   "global/components/payment-details": {
     "title": "تفاصيل الدفع",

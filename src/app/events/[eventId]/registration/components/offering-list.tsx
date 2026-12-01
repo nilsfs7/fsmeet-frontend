@@ -1,6 +1,7 @@
 'use client';
 
 import ComboBox from '@/components/common/combo-box';
+import { FieldLabel } from '@/components/common/field-label';
 import { menuTShirtSizesWithUnspecified } from '@/domain/constants/menus/menu-t-shirt-sizes';
 import { CurrencyCode } from '@/domain/enums/currency-code';
 import { convertCurrencyIntegerToDecimal } from '@/functions/currency-conversion';
@@ -9,6 +10,7 @@ import { EventRegistrationType } from '@/domain/types/event-registration-type';
 import { Offering } from '@/domain/types/offering';
 import { useTranslations } from 'next-intl';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { registrationListScrollClass, registrationListShellClass } from './registration-list-layout';
 
@@ -40,6 +42,7 @@ export const OfferingList = ({
   const t = useTranslations('global/components/offering-list');
 
   return (
+    <TooltipProvider delayDuration={200}>
     <div className="flex w-full min-w-0 flex-col gap-3">
       <div className={registrationListShellClass}>
         <div className={registrationListScrollClass}>
@@ -64,6 +67,17 @@ export const OfferingList = ({
             <tbody>
               {offerings.map((offering, i) => {
                 const isMandatory = registrationType === EventRegistrationType.PARTICIPANT && offering.mandatoryForParticipant;
+                const checkbox = (
+                  <Checkbox
+                    id={`input-offering-${i}`}
+                    checked={!!checked[i] || isMandatory}
+                    disabled={!!disabled[i] || isMandatory}
+                    onCheckedChange={v => {
+                      if (onCheckedChange && offering.id) onCheckedChange(v === true, offering.id);
+                    }}
+                    className="shrink-0"
+                  />
+                );
                 return (
                   <tr key={i} className="border-b border-border/50 last:border-b-0 hover:bg-muted/25 dark:hover:bg-muted/20">
                     <td className="min-w-0 max-w-48 wrap-break-word py-2.5 pl-3 pr-1 sm:max-w-none sm:pr-2 sm:py-3 sm:pl-3">
@@ -78,15 +92,18 @@ export const OfferingList = ({
                     {selectable && (
                       <td className="w-12 min-w-12 p-0 text-center sm:pl-0">
                         <div className="flex min-h-10 w-full items-center justify-center sm:min-h-12">
-                          <Checkbox
-                            id={`input-offering-${i}`}
-                            checked={!!checked[i] || isMandatory}
-                            disabled={!!disabled[i] || isMandatory}
-                            onCheckedChange={v => {
-                              if (onCheckedChange && offering.id) onCheckedChange(v === true, offering.id);
-                            }}
-                            className="shrink-0"
-                          />
+                          {isMandatory ? (
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <span className="inline-flex">{checkbox}</span>
+                              </TooltipTrigger>
+                              <TooltipContent side="top" className="max-w-xs text-left">
+                                <p>{t('hintMandatoryOffering')}</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          ) : (
+                            checkbox
+                          )}
                         </div>
                       </td>
                     )}
@@ -111,11 +128,13 @@ export const OfferingList = ({
             )}
           >
             <div className="grid min-w-0 grid-cols-1 items-center gap-2 sm:grid-cols-2 sm:gap-3">
-              <div className="min-w-0 text-sm font-medium leading-none">{t('cbShirtSize')}</div>
+              <FieldLabel id="offeringTShirtSize" label={t('cbShirtSize')} required className="min-w-0 text-sm font-medium leading-none" />
               <div className="flex w-full min-w-0">
                 <ComboBox
+                  id="offeringTShirtSize"
                   menus={menuTShirtSizesWithUnspecified}
                   value={tShirtSize || menuTShirtSizesWithUnspecified[0].value}
+                  required
                   onChange={value => {
                     if (onShirtSizeChange) onShirtSizeChange(value);
                   }}
@@ -125,5 +144,6 @@ export const OfferingList = ({
           </div>
         )}
     </div>
+    </TooltipProvider>
   );
 };

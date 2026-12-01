@@ -368,9 +368,14 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
       <Dialog title={t('dlgRegistrationInfoTitle')} queryParam="info" onCancel={handleCancelDialogClicked}>
         {registrationSelected && (
           <div className="flex flex-col gap-3">
-            <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-muted/50 px-3 py-2.5">
-              <span className="min-w-0 truncate font-semibold text-foreground">{formatRegistrantFullName(registrationSelected.user)}</span>
-              {statusChip(registrationSelected.status)}
+            <div className="flex min-w-0 items-start justify-between gap-3 rounded-xl bg-muted/50 px-3 py-2.5">
+              <div className="min-w-0 flex-1">
+                <div className="wrap-break-word font-semibold text-foreground">{formatRegistrantFullName(registrationSelected.user)}</div>
+                {registrationSelected.user.nickName?.trim() && (
+                  <div className="mt-0.5 wrap-break-word text-sm text-muted-foreground">{registrationSelected.user.nickName.trim()}</div>
+                )}
+              </div>
+              <div className="shrink-0">{statusChip(registrationSelected.status)}</div>
             </div>
             <dl className="divide-y divide-border">
               {infoRow(t('dlgRegistrationInfoType'), typeLabel(registrationSelected.type))}

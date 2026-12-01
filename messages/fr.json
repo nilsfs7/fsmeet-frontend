@@ -842,7 +842,7 @@
     "pageOverviewRegistrationStatus": "Votre statut",
     "pageOverviewRequireVisa": "Avez-vous besoin de visas ?",
     "pageOverviewBtnRequestVisa": "Demander une invitation de visa",
-    "pageParticipantSectionTravelInfoDescription": "Sélectionnez les dates de voyage (facultatif).",
+    "pageParticipantSectionTravelInfoDescription": "Sélectionnez les dates de voyage.",
     "pageParticipantSectionTravelInfoArrivalDate": "Arrivée",
     "pageParticipantSectionTravelInfoDepartureDate": "Départ",
     "pageParticipantSectionUserInfoDescription": "Entrez vos coordonnées.",
@@ -886,7 +886,11 @@
     "statusPending": "En attente",
     "statusApproved": "Approuvé",
     "statusDenied": "Refusé",
-    "daysLeft": "{count, plural, one {# jour restant} other {# jours restants}}"
+    "daysLeft": "{count, plural, one {# jour restant} other {# jours restants}}",
+    "requiredLegend": "* Champ obligatoire",
+    "errRequiredMissing": "Veuillez renseigner tous les champs obligatoires.",
+    "errCompetitionRequired": "Sélectionnez au moins une compétition.",
+    "errShirtSizeRequired": "Sélectionnez une taille de T-shirt."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "Inscription soumise avec succès.",
@@ -1117,7 +1121,9 @@
     "errRegistrationOrder": "La clôture des inscriptions ne peut pas précéder leur ouverture.",
     "errRegistrationAfterStart": "La clôture des inscriptions ne peut pas être après le début de l'événement.",
     "reviewHintUnlisted": "Ton événement reste non répertorié jusqu'à sa validation par un admin. Tu pourras ajouter tous les autres détails après la création.",
-    "pageEventTypeLaterHint": "Le lieu, les frais et les compétitions s'ajoutent une fois l'événement créé."
+    "pageEventTypeLaterHint": "Le lieu, les frais et les compétitions s'ajoutent une fois l'événement créé.",
+    "requiredLegend": "* Champ obligatoire",
+    "errRequiredMissing": "Veuillez renseigner tous les champs obligatoires."
   },
   "/events/manage": {
     "pageTitle": "Gérer les événements",
@@ -1588,7 +1594,8 @@
     "columnTitleDescription": "Description",
     "columnTitleCost": "Coût",
     "columnTitleSelection": "Sélection",
-    "cbShirtSize": "Taille du T-shirt"
+    "cbShirtSize": "Taille du T-shirt",
+    "hintMandatoryOffering": "Cet extra est obligatoire et doit être sélectionné."
   },
   "global/components/payment-details": {
     "title": "Détails de paiement",

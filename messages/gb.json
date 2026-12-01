@@ -867,7 +867,7 @@
     "pageOverviewRegistrationStatus": "Your Status",
     "pageOverviewRequireVisa": "Need Visa?",
     "pageOverviewBtnRequestVisa": "Request Invitation Letter",
-    "pageParticipantSectionTravelInfoDescription": "Select travel dates (optional).",
+    "pageParticipantSectionTravelInfoDescription": "Select travel dates.",
     "pageParticipantSectionTravelInfoArrivalDate": "Arrival",
     "pageParticipantSectionTravelInfoDepartureDate": "Departure",
     "pageParticipantSectionUserInfoDescription": "Enter personal information.",
@@ -911,7 +911,11 @@
     "statusPending": "Pending",
     "statusApproved": "Approved",
     "statusDenied": "Denied",
-    "daysLeft": "{count, plural, one {# day left} other {# days left}}"
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "requiredLegend": "* Required field",
+    "errRequiredMissing": "Please fill in all required fields.",
+    "errCompetitionRequired": "Select at least one competition.",
+    "errShirtSizeRequired": "Select a T-shirt size."
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "Registration successfully submitted.",
@@ -1142,7 +1146,9 @@
     "errRegistrationOrder": "The registration deadline must not be before registration opens.",
     "errRegistrationAfterStart": "The registration deadline must not be after the event starts.",
     "reviewHintUnlisted": "Your event stays unlisted until an admin approves it. You can add all further details after creating it.",
-    "pageEventTypeLaterHint": "Location, fees and competitions are added after the event has been created."
+    "pageEventTypeLaterHint": "Location, fees and competitions are added after the event has been created.",
+    "requiredLegend": "* Required field",
+    "errRequiredMissing": "Please fill in all required fields."
   },
   "/events/manage": {
     "pageTitle": "Manage Events",
@@ -1613,7 +1619,8 @@
     "columnTitleDescription": "Description",
     "columnTitleCost": "Cost",
     "columnTitleSelection": "Selection",
-    "cbShirtSize": "T-Shirt Size"
+    "cbShirtSize": "T-Shirt Size",
+    "hintMandatoryOffering": "This extra is mandatory and must be selected."
   },
   "global/components/payment-details": {
     "title": "Payment Details",
