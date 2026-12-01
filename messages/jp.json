@@ -867,7 +867,7 @@
     "pageOverviewRegistrationStatus": "あなたのステータス",
     "pageOverviewRequireVisa": "ビザが必要ですか？",
     "pageOverviewBtnRequestVisa": "招待状を依頼",
-    "pageParticipantSectionTravelInfoDescription": "旅行日程を選択してください（任意）。",
+    "pageParticipantSectionTravelInfoDescription": "旅行日程を選択してください。",
     "pageParticipantSectionTravelInfoArrivalDate": "到着",
     "pageParticipantSectionTravelInfoDepartureDate": "出発",
     "pageParticipantSectionUserInfoDescription": "個人情報を入力してください。",
@@ -911,7 +911,11 @@
     "statusPending": "保留中",
     "statusApproved": "承認済み",
     "statusDenied": "却下",
-    "daysLeft": "残り{count}日"
+    "daysLeft": "残り{count}日",
+    "requiredLegend": "* 必須項目",
+    "errRequiredMissing": "必須項目をすべて入力してください。",
+    "errCompetitionRequired": "少なくとも1つの競技を選択してください。",
+    "errShirtSizeRequired": "Tシャツのサイズを選択してください。"
   },
   "/events/eventid/registration/completed": {
     "registrationSuccess": "参加登録が送信されました。",
@@ -1142,7 +1146,9 @@
     "errRegistrationOrder": "登録締切は登録開始より前にできません。",
     "errRegistrationAfterStart": "登録締切はイベント開始より後にできません。",
     "reviewHintUnlisted": "管理者が承認するまで、イベントは非公開のままです。その他の詳細は作成後に追加できます。",
-    "pageEventTypeLaterHint": "会場、料金、競技はイベント作成後に追加します。"
+    "pageEventTypeLaterHint": "会場、料金、競技はイベント作成後に追加します。",
+    "requiredLegend": "* 必須項目",
+    "errRequiredMissing": "必須項目をすべて入力してください。"
   },
   "/events/manage": {
     "pageTitle": "イベント管理",
@@ -1613,7 +1619,8 @@
     "columnTitleDescription": "説明",
     "columnTitleCost": "費用",
     "columnTitleSelection": "選択",
-    "cbShirtSize": "Tシャツサイズ"
+    "cbShirtSize": "Tシャツサイズ",
+    "hintMandatoryOffering": "このオプションは必須のため、選択する必要があります。"
   },
   "global/components/payment-details": {
     "title": "支払い詳細",

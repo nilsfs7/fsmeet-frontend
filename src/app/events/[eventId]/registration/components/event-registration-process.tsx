@@ -16,7 +16,7 @@ import { EventRegistrationInfo } from '@/domain/types/event-registration-info';
 import Link from 'next/link';
 import { EventRegistrationType } from '@/domain/types/event-registration-type';
 import { createEventRegistration_v1, createEventRegistration_v2, createEventRegistrationCheckout, deleteEventRegistration, getEventRegistration } from '@/infrastructure/clients/event.client';
-import { IconCircleCheck, IconCircleX, IconHourglass, IconPlaneDeparture, IconUserQuestion } from '@tabler/icons-react';
+import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconHourglass, IconPlaneDeparture, IconUserQuestion } from '@tabler/icons-react';
 import { EventRegistrationStatus } from '@/domain/enums/event-registration-status';
 import { addDays, differenceInDays, differenceInYears, startOfDay, subDays, subYears } from 'date-fns';
 import { toDate, toUtcIso } from '@/lib/date';
@@ -35,6 +35,7 @@ import { menuTShirtSizesWithUnspecified } from '@/domain/constants/menus/menu-t-
 import TextareaAutosize from 'react-textarea-autosize';
 import { Accommodation } from '@/domain/types/accommodation';
 import TextInput from '@/components/common/text-input';
+import { FieldLabel } from '@/components/common/field-label';
 import { DatePicker } from '@/components/common/date-picker';
 import { prefixRequired } from '@/functions/prefix-required';
 import { updateUser } from '@/infrastructure/clients/user.client';
@@ -66,10 +67,10 @@ const FIELD_ROW_CLASS = 'grid min-w-0 grid-cols-1 gap-1.5 sm:grid-cols-[minmax(0
 const FIELD_LABEL_CLASS = 'min-w-0 text-sm font-medium leading-tight text-foreground/80';
 const FIELD_CONTROL_CLASS = 'min-w-0 w-full';
 
-function RegistrationFieldRow({ label, children }: { label: string; children: ReactNode }) {
+function RegistrationFieldRow({ id, label, required, children }: { id?: string; label: string; required?: boolean; children: ReactNode }) {
   return (
     <div className={FIELD_ROW_CLASS}>
-      <div className={FIELD_LABEL_CLASS}>{label}</div>
+      <FieldLabel id={id ?? ''} label={label} required={required} className={FIELD_LABEL_CLASS} />
       <div className={FIELD_CONTROL_CLASS}>{children}</div>
     </div>
   );
@@ -355,6 +356,22 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
 
     return false;
   };
+
+  const shirtSizeSelectionRequired = event.offerings.some(off => {
+    return Boolean(off.includesShirt && off.id && offeringOrders.includes(off.id));
+  });
+  const shirtSizeMissing = shirtSizeSelectionRequired && offeringTShirtSize === menuTShirtSizesWithUnspecified[0].value;
+
+  const registrationTypePageHints: string[] = [];
+  if (page === RegistrationProcessPage.REGISTRATION_TYPE) {
+    const requiredMissing =
+      !user.firstName ||
+      !user.lastName ||
+      !user.birthday ||
+      !registrationType ||
+      (event.type === EventType.COMPETITION_ONLINE && (!phoneCountryCode || !phoneNumber));
+    if (requiredMissing) registrationTypePageHints.push(t('errRequiredMissing'));
+  }
 
   const nextButtonShown = (): boolean => {
     if (page !== RegistrationProcessPage.CHECKOUT_OVERVIEW && registrationStatus === 'Unregistered') {
@@ -896,8 +913,16 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                 {page && page === RegistrationProcessPage.REGISTRATION_TYPE && (
                   <div className="flex flex-col gap-4">
                     <section className={registrationFormPanelClass}>
-                      <h2 className={registrationSectionHeadingClass}>{t('pageParticipantSectionRegistrationTypeDescription')}</h2>
+                      <h2 className={registrationSectionHeadingClass}>
+                        <FieldLabel
+                          id="registrationType"
+                          label={t('pageParticipantSectionRegistrationTypeDescription')}
+                          required
+                          className={registrationSectionHeadingClass}
+                        />
+                      </h2>
                       <AttendeeChoice
+                        required
                         participantFee={event.paymentMethodStripe.enabled && event.paymentMethodStripe.coverProviderFee ? event.participationFeeIncPaymentCosts : event.participationFee}
                         visitorFee={event.paymentMethodStripe.enabled && event.paymentMethodStripe.coverProviderFee ? event.visitorFeeIncPaymentCosts : event.visitorFee}
                         eventType={event.type}
@@ -946,6 +971,7 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                           id={'firstName'}
                           label={t('pageParticipantSectionUserInfoFirstName')}
                           value={user.firstName}
+                          required
                           onChange={e => {
                             handleFirstNameChanged(e.currentTarget.value);
                           }}
@@ -955,6 +981,7 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                           id={'lastName'}
                           label={t('pageParticipantSectionUserInfoLastName')}
                           value={user.lastName}
+                          required
                           onChange={e => {
                             handleLastNameChanged(e.currentTarget.value);
                           }}
@@ -971,11 +998,13 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                           />
                         )}
 
-                        <RegistrationFieldRow label={t('pageParticipantSectionUserInfoBirthday')}>
+                        <RegistrationFieldRow id="birthday" label={t('pageParticipantSectionUserInfoBirthday')} required>
                           <DatePicker
+                            id="birthday"
                             date={toDate(user.birthday)}
                             fromDate={new Date(1970, 0, 1)}
                             toDate={subYears(new Date(), 6)}
+                            required
                             onChange={value => {
                               handleBirthdayChanged(value);
                             }}
@@ -985,13 +1014,19 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                         {user.type !== UserType.FAN && (
                           <>
                             {(event.type == EventType.COMPETITION_ONLINE || event.registrationCollectPhoneNumber) && registrationType !== EventRegistrationType.VISITOR && (
-                              <RegistrationFieldRow label={t('pageParticipantSectionUserPhoneNumber')}>
+                              <RegistrationFieldRow
+                                id="phoneNumber"
+                                label={t('pageParticipantSectionUserPhoneNumber')}
+                                required={event.type === EventType.COMPETITION_ONLINE}
+                              >
                                 <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-end sm:gap-2">
                                   <div className="min-w-0 w-full flex-1">
                                     <ComboBox
+                                      id="phoneCountryCode"
                                       menus={menuPhoneCountryCodesWithUnspecified}
                                       value={user.phoneCountryCode ? user.phoneCountryCode?.toString() : menuPhoneCountryCodesWithUnspecified[0].value}
                                       searchEnabled={true}
+                                      required={event.type === EventType.COMPETITION_ONLINE}
                                       onChange={(value: any) => {
                                         handlePhoneCountryCodeChanged(value);
                                       }}
@@ -1005,6 +1040,7 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                                       type="tel"
                                       placeholder="1516 123456"
                                       value={user.phoneNumber?.toString() || ''}
+                                      required={event.type === EventType.COMPETITION_ONLINE}
                                       onChange={e => {
                                         handlePhoneNumberChanged(e.currentTarget.value);
                                       }}
@@ -1027,12 +1063,28 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                         )}
                       </div>
                     </section>
+
+                    {registrationTypePageHints.length > 0 && (
+                      <ul
+                        className="flex flex-col gap-1.5 rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+                        role="status"
+                      >
+                        {registrationTypePageHints.map(h => (
+                          <li key={h} className="flex items-start gap-2">
+                            <IconAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <p className="text-sm text-muted-foreground">{t('requiredLegend')}</p>
                   </div>
                 )}
 
                 {/* Page: Competitions */}
                 {page && page === RegistrationProcessPage.COMPETITIONS && (
                   <div className={registrationStepClass}>
+                    <FieldLabel id="competitions" label={t('stepCompetitions')} required className={registrationSectionHeadingClass} />
                     <p className={registrationStepIntroTextClass}>{t('pageCompetitionDescription')}</p>
 
                     <CompetitionList
@@ -1080,6 +1132,19 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                         if (comId) handleCheckBoxSignUpForCompChanged(comId);
                       }}
                     />
+
+                    {compSignUps.length === 0 && (
+                      <ul
+                        className="flex flex-col gap-1.5 rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+                        role="status"
+                      >
+                        <li className="flex items-start gap-2">
+                          <IconAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                          {t('errCompetitionRequired')}
+                        </li>
+                      </ul>
+                    )}
+                    <p className="text-sm text-muted-foreground">{t('requiredLegend')}</p>
                   </div>
                 )}
 
@@ -1105,6 +1170,19 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                         setOfferingShirtSize(size);
                       }}
                     />
+
+                    {shirtSizeSelectionRequired && shirtSizeMissing && (
+                      <ul
+                        className="flex flex-col gap-1.5 rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+                        role="status"
+                      >
+                        <li className="flex items-start gap-2">
+                          <IconAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                          {t('errShirtSizeRequired')}
+                        </li>
+                      </ul>
+                    )}
+                    {shirtSizeSelectionRequired && <p className="text-sm text-muted-foreground">{t('requiredLegend')}</p>}
                   </div>
                 )}
 
