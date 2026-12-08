@@ -88,14 +88,17 @@ export async function getEventChatMessages(
   chatId: string,
   session: Session | null,
   before?: string,
-  limit: number = EVENT_CHAT_PAGE_SIZE,
 ): Promise<ReadEventChatMessageResponseDto[]> {
-  const query = new URLSearchParams({ limit: String(limit) });
+  // Do not send `limit`: the backend reads query params as strings and rejects `limit` with
+  // 400 "limit must be a positive number." (Number.isFinite on a string; ValidationPipe without transform).
+  // Without `limit` the backend uses its default page size of 50.
+  const query = new URLSearchParams();
   if (before) {
     query.set('before', before);
   }
+  const queryString = query.toString();
 
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/events/${eventId}/chats/${chatId}/messages?${query.toString()}`;
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/events/${eventId}/chats/${chatId}/messages${queryString ? `?${queryString}` : ''}`;
 
   const response = await fetch(url, {
     method: 'GET',

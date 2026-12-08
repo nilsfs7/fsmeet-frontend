@@ -3,7 +3,6 @@
 import ActionButton from '@/components/common/action-button';
 import { Action } from '@/domain/enums/action';
 import { Event } from '@/domain/types/event';
-import { Toaster } from 'sonner';
 import { formatLocalDate } from '@/lib/date';
 import { ConfigOptions, download, generateCsv, mkConfig } from 'export-to-csv';
 import { EventRegistration } from '@/domain/types/event-registration';
@@ -90,7 +89,7 @@ export const ActionButtonDownloadList = ({ event, competitions, registrations, o
 
   return (
     <>
-      <Toaster richColors />
+      {/* no <Toaster /> here: RegistrationsList on the same page already renders one (a second one would duplicate toasts) */}
 
       {registrations.length > 0 && <ActionButton action={Action.DOWNLOAD} onClick={handleDownloadResultsClicked} />}
     </>

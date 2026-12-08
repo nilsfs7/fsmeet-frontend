@@ -20,6 +20,7 @@ import {
   getEventChats,
 } from '@/infrastructure/clients/event-chat.client';
 import { ReadEventChatMessageResponseDto } from '@/infrastructure/clients/dtos/event-chat/read-event-chat-message.response.dto';
+import { ReadEventChatResponseDto } from '@/infrastructure/clients/dtos/event-chat/read-event-chat.response.dto';
 
 const POLL_INTERVAL_MS = 10_000;
 
@@ -32,12 +33,23 @@ interface IEventChatDialog {
   participantName?: string;
 }
 
-/** Merges polled messages into the loaded (oldest first) thread; known ids are kept as they are. */
+/**
+ * Merges polled messages into the loaded (oldest first) thread; known ids are kept as they are.
+ * Locally shown messages (sent, but not yet confirmed by a history load) are replaced by the fetched page.
+ */
 function mergeNewMessages(current: ReadEventChatMessageResponseDto[], fetchedNewestFirst: ReadEventChatMessageResponseDto[]): ReadEventChatMessageResponseDto[] {
-  const known = new Set(current.map(message => message.id));
+  const base = fetchedNewestFirst.length > 0 ? current.filter(message => !isLocalMessage(message)) : current;
+  const known = new Set(base.map(message => message.id));
   const added = fetchedNewestFirst.filter(message => !known.has(message.id)).reverse();
 
-  return added.length > 0 ? [...current, ...added] : current;
+  return added.length > 0 || base !== current ? [...base, ...added] : current;
+}
+
+/** Prefix of ids of messages that are shown locally because the history could not be (re)loaded after sending. */
+const LOCAL_MESSAGE_ID_PREFIX = 'local:';
+
+function isLocalMessage(message: ReadEventChatMessageResponseDto): boolean {
+  return message.id.startsWith(LOCAL_MESSAGE_ID_PREFIX);
 }
 
 function senderLabel(message: ReadEventChatMessageResponseDto): string {
@@ -55,6 +67,7 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
   const listRef = useRef<HTMLDivElement>(null);
   const stickToBottomRef = useRef(true);
   const previousScrollHeightRef = useRef<number | null>(null);
+  const sendingRef = useRef(false);
 
   const [chatId, setChatId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ReadEventChatMessageResponseDto[]>([]);
@@ -86,6 +99,9 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
           if (!cancelled) setLoading(false);
           return;
         }
+
+        // remember the chat before loading its history, so sending posts into it even if the history fails to load
+        if (!cancelled) setChatId(chat.id);
 
         const latest = await getEventChatMessages(eventId, chat.id, sessionRef.current);
         if (cancelled) return;
@@ -119,6 +135,9 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
       try {
         const latest = await getEventChatMessages(eventId, chatId, sessionRef.current);
         setMessages(current => mergeNewMessages(current, latest));
+        if (latest.length > 0) {
+          setLoadError(undefined);
+        }
       } catch (error: unknown) {
         console.error(error instanceof Error ? error.message : String(error));
       }
@@ -171,34 +190,56 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
     }
   };
 
-  const reloadLatest = async (id: string) => {
-    const latest = await getEventChatMessages(eventId, id, sessionRef.current);
+  /** Message shown locally after a successful send when the history cannot be loaded. Replaced by the next successful load / poll. */
+  const showLocalMessage = (id: string, text: string) => {
+    const user = sessionRef.current?.user;
+    const local: ReadEventChatMessageResponseDto = {
+      id: `${LOCAL_MESSAGE_ID_PREFIX}${Date.now()}`,
+      chatId: id,
+      sender: { username: user?.username ?? '', imageUrl: user?.imageUrl ?? '', firstName: '', lastName: '' },
+      body: text,
+      createdAt: new Date().toISOString(),
+    };
     stickToBottomRef.current = true;
-    setChatId(id);
-    setMessages([...latest].reverse());
-    setHasOlder(latest.length >= EVENT_CHAT_PAGE_SIZE);
+    setMessages(current => [...current, local]);
+  };
+
+  /** Reloads the latest page after sending. A failed reload must not look like a failed send: the sent text is shown locally instead. */
+  const refreshAfterSend = async (id: string, text: string) => {
+    try {
+      const latest = await getEventChatMessages(eventId, id, sessionRef.current);
+      stickToBottomRef.current = true;
+      setMessages([...latest].reverse());
+      setHasOlder(latest.length >= EVENT_CHAT_PAGE_SIZE);
+      setLoadError(undefined);
+    } catch (error: unknown) {
+      console.error(error instanceof Error ? error.message : String(error));
+      showLocalMessage(id, text);
+    }
   };
 
   const postMessage = async (id: string, text: string) => {
     const created = await createEventChatMessage(eventId, id, text, sessionRef.current);
     stickToBottomRef.current = true;
     setMessages(current => mergeNewMessages(current, [created]));
+    setLoadError(undefined);
   };
 
   const handleSendClicked = async () => {
     const text = draft.trim();
-    if (!text || sending) {
+    if (!text || sendingRef.current) {
       return;
     }
 
+    sendingRef.current = true;
     setSending(true);
     try {
       if (chatId) {
         await postMessage(chatId, text);
       } else {
+        let created: ReadEventChatResponseDto;
         try {
-          const chat = await createEventChat(eventId, participantUsername, text, sessionRef.current);
-          await reloadLatest(chat.id);
+          created = await createEventChat(eventId, participantUsername, text, sessionRef.current);
         } catch (error: unknown) {
           // 409: a chat with this participant exists already (e.g. started by another maintainer): post into it instead
           if (!(error instanceof EventChatError) || error.status !== 409) {
@@ -211,9 +252,19 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
             throw error;
           }
 
-          await postMessage(existing.id, text);
+          // postMessage appends the created message to the thread itself
           setChatId(existing.id);
+          await postMessage(existing.id, text);
+          setDraft('');
+          return;
         }
+
+        // POST /chats already stored the first message: it counts as sent. Remember the chat and clear the composer
+        // before (re)loading the history, so a failed history load neither shows a send error nor keeps the text.
+        setChatId(created.id);
+        setDraft('');
+        await refreshAfterSend(created.id, text);
+        return;
       }
 
       setDraft('');
@@ -225,6 +276,7 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
       }
       console.error(error instanceof Error ? error.message : String(error));
     } finally {
+      sendingRef.current = false;
       setSending(false);
     }
   };
@@ -243,7 +295,7 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
         aria-live="polite"
       >
         {loading && <p className="m-auto text-sm text-muted-foreground">{t('textLoading')}</p>}
-        {!loading && loadError && (
+        {!loading && loadError && messages.length === 0 && (
           <p className="m-auto text-center text-sm text-destructive" role="alert">
             {t('errLoad')} ({loadError})
           </p>
