@@ -3,6 +3,7 @@ export enum Action {
   ACCEPT,
   BACK,
   CANCEL,
+  CHAT,
   COMMENT,
   COPY,
   DENY,

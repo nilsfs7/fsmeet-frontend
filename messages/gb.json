@@ -423,7 +423,8 @@
     "toastReplyPosted": "Reply posted",
     "btnPostComment": "Post comment",
     "btnPostReply": "Post reply",
-    "btnReply": "Reply"
+    "btnReply": "Reply",
+    "adminPanelBtnChatsToolTip": "Chats with participants"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "Manage Accommodations",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "Register as",
     "dlgAddRegistrationFanHint": "Fans can only be added as visitors.",
     "dlgAddRegistrationConfirm": "Add",
-    "toastAdded": "{name} added"
+    "toastAdded": "{name} added",
+    "btnMessageToolTip": "Send message",
+    "btnMessage": "Send message"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "Event Registration Overview",
@@ -1825,5 +1828,24 @@
     "appText": "Events, results and your registrations, always with you. Get the free FSMeet app for iPhone and Android.",
     "qrTitle": "QR code to the FSMeet app",
     "qrHint": "Scan with your phone to get the app"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "Chat with {name}",
+    "infoNotification": "The participant gets a push notification in the FSMeet app. If the app is not installed, they receive an email with a link to download it. They can reply in the app.",
+    "textLoading": "Loading messages …",
+    "errLoad": "The chat could not be loaded.",
+    "textNoMessages": "No messages yet. Write the first message.",
+    "btnLoadOlder": "Load older messages",
+    "placeholderMessage": "Write a message (Ctrl+Enter to send)",
+    "btnSend": "Send",
+    "errForbidden": "You are not allowed to message this user."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "Chats",
+    "textHowToStart": "Start new chats from the participants list with the message icon.",
+    "linkAttendees": "Go to participants list",
+    "errLoad": "The chat could not be loaded.",
+    "textNoChats": "No chats for this event yet.",
+    "textNoMessagesYet": "No messages yet"
   }
 }

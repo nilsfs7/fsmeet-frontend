@@ -423,7 +423,8 @@
     "toastReplyPosted": "जवाब पोस्ट हो गया",
     "btnPostComment": "टिप्पणी पोस्ट करें",
     "btnPostReply": "जवाब पोस्ट करें",
-    "btnReply": "जवाब दें"
+    "btnReply": "जवाब दें",
+    "adminPanelBtnChatsToolTip": "प्रतिभागियों के साथ चैट"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "आवास प्रबंधित करें",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "इस रूप में पंजीकृत करें",
     "dlgAddRegistrationFanHint": "फ़ैन को केवल दर्शक के रूप में जोड़ा जा सकता है।",
     "dlgAddRegistrationConfirm": "जोड़ें",
-    "toastAdded": "{name} जोड़ा गया"
+    "toastAdded": "{name} जोड़ा गया",
+    "btnMessageToolTip": "संदेश भेजें",
+    "btnMessage": "संदेश भेजें"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "इवेंट पंजीकरण सारांश",
@@ -1825,5 +1828,24 @@
     "appText": "इवेंट्स, नतीजे और आपके रजिस्ट्रेशन, हमेशा आपके साथ। iPhone और Android के लिए मुफ़्त FSMeet ऐप पाएं।",
     "qrTitle": "FSMeet ऐप का QR कोड",
     "qrHint": "ऐप पाने के लिए फ़ोन से स्कैन करें"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "{name} के साथ चैट",
+    "infoNotification": "प्रतिभागी को FSMeet ऐप में पुश नोटिफिकेशन मिलेगा। अगर ऐप इंस्टॉल नहीं है, तो उसे डाउनलोड लिंक के साथ एक ईमेल मिलेगा। वह ऐप में जवाब दे सकता है।",
+    "textLoading": "संदेश लोड हो रहे हैं …",
+    "errLoad": "चैट लोड नहीं हो सकी।",
+    "textNoMessages": "अभी कोई संदेश नहीं। पहला संदेश लिखें।",
+    "btnLoadOlder": "पुराने संदेश लोड करें",
+    "placeholderMessage": "संदेश लिखें (भेजने के लिए Ctrl+Enter)",
+    "btnSend": "भेजें",
+    "errForbidden": "आपको इस उपयोगकर्ता को संदेश भेजने की अनुमति नहीं है।"
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "चैट",
+    "textHowToStart": "प्रतिभागी सूची में संदेश आइकन से नई चैट शुरू करें।",
+    "linkAttendees": "प्रतिभागी सूची पर जाएं",
+    "errLoad": "चैट लोड नहीं हो सकी।",
+    "textNoChats": "इस इवेंट के लिए अभी कोई चैट नहीं है।",
+    "textNoMessagesYet": "अभी कोई संदेश नहीं"
   }
 }

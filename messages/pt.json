@@ -423,7 +423,8 @@
     "toastReplyPosted": "Resposta publicada",
     "btnPostComment": "Publicar comentário",
     "btnPostReply": "Publicar resposta",
-    "btnReply": "Responder"
+    "btnReply": "Responder",
+    "adminPanelBtnChatsToolTip": "Chats com participantes"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "Gerenciar hospedagens",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "Inscrever como",
     "dlgAddRegistrationFanHint": "Fãs só podem ser adicionados como visitantes.",
     "dlgAddRegistrationConfirm": "Adicionar",
-    "toastAdded": "{name} foi adicionado"
+    "toastAdded": "{name} foi adicionado",
+    "btnMessageToolTip": "Enviar mensagem",
+    "btnMessage": "Enviar mensagem"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "Visão geral da inscrição no evento",
@@ -1825,5 +1828,24 @@
     "appText": "Eventos, resultados e suas inscrições, sempre com você. Baixe o aplicativo gratuito do FSMeet para iPhone e Android.",
     "qrTitle": "QR code para o aplicativo FSMeet",
     "qrHint": "Escaneie com seu celular para baixar o aplicativo"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "Chat com {name}",
+    "infoNotification": "O participante recebe uma notificação push na app FSMeet. Se a app não estiver instalada, recebe um e-mail com o link para a descarregar. Pode responder na app.",
+    "textLoading": "A carregar mensagens …",
+    "errLoad": "Não foi possível carregar o chat.",
+    "textNoMessages": "Ainda não há mensagens. Escreve a primeira mensagem.",
+    "btnLoadOlder": "Carregar mensagens mais antigas",
+    "placeholderMessage": "Escrever mensagem (Ctrl+Enter para enviar)",
+    "btnSend": "Enviar",
+    "errForbidden": "Não tens permissão para escrever a este utilizador."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "Chats",
+    "textHowToStart": "Inicia novos chats na lista de participantes com o ícone de mensagem.",
+    "linkAttendees": "Ir para a lista de participantes",
+    "errLoad": "Não foi possível carregar o chat.",
+    "textNoChats": "Ainda não há chats para este evento.",
+    "textNoMessagesYet": "Ainda sem mensagens"
   }
 }

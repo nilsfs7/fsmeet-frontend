@@ -398,7 +398,8 @@
     "toastReplyPosted": "Réponse publiée",
     "btnPostComment": "Publier le commentaire",
     "btnPostReply": "Publier la réponse",
-    "btnReply": "Répondre"
+    "btnReply": "Répondre",
+    "adminPanelBtnChatsToolTip": "Chats avec les participants"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "Gérer les hébergements",
@@ -825,7 +826,9 @@
     "dlgAddRegistrationType": "Inscrire en tant que",
     "dlgAddRegistrationFanHint": "Les fans ne peuvent être ajoutés qu’en tant que visiteurs.",
     "dlgAddRegistrationConfirm": "Ajouter",
-    "toastAdded": "{name} ajouté(e)"
+    "toastAdded": "{name} ajouté(e)",
+    "btnMessageToolTip": "Envoyer un message",
+    "btnMessage": "Envoyer un message"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "Aperçu de l'inscription",
@@ -1825,5 +1828,24 @@
     "appText": "Événements, résultats et tes inscriptions, toujours avec toi. Télécharge l'application FSMeet gratuite pour iPhone et Android.",
     "qrTitle": "Code QR vers l'application FSMeet",
     "qrHint": "Scanne avec ton téléphone pour obtenir l'application"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "Chat avec {name}",
+    "infoNotification": "Le participant reçoit une notification push dans l'application FSMeet. Si l'application n'est pas installée, il reçoit un e-mail avec le lien de téléchargement. Il peut répondre dans l'application.",
+    "textLoading": "Chargement des messages …",
+    "errLoad": "Le chat n'a pas pu être chargé.",
+    "textNoMessages": "Aucun message pour l'instant. Écrivez le premier message.",
+    "btnLoadOlder": "Charger les messages plus anciens",
+    "placeholderMessage": "Écrire un message (Ctrl+Entrée pour envoyer)",
+    "btnSend": "Envoyer",
+    "errForbidden": "Vous n'avez pas l'autorisation d'écrire à cet utilisateur."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "Chats",
+    "textHowToStart": "Démarrez de nouveaux chats depuis la liste des participants avec l'icône de message.",
+    "linkAttendees": "Aller à la liste des participants",
+    "errLoad": "Le chat n'a pas pu être chargé.",
+    "textNoChats": "Aucun chat pour cet événement pour l'instant.",
+    "textNoMessagesYet": "Pas encore de messages"
   }
 }

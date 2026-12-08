@@ -15,6 +15,7 @@ import { UserType } from '@/domain/enums/user-type';
 import { compareByIndex } from '@/functions/compare-by-index';
 import { cn } from '@/lib/utils';
 import { AdministrativeUser } from '@/domain/enums/administrative-user';
+import { isEventAdminOrMaintainer } from '@/functions/is-event-admin-or-maintrainer';
 
 const constrainedContentClass = 'mx-auto w-full max-w-4xl min-w-0 px-4 sm:px-6';
 
@@ -50,6 +51,7 @@ export default async function EventAttendees(props: { params: Promise<{ eventId:
           offerings={offerings}
           currency={event.currency}
           paymentFeeCover={event.paymentMethodStripe.enabled && event.paymentMethodStripe.coverProviderFee}
+          canMessage={isEventAdminOrMaintainer(event, session)}
         />
       </div>
 

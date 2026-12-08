@@ -423,7 +423,8 @@
     "toastReplyPosted": "Risposta pubblicata",
     "btnPostComment": "Pubblica commento",
     "btnPostReply": "Pubblica risposta",
-    "btnReply": "Rispondi"
+    "btnReply": "Rispondi",
+    "adminPanelBtnChatsToolTip": "Chat con i partecipanti"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "Gestisci alloggi",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "Iscrivi come",
     "dlgAddRegistrationFanHint": "I fan possono essere aggiunti solo come visitatori.",
     "dlgAddRegistrationConfirm": "Aggiungi",
-    "toastAdded": "{name} aggiunto"
+    "toastAdded": "{name} aggiunto",
+    "btnMessageToolTip": "Invia messaggio",
+    "btnMessage": "Invia messaggio"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "Panoramica dell'iscrizione all'evento",
@@ -1825,5 +1828,24 @@
     "appText": "Eventi, risultati e le tue iscrizioni, sempre con te. Scarica l'app gratuita FSMeet per iPhone e Android.",
     "qrTitle": "Codice QR per l'app FSMeet",
     "qrHint": "Scansiona con il telefono per scaricare l'app"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "Chat con {name}",
+    "infoNotification": "Il partecipante riceve una notifica push nell'app FSMeet. Se l'app non è installata, riceve un'e-mail con il link per scaricarla. Può rispondere nell'app.",
+    "textLoading": "Caricamento messaggi …",
+    "errLoad": "Impossibile caricare la chat.",
+    "textNoMessages": "Ancora nessun messaggio. Scrivi il primo messaggio.",
+    "btnLoadOlder": "Carica messaggi precedenti",
+    "placeholderMessage": "Scrivi un messaggio (Ctrl+Invio per inviare)",
+    "btnSend": "Invia",
+    "errForbidden": "Non hai il permesso di scrivere a questo utente."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "Chat",
+    "textHowToStart": "Avvia nuove chat dall'elenco dei partecipanti con l'icona del messaggio.",
+    "linkAttendees": "Vai all'elenco dei partecipanti",
+    "errLoad": "Impossibile caricare la chat.",
+    "textNoChats": "Ancora nessuna chat per questo evento.",
+    "textNoMessagesYet": "Ancora nessun messaggio"
   }
 }

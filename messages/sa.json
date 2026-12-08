@@ -423,7 +423,8 @@
     "toastReplyPosted": "تم نشر الرد",
     "btnPostComment": "نشر التعليق",
     "btnPostReply": "نشر الرد",
-    "btnReply": "رد"
+    "btnReply": "رد",
+    "adminPanelBtnChatsToolTip": "محادثات مع المشاركين"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "إدارة الإقامات",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "التسجيل بصفة",
     "dlgAddRegistrationFanHint": "يمكن إضافة المعجبين كزوار فقط.",
     "dlgAddRegistrationConfirm": "إضافة",
-    "toastAdded": "تمت إضافة {name}"
+    "toastAdded": "تمت إضافة {name}",
+    "btnMessageToolTip": "إرسال رسالة",
+    "btnMessage": "إرسال رسالة"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "نظرة عامة على تسجيل الفعالية",
@@ -1825,5 +1828,24 @@
     "appText": "الفعاليات والنتائج وتسجيلاتك معك دائمًا. احصل على تطبيق FSMeet المجاني لأجهزة iPhone وAndroid.",
     "qrTitle": "رمز QR لتطبيق FSMeet",
     "qrHint": "امسح الرمز بهاتفك للحصول على التطبيق"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "محادثة مع {name}",
+    "infoNotification": "يتلقى المشارك إشعاراً فورياً في تطبيق FSMeet. إذا لم يكن التطبيق مثبتاً، يصله بريد إلكتروني برابط التنزيل. ويمكنه الرد داخل التطبيق.",
+    "textLoading": "جارٍ تحميل الرسائل …",
+    "errLoad": "تعذّر تحميل المحادثة.",
+    "textNoMessages": "لا توجد رسائل بعد. اكتب أول رسالة.",
+    "btnLoadOlder": "تحميل رسائل أقدم",
+    "placeholderMessage": "اكتب رسالة (Ctrl+Enter للإرسال)",
+    "btnSend": "إرسال",
+    "errForbidden": "ليس لديك إذن لمراسلة هذا المستخدم."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "المحادثات",
+    "textHowToStart": "ابدأ محادثات جديدة من قائمة المشاركين بأيقونة الرسالة.",
+    "linkAttendees": "الانتقال إلى قائمة المشاركين",
+    "errLoad": "تعذّر تحميل المحادثة.",
+    "textNoChats": "لا توجد محادثات لهذه الفعالية بعد.",
+    "textNoMessagesYet": "لا توجد رسائل بعد"
   }
 }

@@ -422,7 +422,8 @@
     "toastReplyPosted": "پاسخ منتشر شد",
     "btnPostComment": "انتشار نظر",
     "btnPostReply": "انتشار پاسخ",
-    "btnReply": "پاسخ"
+    "btnReply": "پاسخ",
+    "adminPanelBtnChatsToolTip": "گفتگو با شرکت‌کنندگان"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "مدیریت اقامتگاه‌ها",
@@ -833,7 +834,9 @@
     "dlgAddRegistrationType": "ثبت‌نام به‌عنوان",
     "dlgAddRegistrationFanHint": "هواداران فقط می‌توانند به‌عنوان بازدیدکننده اضافه شوند.",
     "dlgAddRegistrationConfirm": "افزودن",
-    "toastAdded": "{name} اضافه شد"
+    "toastAdded": "{name} اضافه شد",
+    "btnMessageToolTip": "ارسال پیام",
+    "btnMessage": "ارسال پیام"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "نمای کلی ثبت‌نام رویداد",
@@ -1808,5 +1811,24 @@
     "appText": "رویدادها، نتایج و ثبت‌نام‌های شما، همیشه همراهتان. اپلیکیشن رایگان FSMeet را برای آیفون و اندروید دریافت کنید.",
     "qrTitle": "کد QR اپلیکیشن FSMeet",
     "qrHint": "برای دریافت اپلیکیشن با تلفن خود اسکن کنید"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "گفتگو با {name}",
+    "infoNotification": "شرکت‌کننده در اپلیکیشن FSMeet اعلان فوری دریافت می‌کند. اگر اپلیکیشن نصب نباشد، ایمیلی با لینک دانلود برای او ارسال می‌شود. او می‌تواند در اپلیکیشن پاسخ دهد.",
+    "textLoading": "در حال بارگذاری پیام‌ها …",
+    "errLoad": "گفتگو بارگذاری نشد.",
+    "textNoMessages": "هنوز پیامی نیست. اولین پیام را بنویسید.",
+    "btnLoadOlder": "بارگذاری پیام‌های قدیمی‌تر",
+    "placeholderMessage": "پیام بنویسید (برای ارسال Ctrl+Enter)",
+    "btnSend": "ارسال",
+    "errForbidden": "شما اجازه ارسال پیام به این کاربر را ندارید."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "گفتگوها",
+    "textHowToStart": "گفتگوی جدید را از فهرست شرکت‌کنندگان با نماد پیام شروع کنید.",
+    "linkAttendees": "رفتن به فهرست شرکت‌کنندگان",
+    "errLoad": "گفتگو بارگذاری نشد.",
+    "textNoChats": "هنوز گفتگویی برای این رویداد وجود ندارد.",
+    "textNoMessagesYet": "هنوز پیامی نیست"
   }
 }

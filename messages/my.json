@@ -423,7 +423,8 @@
     "toastReplyPosted": "Balasan disiarkan",
     "btnPostComment": "Siarkan komen",
     "btnPostReply": "Siarkan balasan",
-    "btnReply": "Balas"
+    "btnReply": "Balas",
+    "adminPanelBtnChatsToolTip": "Sembang dengan peserta"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "Urus Penginapan",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "Daftar sebagai",
     "dlgAddRegistrationFanHint": "Peminat hanya boleh ditambah sebagai pelawat.",
     "dlgAddRegistrationConfirm": "Tambah",
-    "toastAdded": "{name} ditambah"
+    "toastAdded": "{name} ditambah",
+    "btnMessageToolTip": "Hantar mesej",
+    "btnMessage": "Hantar mesej"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "Gambaran Keseluruhan Pendaftaran Acara",
@@ -1825,5 +1828,24 @@
     "appText": "Acara, keputusan dan pendaftaran anda, sentiasa bersama anda. Dapatkan aplikasi FSMeet percuma untuk iPhone dan Android.",
     "qrTitle": "Kod QR ke aplikasi FSMeet",
     "qrHint": "Imbas dengan telefon anda untuk mendapatkan aplikasi"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "Sembang dengan {name}",
+    "infoNotification": "Peserta akan menerima pemberitahuan tolak dalam aplikasi FSMeet. Jika aplikasi belum dipasang, e-mel dengan pautan muat turun akan dihantar. Mereka boleh membalas dalam aplikasi.",
+    "textLoading": "Memuatkan mesej …",
+    "errLoad": "Sembang tidak dapat dimuatkan.",
+    "textNoMessages": "Belum ada mesej. Tulis mesej pertama.",
+    "btnLoadOlder": "Muat mesej lebih lama",
+    "placeholderMessage": "Tulis mesej (Ctrl+Enter untuk hantar)",
+    "btnSend": "Hantar",
+    "errForbidden": "Anda tidak dibenarkan menghantar mesej kepada pengguna ini."
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "Sembang",
+    "textHowToStart": "Mulakan sembang baharu daripada senarai peserta dengan ikon mesej.",
+    "linkAttendees": "Pergi ke senarai peserta",
+    "errLoad": "Sembang tidak dapat dimuatkan.",
+    "textNoChats": "Belum ada sembang untuk acara ini.",
+    "textNoMessagesYet": "Belum ada mesej"
   }
 }

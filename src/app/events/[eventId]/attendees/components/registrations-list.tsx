@@ -26,10 +26,12 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { AlertTriangle, ChevronsUpDown, ChevronUp, ChevronDown } from 'lucide-react';
-import { IconSearch, IconUsers, IconX } from '@tabler/icons-react';
+import { IconMessages, IconSearch, IconUsers, IconX } from '@tabler/icons-react';
 import { EmptyState } from '@/components/common/empty-state';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { formatLocalDate } from '@/lib/date';
+import { EventChatDialog } from '@/components/events/event-chat-dialog';
+import { Button } from '@/components/ui/button';
 
 type StatusFilter = 'all' | EventRegistrationStatus;
 type TypeFilter = 'all' | EventRegistrationType;
@@ -142,9 +144,11 @@ interface IRegistrationsList {
   offerings: Offering[];
   currency: CurrencyCode;
   paymentFeeCover: boolean;
+  /** Event host / maintainers may message registered users. */
+  canMessage?: boolean;
 }
 
-export const RegistrationsList = ({ eventId, registrations, accommodations, offerings, currency, paymentFeeCover }: IRegistrationsList) => {
+export const RegistrationsList = ({ eventId, registrations, accommodations, offerings, currency, paymentFeeCover, canMessage = false }: IRegistrationsList) => {
   const t = useTranslations('/events/eventid/attendees');
   const filterT = useTranslations('global/components/attendee-filters');
   const na = 'n/a';
@@ -158,6 +162,7 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
   const [tableSort, setTableSort] = useState<TableSort>({ col: null, dir: 'asc' });
   const [userSelected, setUserSelected] = useState('');
   const [registrationSelected, setRegistrationSelected] = useState<EventRegistration>();
+  const [chatUser, setChatUser] = useState<User>();
 
   const pendingCount = useMemo(() => registrations.filter(r => r.status === EventRegistrationStatus.PENDING).length, [registrations]);
   const statusCounts = useMemo(
@@ -324,6 +329,15 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
             handleInfoClicked(user.username);
           }}
         />
+        {canMessage && (
+          <ActionButton
+            action={Action.CHAT}
+            tooltip={t('btnMessageToolTip')}
+            onClick={() => {
+              setChatUser(user);
+            }}
+          />
+        )}
         {(status === EventRegistrationStatus.APPROVED || status === EventRegistrationStatus.DENIED) && (
           <ActionButton
             action={Action.DELETE}
@@ -365,6 +379,18 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
     <>
       <Toaster richColors />
 
+      {chatUser && (
+        <EventChatDialog
+          open
+          eventId={eventId}
+          participantUsername={chatUser.username}
+          participantName={formatRegistrantFullName(chatUser)}
+          onOpenChange={open => {
+            if (!open) setChatUser(undefined);
+          }}
+        />
+      )}
+
       <Dialog title={t('dlgRegistrationInfoTitle')} queryParam="info" onCancel={handleCancelDialogClicked}>
         {registrationSelected && (
           <div className="flex flex-col gap-3">
@@ -384,6 +410,21 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
               {registrationSelected.phoneNumber && infoRow(t('dlgRegistrationInfoPhoneNumber'), `+${registrationSelected.phoneCountryCode} ${registrationSelected.phoneNumber}`)}
               {registrationSelected.email && infoRow(t('dlgRegistrationInfoEmail'), registrationSelected.email)}
             </dl>
+
+            {canMessage && (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full rounded-xl"
+                onClick={() => {
+                  setChatUser(registrationSelected.user);
+                  handleCancelDialogClicked();
+                }}
+              >
+                <IconMessages className="h-4 w-4" stroke={2} aria-hidden />
+                {t('btnMessage')}
+              </Button>
+            )}
 
             {registrationSelected.offeringOrders && registrationSelected.offeringOrders.length > 0 && (
               <section>

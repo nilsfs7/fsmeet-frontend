@@ -423,7 +423,8 @@
     "toastReplyPosted": "回复已发布",
     "btnPostComment": "发布评论",
     "btnPostReply": "发布回复",
-    "btnReply": "回复"
+    "btnReply": "回复",
+    "adminPanelBtnChatsToolTip": "与参与者的聊天"
   },
   "/events/eventid/accommodations": {
     "pageTitle": "管理住宿",
@@ -850,7 +851,9 @@
     "dlgAddRegistrationType": "报名身份",
     "dlgAddRegistrationFanHint": "粉丝只能作为观众添加。",
     "dlgAddRegistrationConfirm": "添加",
-    "toastAdded": "已添加 {name}"
+    "toastAdded": "已添加 {name}",
+    "btnMessageToolTip": "发送消息",
+    "btnMessage": "发送消息"
   },
   "/events/eventid/registration": {
     "pageTitleOverview": "活动报名概览",
@@ -1825,5 +1828,24 @@
     "appText": "活动、成绩和你的报名，随时随地掌握。免费下载适用于 iPhone 和 Android 的 FSMeet 应用。",
     "qrTitle": "FSMeet 应用二维码",
     "qrHint": "用手机扫描即可获取应用"
+  },
+  "global/components/event-chat": {
+    "dlgTitle": "与 {name} 聊天",
+    "infoNotification": "参与者会在 FSMeet 应用中收到推送通知。如果未安装应用，则会收到包含下载链接的电子邮件。对方可在应用中回复。",
+    "textLoading": "正在加载消息…",
+    "errLoad": "无法加载聊天。",
+    "textNoMessages": "还没有消息。发送第一条消息吧。",
+    "btnLoadOlder": "加载更早的消息",
+    "placeholderMessage": "输入消息（Ctrl+Enter 发送）",
+    "btnSend": "发送",
+    "errForbidden": "你没有权限给该用户发消息。"
+  },
+  "/events/eventid/chats": {
+    "pageTitle": "聊天",
+    "textHowToStart": "在参与者列表中点击消息图标即可开始新的聊天。",
+    "linkAttendees": "前往参与者列表",
+    "errLoad": "无法加载聊天。",
+    "textNoChats": "此活动还没有聊天。",
+    "textNoMessagesYet": "暂无消息"
   }
 }

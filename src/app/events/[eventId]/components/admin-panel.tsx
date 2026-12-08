@@ -17,9 +17,11 @@ import { isCompetition } from '@/functions/is-competition';
 interface IAttachmentCardProps {
   event: Event;
   competitions: Competition[];
+  /** Event host / maintainers only (the platform admin cannot read event chats). */
+  showChats?: boolean;
 }
 
-const AdminPanel = async ({ event, competitions }: IAttachmentCardProps) => {
+const AdminPanel = async ({ event, competitions, showChats = false }: IAttachmentCardProps) => {
   const t = await getTranslations('/events/eventid');
 
   return (
@@ -50,6 +52,8 @@ const AdminPanel = async ({ event, competitions }: IAttachmentCardProps) => {
               <ActionButton href={`${routeEvents}/${event.id}/edit`} action={Action.EDIT} tooltip={t('adminPanelBtnEditEventToolTip')} />
 
               <ActionButton href={`${routeEvents}/${event.id}/attendees`} action={Action.MANAGE_USERS} tooltip={t('adminPanelBtnManageAttendeesToolTip')} />
+
+              {showChats && <ActionButton href={`${routeEvents}/${event.id}/chats`} action={Action.CHAT} tooltip={t('adminPanelBtnChatsToolTip')} />}
 
               {(isCompetition(event.type)) && (
                 <ActionButton href={`${routeEvents}/${event.id}/comps`} action={Action.MANAGE_COMPETITIONS} tooltip={t('adminPanelBtnManageCompetitionsToolTip')} />
