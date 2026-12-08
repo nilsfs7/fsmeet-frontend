@@ -5,7 +5,7 @@ on:
     branches:
       - main
       - dev
-      - lora
+      - rev
   pull_request:
     branches:
       - main
@@ -37,7 +37,7 @@ jobs:
               echo "FRONTEND_URL_VOICE=https://voice.fsmeet.com" >> "$GITHUB_ENV"
               echo "FRONTEND_URL_TRAINING=https://training.fsmeet.com" >> "$GITHUB_ENV"
           fi
-          if [[ $GITHUB_REF == 'refs/heads/lora' ]]; then
+          if [[ $GITHUB_REF == 'refs/heads/rev' ]]; then
               echo "set values for lora image"
               
               echo "TAGS=nilsfs7/fsmeet-frontend:lora" >> "$GITHUB_ENV"
