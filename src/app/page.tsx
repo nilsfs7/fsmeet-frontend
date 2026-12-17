@@ -39,7 +39,7 @@ export default async function Home() {
     actingUser = await getUser(session.user.username);
   }
 
-  // QR target: this deployment's `/app` store redirect (fsmeet.com, lora, local …)
+  // QR target: this deployment's `/app` store redirect (fsmeet.com, rev, local …)
   const appQrUrl = `${getRequestOrigin(await headers())}${routeAppDownload}`;
 
   const voiceUrl = getVoiceBaseUrl();
