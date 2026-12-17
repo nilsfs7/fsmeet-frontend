@@ -14,3 +14,4 @@
 | main         | NEXT_PUBLIC_FRONTEND_URL_VOICE        | https://voice.fsmeet.com            |
 | main         | NEXT_PUBLIC_FRONTEND_URL_TRAINING     | https://training.fsmeet.com         |
 | main         | GOOGLE_MAPS_API_KEY                   | _replace_                           |
+| All branches | EVENT_CHAT_ENABLED                    | false (runtime, server side; `true` enables the event chat) |
