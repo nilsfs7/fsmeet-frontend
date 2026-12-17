@@ -17,10 +17,15 @@ import { isCompetition } from '@/functions/is-competition';
 interface IAttachmentCardProps {
   event: Event;
   competitions: Competition[];
+  /** Event host / maintainers only (the platform admin cannot read event chats). */
+  showChats?: boolean;
+  /** Event chat feature toggle (`EVENT_CHAT_ENABLED`). When off, the chats button is shown greyed out and does not navigate. */
+  eventChatEnabled?: boolean;
 }
 
-const AdminPanel = async ({ event, competitions }: IAttachmentCardProps) => {
+const AdminPanel = async ({ event, competitions, showChats = false, eventChatEnabled = false }: IAttachmentCardProps) => {
   const t = await getTranslations('/events/eventid');
+  const tChat = await getTranslations('global/components/event-chat');
 
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-brand/40 bg-brand-soft/50 p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:bg-brand/10">
@@ -50,6 +55,13 @@ const AdminPanel = async ({ event, competitions }: IAttachmentCardProps) => {
               <ActionButton href={`${routeEvents}/${event.id}/edit`} action={Action.EDIT} tooltip={t('adminPanelBtnEditEventToolTip')} />
 
               <ActionButton href={`${routeEvents}/${event.id}/attendees`} action={Action.MANAGE_USERS} tooltip={t('adminPanelBtnManageAttendeesToolTip')} />
+
+              {showChats &&
+                (eventChatEnabled ? (
+                  <ActionButton href={`${routeEvents}/${event.id}/chats`} action={Action.CHAT} tooltip={t('adminPanelBtnChatsToolTip')} />
+                ) : (
+                  <ActionButton disabled action={Action.CHAT} tooltip={tChat('tooltipDisabled')} />
+                ))}
 
               {(isCompetition(event.type)) && (
                 <ActionButton href={`${routeEvents}/${event.id}/comps`} action={Action.MANAGE_COMPETITIONS} tooltip={t('adminPanelBtnManageCompetitionsToolTip')} />

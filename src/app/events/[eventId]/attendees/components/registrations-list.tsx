@@ -26,10 +26,13 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { AlertTriangle, ChevronsUpDown, ChevronUp, ChevronDown } from 'lucide-react';
-import { IconSearch, IconUsers, IconX } from '@tabler/icons-react';
+import { IconMessages, IconSearch, IconUsers, IconX } from '@tabler/icons-react';
 import { EmptyState } from '@/components/common/empty-state';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { formatLocalDate } from '@/lib/date';
+import { EventChatDialog } from '@/components/events/event-chat-dialog';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 type StatusFilter = 'all' | EventRegistrationStatus;
 type TypeFilter = 'all' | EventRegistrationType;
@@ -142,11 +145,16 @@ interface IRegistrationsList {
   offerings: Offering[];
   currency: CurrencyCode;
   paymentFeeCover: boolean;
+  /** Event host / maintainers may message registered users. */
+  canMessage?: boolean;
+  /** Event chat feature toggle (`EVENT_CHAT_ENABLED`). When off, the message buttons are shown greyed out. */
+  eventChatEnabled?: boolean;
 }
 
-export const RegistrationsList = ({ eventId, registrations, accommodations, offerings, currency, paymentFeeCover }: IRegistrationsList) => {
+export const RegistrationsList = ({ eventId, registrations, accommodations, offerings, currency, paymentFeeCover, canMessage = false, eventChatEnabled = false }: IRegistrationsList) => {
   const t = useTranslations('/events/eventid/attendees');
   const filterT = useTranslations('global/components/attendee-filters');
+  const chatT = useTranslations('global/components/event-chat');
   const na = 'n/a';
 
   const { data: session } = useSession();
@@ -158,6 +166,7 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
   const [tableSort, setTableSort] = useState<TableSort>({ col: null, dir: 'asc' });
   const [userSelected, setUserSelected] = useState('');
   const [registrationSelected, setRegistrationSelected] = useState<EventRegistration>();
+  const [chatUser, setChatUser] = useState<User>();
 
   const pendingCount = useMemo(() => registrations.filter(r => r.status === EventRegistrationStatus.PENDING).length, [registrations]);
   const statusCounts = useMemo(
@@ -324,6 +333,16 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
             handleInfoClicked(user.username);
           }}
         />
+        {canMessage && (
+          <ActionButton
+            action={Action.CHAT}
+            disabled={!eventChatEnabled}
+            tooltip={eventChatEnabled ? t('btnMessageToolTip') : chatT('tooltipDisabled')}
+            onClick={() => {
+              setChatUser(user);
+            }}
+          />
+        )}
         {(status === EventRegistrationStatus.APPROVED || status === EventRegistrationStatus.DENIED) && (
           <ActionButton
             action={Action.DELETE}
@@ -365,6 +384,18 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
     <>
       <Toaster richColors />
 
+      {chatUser && (
+        <EventChatDialog
+          open
+          eventId={eventId}
+          participantUsername={chatUser.username}
+          participantName={formatRegistrantFullName(chatUser)}
+          onOpenChange={open => {
+            if (!open) setChatUser(undefined);
+          }}
+        />
+      )}
+
       <Dialog title={t('dlgRegistrationInfoTitle')} queryParam="info" onCancel={handleCancelDialogClicked}>
         {registrationSelected && (
           <div className="flex flex-col gap-3">
@@ -384,6 +415,40 @@ export const RegistrationsList = ({ eventId, registrations, accommodations, offe
               {registrationSelected.phoneNumber && infoRow(t('dlgRegistrationInfoPhoneNumber'), `+${registrationSelected.phoneCountryCode} ${registrationSelected.phoneNumber}`)}
               {registrationSelected.email && infoRow(t('dlgRegistrationInfoEmail'), registrationSelected.email)}
             </dl>
+
+            {canMessage && eventChatEnabled && (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full rounded-xl"
+                onClick={() => {
+                  setChatUser(registrationSelected.user);
+                  handleCancelDialogClicked();
+                }}
+              >
+                <IconMessages className="h-4 w-4" stroke={2} aria-hidden />
+                {t('btnMessage')}
+              </Button>
+            )}
+
+            {canMessage && !eventChatEnabled && (
+              // disabled buttons ignore pointer events: the wrapper shows the tooltip on hover, and is focusable for keyboard users
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span className="block w-full cursor-default" tabIndex={0} aria-label={chatT('tooltipDisabled')}>
+                      <Button type="button" variant="outline" className="w-full rounded-xl" disabled>
+                        <IconMessages className="h-4 w-4" stroke={2} aria-hidden />
+                        {t('btnMessage')}
+                      </Button>
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{chatT('tooltipDisabled')}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
 
             {registrationSelected.offeringOrders && registrationSelected.offeringOrders.length > 0 && (
               <section>
