@@ -10,6 +10,7 @@ const eventManagementSubroutes: RegExp[] = [
   /^\/edit$/,
   /^\/attendees$/,
   /^\/stats$/,
+  /^\/chats$/,
   /^\/feedback$/,
   /^\/feedback\/list$/,
   /^\/pro(\/.*)?$/,
