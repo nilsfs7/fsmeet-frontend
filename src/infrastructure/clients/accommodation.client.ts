@@ -83,7 +83,7 @@ export async function updateAccommodation(id: string, description: string, cost:
   const body = new PatchAccommodationBodyDto(description, cost, website, enabled);
 
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify(body),
     headers: {
       ...defaultHeaders,
