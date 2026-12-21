@@ -86,7 +86,7 @@ export async function updateOffering(
   const body = new PatchOfferingBodyDto(description, cost, mandatoryForParticipant, includesShirt, enabled);
 
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify(body),
     headers: {
       ...defaultHeaders,
