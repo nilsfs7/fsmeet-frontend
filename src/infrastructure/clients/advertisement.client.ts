@@ -79,7 +79,7 @@ export async function updateAdvertisement(advertisementId: string, advertisement
   const body = new PatchAdvertisementBodyDto(advertisement.title, advertisement.description, advertisement.targetUrl, advertisement.displayOrder, advertisement.enabled, advertisement.username);
 
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify(body),
     headers: {
       ...defaultHeaders,

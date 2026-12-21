@@ -70,7 +70,7 @@ export async function updateSponsor(id: string, name: string, website: string, i
   const body = new PatchSponsorBodyDto(name, website, isPublic);
 
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify(body),
     headers: {
       ...defaultHeaders,
