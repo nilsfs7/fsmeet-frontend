@@ -660,7 +660,7 @@ export async function updateEvent(event: Event, session: Session | null): Promis
   );
 
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify(body),
     headers: {
       ...defaultHeaders,
