@@ -1,28 +1,33 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { IconInfoCircle, IconSend } from '@tabler/icons-react';
+import { IconChecks, IconInfoCircle, IconSend } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog as DialogRoot, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { formatLocalDate } from '@/lib/date';
+import { formatLocalDate, isValidDate, toDate } from '@/lib/date';
 import {
   createEventChat,
   createEventChatMessage,
   EVENT_CHAT_MESSAGE_MAX_LENGTH,
   EVENT_CHAT_PAGE_SIZE,
   EventChatError,
+  getEventChat,
   getEventChatMessages,
   getEventChats,
+  markEventChatAsRead,
 } from '@/infrastructure/clients/event-chat.client';
 import { ReadEventChatMessageResponseDto } from '@/infrastructure/clients/dtos/event-chat/read-event-chat-message.response.dto';
 import { ReadEventChatResponseDto } from '@/infrastructure/clients/dtos/event-chat/read-event-chat.response.dto';
 
 const POLL_INTERVAL_MS = 10_000;
+
+/** Max number of `after` pages fetched in one poll (safety cap against endless loops). */
+const MAX_POLL_PAGES = 20;
 
 interface IEventChatDialog {
   open: boolean;
@@ -33,16 +38,21 @@ interface IEventChatDialog {
   participantName?: string;
 }
 
-/**
- * Merges polled messages into the loaded (oldest first) thread; known ids are kept as they are.
- * Locally shown messages (sent, but not yet confirmed by a history load) are replaced by the fetched page.
- */
-function mergeNewMessages(current: ReadEventChatMessageResponseDto[], fetchedNewestFirst: ReadEventChatMessageResponseDto[]): ReadEventChatMessageResponseDto[] {
-  const base = fetchedNewestFirst.length > 0 ? current.filter(message => !isLocalMessage(message)) : current;
-  const known = new Set(base.map(message => message.id));
-  const added = fetchedNewestFirst.filter(message => !known.has(message.id)).reverse();
+/** Chronological order (oldest first); ties keep the current order. */
+function compareByCreatedAt(a: ReadEventChatMessageResponseDto, b: ReadEventChatMessageResponseDto): number {
+  return toDate(a.createdAt).getTime() - toDate(b.createdAt).getTime();
+}
 
-  return added.length > 0 || base !== current ? [...base, ...added] : current;
+/**
+ * Merges fetched messages into the loaded (oldest first) thread; known ids are kept as they are and the result is sorted by createdAt.
+ * Locally shown messages (sent, but not yet confirmed by a history load) are replaced once server messages are fetched.
+ */
+function mergeNewMessages(current: ReadEventChatMessageResponseDto[], fetched: ReadEventChatMessageResponseDto[], replaceLocal = fetched.length > 0): ReadEventChatMessageResponseDto[] {
+  const base = replaceLocal ? current.filter(message => !isLocalMessage(message)) : current;
+  const known = new Set(base.map(message => message.id));
+  const added = fetched.filter(message => !known.has(message.id));
+
+  return added.length > 0 || base !== current ? [...base, ...added].sort(compareByCreatedAt) : current;
 }
 
 /** Prefix of ids of messages that are shown locally because the history could not be (re)loaded after sending. */
@@ -57,6 +67,15 @@ function senderLabel(message: ReadEventChatMessageResponseDto): string {
   return name || message.sender.username;
 }
 
+/** Shows HH:mm if the read timestamp is today in local time, otherwise yyyy-MM-dd HH:mm. */
+function formatReadTime(value: string): string {
+  const date = toDate(value);
+  if (!isValidDate(date)) return '';
+  const now = new Date();
+  const isSameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+  return formatLocalDate(date, isSameDay ? 'HH:mm' : 'yyyy-MM-dd HH:mm');
+}
+
 const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog, 'eventId' | 'participantUsername'>) => {
   const t = useTranslations('global/components/event-chat');
   const { data: session } = useSession();
@@ -68,8 +87,13 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
   const stickToBottomRef = useRef(true);
   const previousScrollHeightRef = useRef<number | null>(null);
   const sendingRef = useRef(false);
+  const knownMessageIdsRef = useRef<Set<string>>(new Set());
+  const pendingReadRef = useRef(false);
+  const messagesRef = useRef<ReadEventChatMessageResponseDto[]>([]);
+  const pollingRef = useRef(false);
 
   const [chatId, setChatId] = useState<string | null>(null);
+  const [participantLastReadAt, setParticipantLastReadAt] = useState<string | null>(null);
   const [messages, setMessages] = useState<ReadEventChatMessageResponseDto[]>([]);
   const [hasOlder, setHasOlder] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -81,6 +105,22 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
   useEffect(() => {
     sessionRef.current = session;
   }, [session]);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+
+  const markAsReadIfVisible = useCallback((id: string) => {
+    if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
+      pendingReadRef.current = true;
+      return;
+    }
+
+    pendingReadRef.current = false;
+    void markEventChatAsRead(id, sessionRef.current).catch((error: unknown) => {
+      console.error(error instanceof Error ? error.message : String(error));
+    });
+  }, []);
 
   // initial load: find an existing chat with this participant and read its latest messages
   useEffect(() => {
@@ -101,16 +141,22 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
         }
 
         // remember the chat before loading its history, so sending posts into it even if the history fails to load
-        if (!cancelled) setChatId(chat.id);
+        if (!cancelled) {
+          setChatId(chat.id);
+          setParticipantLastReadAt(chat.participantLastReadAt ?? null);
+        }
 
         const latest = await getEventChatMessages(eventId, chat.id, sessionRef.current);
         if (cancelled) return;
 
+        const chronological = [...latest].reverse();
+        knownMessageIdsRef.current = new Set(chronological.map(m => m.id));
         stickToBottomRef.current = true;
         setChatId(chat.id);
-        setMessages([...latest].reverse());
+        setMessages(chronological);
         setHasOlder(latest.length >= EVENT_CHAT_PAGE_SIZE);
         setLoading(false);
+        markAsReadIfVisible(chat.id);
       } catch (error: unknown) {
         if (cancelled) return;
         setLoadError(error instanceof Error ? error.message : String(error));
@@ -123,28 +169,110 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
     return () => {
       cancelled = true;
     };
-  }, [eventId, participantUsername, accessToken]);
+  }, [eventId, participantUsername, accessToken, markAsReadIfVisible]);
 
-  // poll for new messages while the dialog is open
+  // poll for new messages and updated read receipt while the dialog is open and tab is visible
   useEffect(() => {
     if (!chatId) {
       return;
     }
 
-    const interval = setInterval(async () => {
+    let cancelled = false;
+
+    const poll = async () => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
+        return;
+      }
+
+      if (pollingRef.current) {
+        return;
+      }
+      pollingRef.current = true;
+
       try {
-        const latest = await getEventChatMessages(eventId, chatId, sessionRef.current);
+        await pollOnce();
+      } finally {
+        pollingRef.current = false;
+      }
+    };
+
+    const pollOnce = async () => {
+      // newest loaded server message is the cursor; without one, fall back to the newest page
+      const loaded = messagesRef.current.filter(message => !isLocalMessage(message));
+      const newestLoadedId = loaded.length > 0 ? loaded[loaded.length - 1].id : undefined;
+
+      const fetchNewMessages = async (): Promise<{ messages: ReadEventChatMessageResponseDto[]; usedAfter: boolean }> => {
+        if (!newestLoadedId) {
+          return { messages: await getEventChatMessages(eventId, chatId, sessionRef.current), usedAfter: false };
+        }
+
+        // `after` responses are oldest first; the last element is the newest and the cursor for the next page
+        const collected: ReadEventChatMessageResponseDto[] = [];
+        let cursor = newestLoadedId;
+        for (let page = 0; page < MAX_POLL_PAGES; page++) {
+          const newer = await getEventChatMessages(eventId, chatId, sessionRef.current, undefined, cursor);
+          collected.push(...newer);
+          if (newer.length < EVENT_CHAT_PAGE_SIZE) {
+            break;
+          }
+          cursor = newer[newer.length - 1].id;
+        }
+        return { messages: collected, usedAfter: true };
+      };
+
+      const [messagesResult, chatResult] = await Promise.allSettled([fetchNewMessages(), getEventChat(eventId, chatId, sessionRef.current)]);
+
+      if (cancelled) return;
+
+      if (chatResult.status === 'fulfilled') {
+        setParticipantLastReadAt(chatResult.value.participantLastReadAt ?? null);
+      } else {
+        console.error(chatResult.reason instanceof Error ? chatResult.reason.message : String(chatResult.reason));
+      }
+
+      if (messagesResult.status === 'fulfilled') {
+        const { messages: latest, usedAfter } = messagesResult.value;
+        const incomingNew = latest.some(message => !knownMessageIdsRef.current.has(message.id) && message.sender.username !== ownUsername);
+        for (const message of latest) {
+          knownMessageIdsRef.current.add(message.id);
+        }
+
         setMessages(current => mergeNewMessages(current, latest));
         if (latest.length > 0) {
           setLoadError(undefined);
         }
-      } catch (error: unknown) {
-        console.error(error instanceof Error ? error.message : String(error));
+        if (incomingNew) {
+          markAsReadIfVisible(chatId);
+        }
+      } else {
+        console.error(messagesResult.reason instanceof Error ? messagesResult.reason.message : String(messagesResult.reason));
       }
+    };
+
+    const interval = setInterval(() => {
+      void poll();
     }, POLL_INTERVAL_MS);
 
-    return () => clearInterval(interval);
-  }, [eventId, chatId]);
+    const handleVisibilityOrFocus = () => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
+        return;
+      }
+      if (pendingReadRef.current) {
+        markAsReadIfVisible(chatId);
+      }
+      void poll();
+    };
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, [eventId, chatId, ownUsername, markAsReadIfVisible]);
 
   // keep the newest message in view, or keep the reading position when older messages were prepended
   useEffect(() => {
@@ -161,6 +289,26 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
     }
   }, [messages, loading]);
 
+  // Latest staff (non-participant) message whose createdAt <= participantLastReadAt
+  const readReceiptMessageId = useMemo(() => {
+    if (!participantLastReadAt) return null;
+    const readAtDate = toDate(participantLastReadAt);
+    if (!isValidDate(readAtDate)) return null;
+    const readAtMs = readAtDate.getTime();
+
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const message = messages[i];
+      if (isLocalMessage(message) || message.sender.username === participantUsername) {
+        continue;
+      }
+      const createdAtDate = toDate(message.createdAt);
+      if (isValidDate(createdAtDate) && createdAtDate.getTime() <= readAtMs) {
+        return message.id;
+      }
+    }
+    return null;
+  }, [messages, participantLastReadAt, participantUsername]);
+
   const handleScroll = () => {
     const list = listRef.current;
     if (list) {
@@ -176,6 +324,9 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
     setLoadingOlder(true);
     try {
       const older = await getEventChatMessages(eventId, chatId, sessionRef.current, messages[0].id);
+      for (const message of older) {
+        knownMessageIdsRef.current.add(message.id);
+      }
       previousScrollHeightRef.current = listRef.current?.scrollHeight ?? null;
       stickToBottomRef.current = false;
       setMessages(current => {
@@ -208,6 +359,9 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
   const refreshAfterSend = async (id: string, text: string) => {
     try {
       const latest = await getEventChatMessages(eventId, id, sessionRef.current);
+      for (const message of latest) {
+        knownMessageIdsRef.current.add(message.id);
+      }
       stickToBottomRef.current = true;
       setMessages([...latest].reverse());
       setHasOlder(latest.length >= EVENT_CHAT_PAGE_SIZE);
@@ -220,6 +374,7 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
 
   const postMessage = async (id: string, text: string) => {
     const created = await createEventChatMessage(eventId, id, text, sessionRef.current);
+    knownMessageIdsRef.current.add(created.id);
     stickToBottomRef.current = true;
     setMessages(current => mergeNewMessages(current, [created]));
     setLoadError(undefined);
@@ -254,6 +409,7 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
 
           // postMessage appends the created message to the thread itself
           setChatId(existing.id);
+          setParticipantLastReadAt(existing.participantLastReadAt ?? null);
           await postMessage(existing.id, text);
           setDraft('');
           return;
@@ -262,6 +418,7 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
         // POST /chats already stored the first message: it counts as sent. Remember the chat and clear the composer
         // before (re)loading the history, so a failed history load neither shows a send error nor keeps the text.
         setChatId(created.id);
+        setParticipantLastReadAt(created.participantLastReadAt ?? null);
         setDraft('');
         await refreshAfterSend(created.id, text);
         return;
@@ -310,11 +467,18 @@ const EventChatThread = ({ eventId, participantUsername }: Pick<IEventChatDialog
 
         {messages.map(message => {
           const own = message.sender.username === ownUsername;
+          const showReadReceipt = message.id === readReceiptMessageId && participantLastReadAt;
           return (
             <div key={message.id} className={cn('flex min-w-0 max-w-[85%] flex-col gap-0.5', own ? 'items-end self-end' : 'items-start self-start')}>
               {!own && <span className="px-1 text-xs font-medium text-muted-foreground">{senderLabel(message)}</span>}
               <div className={cn('whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm', own ? 'bg-brand-soft text-brand-strong' : 'bg-muted text-foreground')}>{message.body}</div>
               <span className="px-1 text-[11px] text-muted-foreground">{formatLocalDate(message.createdAt, 'yyyy-MM-dd HH:mm')}</span>
+              {showReadReceipt && (
+                <span className="flex items-center gap-1 px-1 text-[11px] text-muted-foreground">
+                  <IconChecks className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />
+                  {t('statusReadAt', { time: formatReadTime(participantLastReadAt) })}
+                </span>
+              )}
             </div>
           );
         })}

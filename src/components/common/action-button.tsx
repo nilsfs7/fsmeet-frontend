@@ -137,9 +137,11 @@ interface IButton {
   onClick?: () => void;
   /** In-app route: `Button asChild` + `Link` = one styled anchor (avoids `a` wrapping `button`). Ignored when `disabled`. */
   href?: string;
+  /** Optional counter badge rendered on the top-right corner when > 0 and not disabled (capped at 99+). */
+  badgeCount?: number;
 }
 
-const ActionButton = ({ action, tooltip = '', size = Size.M, style = ButtonStyle.DEFAULT, disabled = false, onClick, href }: IButton) => {
+const ActionButton = ({ action, tooltip = '', size = Size.M, style = ButtonStyle.DEFAULT, disabled = false, onClick, href, badgeCount }: IButton) => {
   const variant = styleToVariant(style, disabled);
   const buttonSize = sizeToButtonSize(size);
   const boxClass = sizeToBoxClass(size);
@@ -171,8 +173,20 @@ const ActionButton = ({ action, tooltip = '', size = Size.M, style = ButtonStyle
       </Button>
     );
 
+  const showBadge = !disabled && typeof badgeCount === 'number' && badgeCount > 0;
+  const badgedControl = showBadge ? (
+    <span className="relative inline-flex">
+      {control}
+      <span className="pointer-events-none absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-semibold leading-none text-destructive-foreground shadow-xs tabular-nums">
+        {badgeCount > 99 ? '99+' : badgeCount}
+      </span>
+    </span>
+  ) : (
+    control
+  );
+
   // Disabled buttons do not receive pointer events; wrap so the tooltip can still show on hover/focus.
-  const trigger = disabled && tooltip ? <span className="inline-flex cursor-default">{control}</span> : control;
+  const trigger = disabled && tooltip ? <span className="inline-flex cursor-default">{badgedControl}</span> : badgedControl;
 
   return (
     <TooltipProvider>

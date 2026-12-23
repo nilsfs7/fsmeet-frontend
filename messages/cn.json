@@ -1839,7 +1839,8 @@
     "placeholderMessage": "输入消息（Ctrl+Enter 发送）",
     "btnSend": "发送",
     "errForbidden": "你没有权限给该用户发消息。",
-    "tooltipDisabled": "活动聊天目前不可用"
+    "tooltipDisabled": "活动聊天目前不可用",
+    "statusReadAt": "已读 · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "聊天",
@@ -1849,6 +1850,7 @@
     "textNoChats": "此活动还没有聊天。",
     "textNoMessagesYet": "暂无消息",
     "textDisabledTitle": "活动聊天目前不可用",
-    "textDisabled": "此活动的聊天功能暂时已停用。该功能存在，但目前无法使用。"
+    "textDisabled": "此活动的聊天功能暂时已停用。该功能存在，但目前无法使用。",
+    "unreadCountAria": "{count} 条未读消息"
   }
 }

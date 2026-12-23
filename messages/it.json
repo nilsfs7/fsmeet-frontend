@@ -1839,7 +1839,8 @@
     "placeholderMessage": "Scrivi un messaggio (Ctrl+Invio per inviare)",
     "btnSend": "Invia",
     "errForbidden": "Non hai il permesso di scrivere a questo utente.",
-    "tooltipDisabled": "La chat dell'evento non è al momento disponibile"
+    "tooltipDisabled": "La chat dell'evento non è al momento disponibile",
+    "statusReadAt": "Letto · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Chat",
@@ -1849,6 +1850,7 @@
     "textNoChats": "Ancora nessuna chat per questo evento.",
     "textNoMessagesYet": "Ancora nessun messaggio",
     "textDisabledTitle": "La chat dell'evento non è al momento disponibile",
-    "textDisabled": "La chat dell'evento è temporaneamente disattivata. La funzione esiste, ma al momento non può essere utilizzata."
+    "textDisabled": "La chat dell'evento è temporaneamente disattivata. La funzione esiste, ma al momento non può essere utilizzata.",
+    "unreadCountAria": "{count} messaggi non letti"
   }
 }
