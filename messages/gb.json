@@ -1839,7 +1839,8 @@
     "placeholderMessage": "Write a message (Ctrl+Enter to send)",
     "btnSend": "Send",
     "errForbidden": "You are not allowed to message this user.",
-    "tooltipDisabled": "Event chat is currently not available"
+    "tooltipDisabled": "Event chat is currently not available",
+    "statusReadAt": "Read · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Chats",
@@ -1849,6 +1850,7 @@
     "textNoChats": "No chats for this event yet.",
     "textNoMessagesYet": "No messages yet",
     "textDisabledTitle": "Event chat is currently not available",
-    "textDisabled": "The event chat is temporarily disabled. The feature exists, but it cannot be used at the moment."
+    "textDisabled": "The event chat is temporarily disabled. The feature exists, but it cannot be used at the moment.",
+    "unreadCountAria": "{count} unread messages"
   }
 }

@@ -1839,7 +1839,8 @@
     "placeholderMessage": "Tulis mesej (Ctrl+Enter untuk hantar)",
     "btnSend": "Hantar",
     "errForbidden": "Anda tidak dibenarkan menghantar mesej kepada pengguna ini.",
-    "tooltipDisabled": "Sembang acara tidak tersedia buat masa ini"
+    "tooltipDisabled": "Sembang acara tidak tersedia buat masa ini",
+    "statusReadAt": "Dibaca · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Sembang",
@@ -1849,6 +1850,7 @@
     "textNoChats": "Belum ada sembang untuk acara ini.",
     "textNoMessagesYet": "Belum ada mesej",
     "textDisabledTitle": "Sembang acara tidak tersedia buat masa ini",
-    "textDisabled": "Sembang acara dinyahaktifkan buat sementara. Ciri ini wujud, tetapi tidak boleh digunakan buat masa ini."
+    "textDisabled": "Sembang acara dinyahaktifkan buat sementara. Ciri ini wujud, tetapi tidak boleh digunakan buat masa ini.",
+    "unreadCountAria": "{count} mesej belum dibaca"
   }
 }
