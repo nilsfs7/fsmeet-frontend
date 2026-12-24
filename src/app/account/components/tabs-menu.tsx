@@ -24,6 +24,8 @@ import { getPlaceholderByUserType } from '@/functions/get-placeholder-by-user-ty
 import ComboBox from '@/components/common/combo-box';
 import { FieldLabel, FieldVisibilityIcon, type FieldVisibility } from '@/components/common/field-label';
 import { menuGender } from '@/domain/constants/menus/menu-gender';
+import { StrongFoot } from '@/domain/enums/strong-foot';
+import { MenuItem } from '@/domain/types/menu-item';
 import { menuCountries } from '@/domain/constants/menus/menu-countries';
 import { prefixRequired } from '@/functions/prefix-required';
 import CheckBox from '@/components/common/check-box';
@@ -221,6 +223,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
       lastName: lastNameAdjusted,
       nickName: nickNameAdjusted,
       gender: userInfo.gender,
+      strongFoot: userInfo.strongFoot ?? null,
       countryCode: userInfo.countryCode,
       spokenLanguages: normalizeSpokenLanguages(userInfo.spokenLanguages),
       freestyleSince: userInfo.freestyleSince,
@@ -302,6 +305,13 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
   const handleCountryCodeChanged = (value: any) => {
     const newUserInfo = Object.assign({}, userInfo);
     newUserInfo.countryCode = value;
+    setUserInfo(newUserInfo);
+    cacheUserInfo(newUserInfo);
+  };
+
+  const handleStrongFootChanged = (value: string) => {
+    const newUserInfo = Object.assign({}, userInfo);
+    newUserInfo.strongFoot = value === StrongFoot.LEFT || value === StrongFoot.RIGHT ? value : null;
     setUserInfo(newUserInfo);
     cacheUserInfo(newUserInfo);
   };
@@ -943,6 +953,24 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                     onChange={(value: any) => {
                       setTouched(prev => ({ ...prev, countryCode: true }));
                       handleCountryCodeChanged(value);
+                    }}
+                  />
+                </FieldRow>
+
+                <FieldRow id="strongFoot" visibility="public" visibilityTooltip={t('visibilityPublic')} label={t('tabGeneralStrongFoot')}>
+                  <ComboBox
+                    id="strongFoot"
+                    label={t('tabGeneralStrongFootNotSpecified')}
+                    menus={
+                      [
+                        { text: t('tabGeneralStrongFootNotSpecified'), value: '' },
+                        { text: t('tabGeneralStrongFootLeft'), value: StrongFoot.LEFT },
+                        { text: t('tabGeneralStrongFootRight'), value: StrongFoot.RIGHT },
+                      ] satisfies MenuItem[]
+                    }
+                    value={userInfo.strongFoot || ''}
+                    onChange={(value: any) => {
+                      handleStrongFootChanged(value);
                     }}
                   />
                 </FieldRow>

@@ -29,6 +29,7 @@ import { JobProfileState } from '@/domain/enums/job-profile-state';
 import { ProfileSocials } from './components/profile-socials';
 import { ProfileMatchStats } from './components/profile-match-stats';
 import { ProfileAchievements } from './components/profile-achievements';
+import { ProfileDetails } from './components/profile-details';
 import { ProfileCompetitionHistory } from './components/profile-competition-history';
 import { BookViaFreestyleActsButton } from './components/book-via-freestyleacts-button';
 
@@ -137,6 +138,8 @@ export default async function PublicUserProfile(props: { params: Promise<{ usern
               <ProfileAchievements username={params.username} />
             </div>
           </div>
+
+          <ProfileDetails user={user} />
 
           <div className="flex w-full min-w-0 flex-col gap-6">
             {user.type === UserType.FREESTYLER && <ProfileMatchStats username={params.username} />}

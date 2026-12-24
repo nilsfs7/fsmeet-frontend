@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Nom de famille",
     "tabGeneralArtistName": "Surnom / Nom d'artiste",
     "tabGeneralGender": "Genre",
+    "tabGeneralStrongFoot": "Pied fort",
+    "tabGeneralStrongFootLeft": "Gauche",
+    "tabGeneralStrongFootRight": "Droit",
+    "tabGeneralStrongFootNotSpecified": "Non précisé",
     "tabGeneralCountry": "Nationalité",
     "tabGeneralSpokenLanguages": "Langues parlées",
     "tabGeneralSpokenLanguagesTooltip": "Tu peux ajouter jusqu’à 5 langues. Place en premier celle que tu parles le mieux.",
@@ -1386,7 +1390,13 @@
     "btnBookViaFreestyleActs": "Réserver via FreestyleActs",
     "competitionHistoryShowAll": "Tout afficher ({count})",
     "competitionHistoryShowLess": "Afficher moins",
-    "toastUserDeleted": "Utilisateur supprimé."
+    "toastUserDeleted": "Utilisateur supprimé.",
+    "strongFoot": "Pied fort",
+    "strongFootLeft": "Gauche",
+    "strongFootRight": "Droit",
+    "detailsSection": "Détails",
+    "detailsFreestyleSince": "Freestyle depuis",
+    "detailsSpokenLanguages": "Langues parlées"
   },
   "global/data-states": {
     "errorTitle": "Une erreur s'est produite",
