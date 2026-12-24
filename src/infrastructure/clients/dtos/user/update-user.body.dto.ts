@@ -1,4 +1,5 @@
 import { Gender } from '@/domain/enums/gender';
+import { StrongFoot } from '@/domain/enums/strong-foot';
 import { UpdatePrivateUserInfoBodyDto } from './update-private-user-info.body.dto';
 
 export const JOB_BIO_MAX_LENGTH = 800;
@@ -11,6 +12,7 @@ export class UpdateUserBodyDto {
   gender: Gender;
   countryCode: string;
   spokenLanguages: string[];
+  strongFoot: StrongFoot | null;
   freestyleSince: number;
   instagramHandle: string;
   tikTokHandle: string;
@@ -30,6 +32,7 @@ export class UpdateUserBodyDto {
     gender: Gender,
     countryCode: string,
     spokenLanguages: string[],
+    strongFoot: StrongFoot | null,
     freestyleSince: number,
     instagramHandle: string,
     tikTokHandle: string,
@@ -48,6 +51,7 @@ export class UpdateUserBodyDto {
     this.gender = gender;
     this.countryCode = countryCode;
     this.spokenLanguages = spokenLanguages;
+    this.strongFoot = strongFoot;
     this.freestyleSince = freestyleSince;
     this.instagramHandle = instagramHandle;
     this.tikTokHandle = tikTokHandle;

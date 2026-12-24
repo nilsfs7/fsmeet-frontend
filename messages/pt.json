@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Sobrenome",
     "tabGeneralArtistName": "Apelido / Nome artístico",
     "tabGeneralGender": "Gênero",
+    "tabGeneralStrongFoot": "Pé preferido",
+    "tabGeneralStrongFootLeft": "Esquerdo",
+    "tabGeneralStrongFootRight": "Direito",
+    "tabGeneralStrongFootNotSpecified": "Não especificado",
     "tabGeneralCountry": "Nacionalidade",
     "tabGeneralSpokenLanguages": "Idiomas falados",
     "tabGeneralSpokenLanguagesTooltip": "Podes adicionar até 5 idiomas. Coloca primeiro aquele que falas melhor.",
@@ -1411,7 +1415,10 @@
     "btnBookViaFreestyleActs": "Contratar pelo FreestyleActs",
     "competitionHistoryShowAll": "Mostrar todos ({count})",
     "competitionHistoryShowLess": "Ver menos",
-    "toastUserDeleted": "Usuário excluído."
+    "toastUserDeleted": "Usuário excluído.",
+    "strongFoot": "Pé preferido",
+    "strongFootLeft": "Esquerdo",
+    "strongFootRight": "Direito"
   },
   "global/data-states": {
     "errorTitle": "Algo deu errado",

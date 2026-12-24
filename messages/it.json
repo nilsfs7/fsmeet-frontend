@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Cognome",
     "tabGeneralArtistName": "Soprannome / Nome d'arte",
     "tabGeneralGender": "Genere",
+    "tabGeneralStrongFoot": "Piede preferito",
+    "tabGeneralStrongFootLeft": "Sinistro",
+    "tabGeneralStrongFootRight": "Destro",
+    "tabGeneralStrongFootNotSpecified": "Non specificato",
     "tabGeneralCountry": "Nazionalità",
     "tabGeneralSpokenLanguages": "Lingue parlate",
     "tabGeneralSpokenLanguagesTooltip": "Puoi aggiungere fino a 5 lingue. Metti per prima quella che parli meglio.",
@@ -1411,7 +1415,10 @@
     "btnBookViaFreestyleActs": "Ingaggia tramite FreestyleActs",
     "competitionHistoryShowAll": "Mostra tutti ({count})",
     "competitionHistoryShowLess": "Mostra di meno",
-    "toastUserDeleted": "Utente eliminato."
+    "toastUserDeleted": "Utente eliminato.",
+    "strongFoot": "Piede preferito",
+    "strongFootLeft": "Sinistro",
+    "strongFootRight": "Destro"
   },
   "global/data-states": {
     "errorTitle": "Qualcosa è andato storto",

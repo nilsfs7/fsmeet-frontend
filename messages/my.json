@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Nama Keluarga",
     "tabGeneralArtistName": "Nama Panggilan / Nama Artis",
     "tabGeneralGender": "Jantina",
+    "tabGeneralStrongFoot": "Kaki pilihan",
+    "tabGeneralStrongFootLeft": "Kiri",
+    "tabGeneralStrongFootRight": "Kanan",
+    "tabGeneralStrongFootNotSpecified": "Tidak dinyatakan",
     "tabGeneralCountry": "Kewarganegaraan",
     "tabGeneralSpokenLanguages": "Bahasa yang dituturkan",
     "tabGeneralSpokenLanguagesTooltip": "Anda boleh menambah sehingga 5 bahasa. Letakkan bahasa yang paling fasih dahulu.",
@@ -1411,7 +1415,10 @@
     "btnBookViaFreestyleActs": "Tempah melalui FreestyleActs",
     "competitionHistoryShowAll": "Tunjuk semua ({count})",
     "competitionHistoryShowLess": "Tunjuk kurang",
-    "toastUserDeleted": "Pengguna dipadam."
+    "toastUserDeleted": "Pengguna dipadam.",
+    "strongFoot": "Kaki pilihan",
+    "strongFootLeft": "Kiri",
+    "strongFootRight": "Kanan"
   },
   "global/data-states": {
     "errorTitle": "Ralat berlaku",

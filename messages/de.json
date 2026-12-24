@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Nachname",
     "tabGeneralArtistName": "Künstlername",
     "tabGeneralGender": "Geschlecht",
+    "tabGeneralStrongFoot": "Bevorzugter Fuß",
+    "tabGeneralStrongFootLeft": "Links",
+    "tabGeneralStrongFootRight": "Rechts",
+    "tabGeneralStrongFootNotSpecified": "Keine Angabe",
     "tabGeneralCountry": "Nationalität",
     "tabGeneralSpokenLanguages": "Gesprochene Sprachen",
     "tabGeneralSpokenLanguagesTooltip": "Du kannst bis zu 5 Sprachen angeben. Die erste ist die, die du am besten sprichst.",
@@ -1386,7 +1390,10 @@
     "btnBookViaFreestyleActs": "Über FreestyleActs buchen",
     "competitionHistoryShowAll": "Alle anzeigen ({count})",
     "competitionHistoryShowLess": "Weniger anzeigen",
-    "toastUserDeleted": "Nutzer gelöscht."
+    "toastUserDeleted": "Nutzer gelöscht.",
+    "strongFoot": "Bevorzugter Fuß",
+    "strongFootLeft": "Links",
+    "strongFootRight": "Rechts"
   },
   "global/data-states": {
     "errorTitle": "Etwas ist schiefgelaufen",

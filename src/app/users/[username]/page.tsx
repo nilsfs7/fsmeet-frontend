@@ -6,6 +6,7 @@ import { imgUserDefaultImg, imgVerifiedCheckmark } from '@/domain/constants/imag
 import { routeAccount, routeMap, routeUsers } from '@/domain/constants/routes';
 import { Action } from '@/domain/enums/action';
 import { UserType } from '@/domain/enums/user-type';
+import { StrongFoot } from '@/domain/enums/strong-foot';
 import Link from 'next/link';
 import ReactCountryFlag from 'react-country-flag';
 import { getUserTypeLabels } from '@/functions/user-type';
@@ -118,6 +119,13 @@ export default async function PublicUserProfile(props: { params: Promise<{ usern
                     <span className={profileChipClass}>
                       <ReactCountryFlag countryCode={user.countryCode} svg style={{ width: '1rem', height: '0.75rem', borderRadius: '2px' }} title={user.countryCode} />
                       {getCountryNameByCode(user.countryCode)}
+                    </span>
+                  )}
+
+                  {(user.strongFoot === StrongFoot.LEFT || user.strongFoot === StrongFoot.RIGHT) && (
+                    <span className={profileChipClass}>
+                      <span className="text-muted-foreground">{t('strongFoot')}:</span>
+                      {user.strongFoot === StrongFoot.LEFT ? t('strongFootLeft') : t('strongFootRight')}
                     </span>
                   )}
 

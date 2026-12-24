@@ -120,6 +120,10 @@
     "tabGeneralLastName": "نام خانوادگی",
     "tabGeneralArtistName": "نام مستعار / نام هنری",
     "tabGeneralGender": "جنسیت",
+    "tabGeneralStrongFoot": "پای برتر",
+    "tabGeneralStrongFootLeft": "چپ",
+    "tabGeneralStrongFootRight": "راست",
+    "tabGeneralStrongFootNotSpecified": "مشخص نشده",
     "tabGeneralCountry": "ملیت",
     "tabGeneralSpokenLanguages": "زبان‌های گفتاری",
     "tabGeneralSpokenLanguagesTooltip": "می‌توانید تا ۵ زبان اضافه کنید. زبانی را که بهتر صحبت می‌کنید اول بگذارید.",
@@ -1394,7 +1398,10 @@
     "btnBookViaFreestyleActs": "رزرو از طریق FreestyleActs",
     "competitionHistoryShowAll": "نمایش همه ({count})",
     "competitionHistoryShowLess": "نمایش کمتر",
-    "toastUserDeleted": "کاربر حذف شد."
+    "toastUserDeleted": "کاربر حذف شد.",
+    "strongFoot": "پای برتر",
+    "strongFootLeft": "چپ",
+    "strongFootRight": "راست"
   },
   "global/data-states": {
     "errorTitle": "مشکلی پیش آمد",

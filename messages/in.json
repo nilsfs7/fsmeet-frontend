@@ -120,6 +120,10 @@
     "tabGeneralLastName": "अंतिम नाम",
     "tabGeneralArtistName": "निकनेम / आर्टिस्ट नाम",
     "tabGeneralGender": "लिंग",
+    "tabGeneralStrongFoot": "पसंदीदा पैर",
+    "tabGeneralStrongFootLeft": "बायाँ",
+    "tabGeneralStrongFootRight": "दायाँ",
+    "tabGeneralStrongFootNotSpecified": "निर्दिष्ट नहीं",
     "tabGeneralCountry": "राष्ट्रीयता",
     "tabGeneralSpokenLanguages": "बोली जाने वाली भाषाएँ",
     "tabGeneralSpokenLanguagesTooltip": "आप अधिकतम 5 भाषाएँ जोड़ सकते हैं। सबसे अच्छी भाषा को पहले रखें।",
@@ -1411,7 +1415,10 @@
     "btnBookViaFreestyleActs": "FreestyleActs के माध्यम से बुक करें",
     "competitionHistoryShowAll": "सभी दिखाएँ ({count})",
     "competitionHistoryShowLess": "कम दिखाएँ",
-    "toastUserDeleted": "उपयोगकर्ता हटाया गया।"
+    "toastUserDeleted": "उपयोगकर्ता हटाया गया।",
+    "strongFoot": "पसंदीदा पैर",
+    "strongFootLeft": "बायाँ",
+    "strongFootRight": "दायाँ"
   },
   "global/data-states": {
     "errorTitle": "कुछ गलत हो गया",

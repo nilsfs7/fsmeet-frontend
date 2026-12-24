@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Last Name",
     "tabGeneralArtistName": "Nickname / Artist Name",
     "tabGeneralGender": "Gender",
+    "tabGeneralStrongFoot": "Preferred foot",
+    "tabGeneralStrongFootLeft": "Left",
+    "tabGeneralStrongFootRight": "Right",
+    "tabGeneralStrongFootNotSpecified": "Not specified",
     "tabGeneralCountry": "Nationality",
     "tabGeneralSpokenLanguages": "Spoken languages",
     "tabGeneralSpokenLanguagesTooltip": "You can add up to 5 languages. List the one you speak best first.",
@@ -1411,7 +1415,10 @@
     "btnBookViaFreestyleActs": "Book via FreestyleActs",
     "competitionHistoryShowAll": "Show all ({count})",
     "competitionHistoryShowLess": "Show less",
-    "toastUserDeleted": "User deleted."
+    "toastUserDeleted": "User deleted.",
+    "strongFoot": "Preferred foot",
+    "strongFootLeft": "Left",
+    "strongFootRight": "Right"
   },
   "global/data-states": {
     "errorTitle": "Something went wrong",

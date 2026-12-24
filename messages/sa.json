@@ -120,6 +120,10 @@
     "tabGeneralLastName": "اسم العائلة",
     "tabGeneralArtistName": "اللقب / الاسم الفني",
     "tabGeneralGender": "الجنس",
+    "tabGeneralStrongFoot": "القدم المفضلة",
+    "tabGeneralStrongFootLeft": "اليسرى",
+    "tabGeneralStrongFootRight": "اليمنى",
+    "tabGeneralStrongFootNotSpecified": "غير محدد",
     "tabGeneralCountry": "الجنسية",
     "tabGeneralSpokenLanguages": "اللغات التي تتحدثها",
     "tabGeneralSpokenLanguagesTooltip": "يمكنك إضافة ما يصل إلى 5 لغات. ضع أولاً اللغة التي تجيدها أكثر.",
@@ -1411,7 +1415,10 @@
     "btnBookViaFreestyleActs": "احجز عبر FreestyleActs",
     "competitionHistoryShowAll": "عرض الكل ({count})",
     "competitionHistoryShowLess": "عرض أقل",
-    "toastUserDeleted": "تم حذف المستخدم."
+    "toastUserDeleted": "تم حذف المستخدم.",
+    "strongFoot": "القدم المفضلة",
+    "strongFootLeft": "اليسرى",
+    "strongFootRight": "اليمنى"
   },
   "global/data-states": {
     "errorTitle": "حدث خطأ",
