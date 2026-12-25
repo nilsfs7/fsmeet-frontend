@@ -1849,7 +1849,8 @@
     "placeholderMessage": "Écrire un message (Ctrl+Entrée pour envoyer)",
     "btnSend": "Envoyer",
     "errForbidden": "Vous n'avez pas l'autorisation d'écrire à cet utilisateur.",
-    "tooltipDisabled": "Le chat de l'événement n'est pas disponible actuellement"
+    "tooltipDisabled": "Le chat de l'événement n'est pas disponible actuellement",
+    "statusReadAt": "Lu · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Chats",
@@ -1859,6 +1860,7 @@
     "textNoChats": "Aucun chat pour cet événement pour l'instant.",
     "textNoMessagesYet": "Pas encore de messages",
     "textDisabledTitle": "Le chat de l'événement n'est pas disponible actuellement",
-    "textDisabled": "Le chat de l'événement est temporairement désactivé. La fonctionnalité existe, mais elle ne peut pas être utilisée pour le moment."
+    "textDisabled": "Le chat de l'événement est temporairement désactivé. La fonctionnalité existe, mais elle ne peut pas être utilisée pour le moment.",
+    "unreadCountAria": "{count} messages non lus"
   }
 }

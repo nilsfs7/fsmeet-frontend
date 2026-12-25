@@ -4,6 +4,7 @@ import { CreateEventChatBodyDto } from './dtos/event-chat/create-event-chat.body
 import { CreateEventChatMessageBodyDto } from './dtos/event-chat/create-event-chat-message.body.dto';
 import { ReadEventChatResponseDto } from './dtos/event-chat/read-event-chat.response.dto';
 import { ReadEventChatMessageResponseDto } from './dtos/event-chat/read-event-chat-message.response.dto';
+import { ReadEventChatUnreadCountResponseDto } from './dtos/event-chat/read-event-chat-unread-count.response.dto';
 
 /** Max length of a chat message (backend limit). */
 export const EVENT_CHAT_MESSAGE_MAX_LENGTH = 4000;
@@ -82,12 +83,16 @@ export async function createEventChat(eventId: string, participantUsername: stri
   throw await toError(response);
 }
 
-/** Messages of a chat, newest first. Pass the id of the oldest known message as `before` to load older ones. */
+/**
+ * Messages of a chat. Without a cursor or with `before` (id of the oldest known message, older ones): newest first.
+ * With `after` (id of the newest known message, newer ones): oldest first. `before` and `after` must not be combined.
+ */
 export async function getEventChatMessages(
   eventId: string,
   chatId: string,
   session: Session | null,
   before?: string,
+  after?: string,
 ): Promise<ReadEventChatMessageResponseDto[]> {
   // Do not send `limit`: the backend reads query params as strings and rejects `limit` with
   // 400 "limit must be a positive number." (Number.isFinite on a string; ValidationPipe without transform).
@@ -95,6 +100,9 @@ export async function getEventChatMessages(
   const query = new URLSearchParams();
   if (before) {
     query.set('before', before);
+  }
+  if (after) {
+    query.set('after', after);
   }
   const queryString = query.toString();
 
@@ -126,6 +134,56 @@ export async function createEventChatMessage(eventId: string, chatId: string, me
 
   if (response.ok) {
     console.info('Sending event chat message successful');
+    return await response.json();
+  }
+
+  throw await toError(response);
+}
+
+/** Single chat conversation of an event (includes unreadCount and participantLastReadAt for staff). */
+export async function getEventChat(eventId: string, chatId: string, session: Session | null): Promise<ReadEventChatResponseDto> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/events/${eventId}/chats/${chatId}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: authHeaders(session),
+    cache: 'no-store',
+  });
+
+  if (response.ok) {
+    return await response.json();
+  }
+
+  throw await toError(response);
+}
+
+/** Marks a chat conversation as read for the authenticated user. */
+export async function markEventChatAsRead(chatId: string, session: Session | null): Promise<void> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/chats/${chatId}/read`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: authHeaders(session),
+  });
+
+  if (response.ok) {
+    return;
+  }
+
+  throw await toError(response);
+}
+
+/** Unread conversation and message counts of the authenticated user across all chats (cheap; used for polling). */
+export async function getChatUnreadCount(session: Session | null): Promise<ReadEventChatUnreadCountResponseDto> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/chats/unread-count`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: authHeaders(session),
+    cache: 'no-store',
+  });
+
+  if (response.ok) {
     return await response.json();
   }
 

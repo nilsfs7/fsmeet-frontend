@@ -1849,7 +1849,8 @@
     "placeholderMessage": "メッセージを入力（Ctrl+Enter で送信）",
     "btnSend": "送信",
     "errForbidden": "このユーザーにメッセージを送る権限がありません。",
-    "tooltipDisabled": "イベントチャットは現在利用できません"
+    "tooltipDisabled": "イベントチャットは現在利用できません",
+    "statusReadAt": "既読 · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "チャット",
@@ -1859,6 +1860,7 @@
     "textNoChats": "このイベントのチャットはまだありません。",
     "textNoMessagesYet": "メッセージはまだありません",
     "textDisabledTitle": "イベントチャットは現在利用できません",
-    "textDisabled": "イベントチャットは一時的に無効になっています。機能はありますが、現在は利用できません。"
+    "textDisabled": "イベントチャットは一時的に無効になっています。機能はありますが、現在は利用できません。",
+    "unreadCountAria": "未読メッセージ {count} 件"
   }
 }

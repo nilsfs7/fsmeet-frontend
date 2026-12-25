@@ -8,6 +8,7 @@ import { SiteFooter } from '@/components/footer/site-footer';
 import { TabsMenu } from './components/tabs-menu';
 import { auth } from '@/auth';
 import { getComments, getEvent } from '@/infrastructure/clients/event.client';
+import { getEventChats } from '@/infrastructure/clients/event-chat.client';
 import { getCompetitions } from '@/infrastructure/clients/competition.client';
 import { compareByIndex } from '@/functions/compare-by-index';
 import { getSponsors } from '@/infrastructure/clients/sponsor.client';
@@ -88,10 +89,14 @@ export default async function EventDetails(props: { params: Promise<{ eventId: s
   ]);
   const competitions = [...fetchedCompetitions].sort(compareByIndex);
 
-  // Header data (organizer + participant count) is best-effort: the page must still render if these fail.
-  const [eventAdmin, registrations] = await Promise.all([
+  const showChats = isEventAdminOrMaintainer(event, session);
+  const eventChatEnabled = isEventChatEnabled();
+
+  // Header data (organizer + participant count + unread chats) is best-effort: the page must still render if these fail.
+  const [eventAdmin, registrations, eventChats] = await Promise.all([
     event.admin ? getUser(event.admin).catch(() => undefined) : Promise.resolve(undefined),
     getEventRegistrations(params.eventId, EventRegistrationType.PARTICIPANT, session).catch(() => undefined),
+    showChats && eventChatEnabled ? getEventChats(params.eventId, session).catch(() => []) : Promise.resolve([]),
   ]);
   const participantCount = Array.isArray(registrations) ? registrations.filter(r => r.status === EventRegistrationStatus.APPROVED).length : undefined;
   const eventOver = toDate(event?.dateTo) <= new Date();
@@ -102,7 +107,7 @@ export default async function EventDetails(props: { params: Promise<{ eventId: s
 
       <div className="min-h-0 flex-1 overflow-y-auto scrollbar-none">
         <div className={cn('flex flex-col gap-4 pb-8 pt-4 sm:gap-6 sm:pt-6', constrainedContentClass)}>
-          {(session?.user?.username === AdministrativeUser.ADMIN || isEventAdminOrMaintainer(event, session)) && <AdminPanel event={event} competitions={competitions} showChats={isEventAdminOrMaintainer(event, session)} eventChatEnabled={isEventChatEnabled()} />}
+          {(session?.user?.username === AdministrativeUser.ADMIN || showChats) && <AdminPanel event={event} competitions={competitions} showChats={showChats} eventChatEnabled={eventChatEnabled} eventChats={eventChats} />}
 
           <EventHero event={event} eventAdmin={eventAdmin} />
 
