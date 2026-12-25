@@ -120,6 +120,10 @@
     "tabGeneralLastName": "姓",
     "tabGeneralArtistName": "ニックネーム／アーティスト名",
     "tabGeneralGender": "性別",
+    "tabGeneralStrongFoot": "利き足",
+    "tabGeneralStrongFootLeft": "左",
+    "tabGeneralStrongFootRight": "右",
+    "tabGeneralStrongFootNotSpecified": "未設定",
     "tabGeneralCountry": "国籍",
     "tabGeneralSpokenLanguages": "話せる言語",
     "tabGeneralSpokenLanguagesTooltip": "言語は最大5つまで追加できます。最も得意な言語を先頭にしてください。",
@@ -1411,7 +1415,13 @@
     "btnBookViaFreestyleActs": "FreestyleActs で予約",
     "competitionHistoryShowAll": "すべて表示 ({count})",
     "competitionHistoryShowLess": "少なく表示",
-    "toastUserDeleted": "ユーザーを削除しました。"
+    "toastUserDeleted": "ユーザーを削除しました。",
+    "strongFoot": "利き足",
+    "strongFootLeft": "左",
+    "strongFootRight": "右",
+    "detailsSection": "詳細",
+    "detailsFreestyleSince": "フリースタイル開始年",
+    "detailsSpokenLanguages": "話せる言語"
   },
   "global/data-states": {
     "errorTitle": "エラーが発生しました",
@@ -1839,7 +1849,8 @@
     "placeholderMessage": "メッセージを入力（Ctrl+Enter で送信）",
     "btnSend": "送信",
     "errForbidden": "このユーザーにメッセージを送る権限がありません。",
-    "tooltipDisabled": "イベントチャットは現在利用できません"
+    "tooltipDisabled": "イベントチャットは現在利用できません",
+    "statusReadAt": "既読 · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "チャット",
@@ -1849,6 +1860,7 @@
     "textNoChats": "このイベントのチャットはまだありません。",
     "textNoMessagesYet": "メッセージはまだありません",
     "textDisabledTitle": "イベントチャットは現在利用できません",
-    "textDisabled": "イベントチャットは一時的に無効になっています。機能はありますが、現在は利用できません。"
+    "textDisabled": "イベントチャットは一時的に無効になっています。機能はありますが、現在は利用できません。",
+    "unreadCountAria": "未読メッセージ {count} 件"
   }
 }

@@ -13,6 +13,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Label from '@/components/label';
 import { isCompetition } from '@/functions/is-competition';
+import { EventChatsActionButton } from './event-chats-action-button';
+import { ReadEventChatResponseDto } from '@/infrastructure/clients/dtos/event-chat/read-event-chat.response.dto';
 
 interface IAttachmentCardProps {
   event: Event;
@@ -21,9 +23,11 @@ interface IAttachmentCardProps {
   showChats?: boolean;
   /** Event chat feature toggle (`EVENT_CHAT_ENABLED`). When off, the chats button is shown greyed out and does not navigate. */
   eventChatEnabled?: boolean;
+  /** Chats of this event for the current user (used for the unread badge, kept up to date by polling). */
+  eventChats?: ReadEventChatResponseDto[];
 }
 
-const AdminPanel = async ({ event, competitions, showChats = false, eventChatEnabled = false }: IAttachmentCardProps) => {
+const AdminPanel = async ({ event, competitions, showChats = false, eventChatEnabled = false, eventChats = [] }: IAttachmentCardProps) => {
   const t = await getTranslations('/events/eventid');
   const tChat = await getTranslations('global/components/event-chat');
 
@@ -58,7 +62,7 @@ const AdminPanel = async ({ event, competitions, showChats = false, eventChatEna
 
               {showChats &&
                 (eventChatEnabled ? (
-                  <ActionButton href={`${routeEvents}/${event.id}/chats`} action={Action.CHAT} tooltip={t('adminPanelBtnChatsToolTip')} />
+                  <EventChatsActionButton eventId={event.id ?? ""} href={`${routeEvents}/${event.id}/chats`} tooltip={t('adminPanelBtnChatsToolTip')} initialChats={eventChats} />
                 ) : (
                   <ActionButton disabled action={Action.CHAT} tooltip={tChat('tooltipDisabled')} />
                 ))}

@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Nom de famille",
     "tabGeneralArtistName": "Surnom / Nom d'artiste",
     "tabGeneralGender": "Genre",
+    "tabGeneralStrongFoot": "Pied fort",
+    "tabGeneralStrongFootLeft": "Gauche",
+    "tabGeneralStrongFootRight": "Droit",
+    "tabGeneralStrongFootNotSpecified": "Non précisé",
     "tabGeneralCountry": "Nationalité",
     "tabGeneralSpokenLanguages": "Langues parlées",
     "tabGeneralSpokenLanguagesTooltip": "Tu peux ajouter jusqu’à 5 langues. Place en premier celle que tu parles le mieux.",
@@ -1386,7 +1390,13 @@
     "btnBookViaFreestyleActs": "Réserver via FreestyleActs",
     "competitionHistoryShowAll": "Tout afficher ({count})",
     "competitionHistoryShowLess": "Afficher moins",
-    "toastUserDeleted": "Utilisateur supprimé."
+    "toastUserDeleted": "Utilisateur supprimé.",
+    "strongFoot": "Pied fort",
+    "strongFootLeft": "Gauche",
+    "strongFootRight": "Droit",
+    "detailsSection": "Détails",
+    "detailsFreestyleSince": "Freestyle depuis",
+    "detailsSpokenLanguages": "Langues parlées"
   },
   "global/data-states": {
     "errorTitle": "Une erreur s'est produite",
@@ -1839,7 +1849,8 @@
     "placeholderMessage": "Écrire un message (Ctrl+Entrée pour envoyer)",
     "btnSend": "Envoyer",
     "errForbidden": "Vous n'avez pas l'autorisation d'écrire à cet utilisateur.",
-    "tooltipDisabled": "Le chat de l'événement n'est pas disponible actuellement"
+    "tooltipDisabled": "Le chat de l'événement n'est pas disponible actuellement",
+    "statusReadAt": "Lu · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Chats",
@@ -1849,6 +1860,7 @@
     "textNoChats": "Aucun chat pour cet événement pour l'instant.",
     "textNoMessagesYet": "Pas encore de messages",
     "textDisabledTitle": "Le chat de l'événement n'est pas disponible actuellement",
-    "textDisabled": "Le chat de l'événement est temporairement désactivé. La fonctionnalité existe, mais elle ne peut pas être utilisée pour le moment."
+    "textDisabled": "Le chat de l'événement est temporairement désactivé. La fonctionnalité existe, mais elle ne peut pas être utilisée pour le moment.",
+    "unreadCountAria": "{count} messages non lus"
   }
 }

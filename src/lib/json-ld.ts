@@ -5,6 +5,7 @@ import type { User } from '@/domain/types/user';
 import { getUserTypeLabels } from '@/functions/user-type';
 import { getCountryNameByCode } from '@/functions/get-country-name-by-code';
 import { getSiteUrl, toAbsoluteUrl, truncateMetaDescription } from '@/lib/site-url';
+import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
 
 function absolutePath(path: string): string {
   return `${getSiteUrl()}${path.startsWith('/') ? path : `/${path}`}`;
@@ -107,6 +108,7 @@ export function buildPersonJsonLd(user: User): Record<string, unknown> {
   const image = toAbsoluteUrl(user.imageUrl);
   const typeLabel = getUserTypeLabels(user.type, null);
   const sameAs = buildSameAs(user);
+  const spokenLanguages = normalizeSpokenLanguages(user.spokenLanguages);
   const countryName =
     user.countryCode && user.countryCode !== '--' ? getCountryNameByCode(user.countryCode) || user.countryCode : undefined;
 
@@ -139,6 +141,7 @@ export function buildPersonJsonLd(user: User): Record<string, unknown> {
         }
       : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
+    ...(spokenLanguages.length > 0 ? { knowsLanguage: spokenLanguages } : {}),
   };
 }
 

@@ -120,6 +120,10 @@
     "tabGeneralLastName": "अंतिम नाम",
     "tabGeneralArtistName": "निकनेम / आर्टिस्ट नाम",
     "tabGeneralGender": "लिंग",
+    "tabGeneralStrongFoot": "मज़बूत पैर",
+    "tabGeneralStrongFootLeft": "बायाँ",
+    "tabGeneralStrongFootRight": "दायाँ",
+    "tabGeneralStrongFootNotSpecified": "निर्दिष्ट नहीं",
     "tabGeneralCountry": "राष्ट्रीयता",
     "tabGeneralSpokenLanguages": "बोली जाने वाली भाषाएँ",
     "tabGeneralSpokenLanguagesTooltip": "आप अधिकतम 5 भाषाएँ जोड़ सकते हैं। सबसे अच्छी भाषा को पहले रखें।",
@@ -1411,7 +1415,13 @@
     "btnBookViaFreestyleActs": "FreestyleActs के माध्यम से बुक करें",
     "competitionHistoryShowAll": "सभी दिखाएँ ({count})",
     "competitionHistoryShowLess": "कम दिखाएँ",
-    "toastUserDeleted": "उपयोगकर्ता हटाया गया।"
+    "toastUserDeleted": "उपयोगकर्ता हटाया गया।",
+    "strongFoot": "मज़बूत पैर",
+    "strongFootLeft": "बायाँ",
+    "strongFootRight": "दायाँ",
+    "detailsSection": "विवरण",
+    "detailsFreestyleSince": "फ्रीस्टाइल शुरू किया",
+    "detailsSpokenLanguages": "बोली जाने वाली भाषाएँ"
   },
   "global/data-states": {
     "errorTitle": "कुछ गलत हो गया",
@@ -1839,7 +1849,8 @@
     "placeholderMessage": "संदेश लिखें (भेजने के लिए Ctrl+Enter)",
     "btnSend": "भेजें",
     "errForbidden": "आपको इस उपयोगकर्ता को संदेश भेजने की अनुमति नहीं है।",
-    "tooltipDisabled": "इवेंट चैट फ़िलहाल उपलब्ध नहीं है"
+    "tooltipDisabled": "इवेंट चैट फ़िलहाल उपलब्ध नहीं है",
+    "statusReadAt": "पढ़ा गया · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "चैट",
@@ -1849,6 +1860,7 @@
     "textNoChats": "इस इवेंट के लिए अभी कोई चैट नहीं है।",
     "textNoMessagesYet": "अभी कोई संदेश नहीं",
     "textDisabledTitle": "इवेंट चैट फ़िलहाल उपलब्ध नहीं है",
-    "textDisabled": "इस इवेंट के लिए इवेंट चैट अस्थायी रूप से बंद है। यह सुविधा मौजूद है, लेकिन फ़िलहाल इसका उपयोग नहीं किया जा सकता।"
+    "textDisabled": "इस इवेंट के लिए इवेंट चैट अस्थायी रूप से बंद है। यह सुविधा मौजूद है, लेकिन फ़िलहाल इसका उपयोग नहीं किया जा सकता।",
+    "unreadCountAria": "{count} अपठित संदेश"
   }
 }

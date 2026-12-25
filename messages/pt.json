@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Sobrenome",
     "tabGeneralArtistName": "Apelido / Nome artístico",
     "tabGeneralGender": "Gênero",
+    "tabGeneralStrongFoot": "Pé forte",
+    "tabGeneralStrongFootLeft": "Esquerdo",
+    "tabGeneralStrongFootRight": "Direito",
+    "tabGeneralStrongFootNotSpecified": "Não especificado",
     "tabGeneralCountry": "Nacionalidade",
     "tabGeneralSpokenLanguages": "Idiomas falados",
     "tabGeneralSpokenLanguagesTooltip": "Podes adicionar até 5 idiomas. Coloca primeiro aquele que falas melhor.",
@@ -1411,7 +1415,13 @@
     "btnBookViaFreestyleActs": "Contratar pelo FreestyleActs",
     "competitionHistoryShowAll": "Mostrar todos ({count})",
     "competitionHistoryShowLess": "Ver menos",
-    "toastUserDeleted": "Usuário excluído."
+    "toastUserDeleted": "Usuário excluído.",
+    "strongFoot": "Pé forte",
+    "strongFootLeft": "Esquerdo",
+    "strongFootRight": "Direito",
+    "detailsSection": "Detalhes",
+    "detailsFreestyleSince": "Pratica freestyle desde",
+    "detailsSpokenLanguages": "Idiomas falados"
   },
   "global/data-states": {
     "errorTitle": "Algo deu errado",
@@ -1839,7 +1849,8 @@
     "placeholderMessage": "Escrever mensagem (Ctrl+Enter para enviar)",
     "btnSend": "Enviar",
     "errForbidden": "Não tens permissão para escrever a este utilizador.",
-    "tooltipDisabled": "O chat do evento não está disponível de momento"
+    "tooltipDisabled": "O chat do evento não está disponível de momento",
+    "statusReadAt": "Lido · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Chats",
@@ -1849,6 +1860,7 @@
     "textNoChats": "Ainda não há chats para este evento.",
     "textNoMessagesYet": "Ainda sem mensagens",
     "textDisabledTitle": "O chat do evento não está disponível de momento",
-    "textDisabled": "O chat do evento está temporariamente desativado. A funcionalidade existe, mas não pode ser usada neste momento."
+    "textDisabled": "O chat do evento está temporariamente desativado. A funcionalidade existe, mas não pode ser usada neste momento.",
+    "unreadCountAria": "{count} mensagens não lidas"
   }
 }

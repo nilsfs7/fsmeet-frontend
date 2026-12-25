@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Nama Keluarga",
     "tabGeneralArtistName": "Nama Panggilan / Nama Artis",
     "tabGeneralGender": "Jantina",
+    "tabGeneralStrongFoot": "Kaki kuat",
+    "tabGeneralStrongFootLeft": "Kiri",
+    "tabGeneralStrongFootRight": "Kanan",
+    "tabGeneralStrongFootNotSpecified": "Tidak dinyatakan",
     "tabGeneralCountry": "Kewarganegaraan",
     "tabGeneralSpokenLanguages": "Bahasa yang dituturkan",
     "tabGeneralSpokenLanguagesTooltip": "Anda boleh menambah sehingga 5 bahasa. Letakkan bahasa yang paling fasih dahulu.",
@@ -1411,7 +1415,13 @@
     "btnBookViaFreestyleActs": "Tempah melalui FreestyleActs",
     "competitionHistoryShowAll": "Tunjuk semua ({count})",
     "competitionHistoryShowLess": "Tunjuk kurang",
-    "toastUserDeleted": "Pengguna dipadam."
+    "toastUserDeleted": "Pengguna dipadam.",
+    "strongFoot": "Kaki kuat",
+    "strongFootLeft": "Kiri",
+    "strongFootRight": "Kanan",
+    "detailsSection": "Butiran",
+    "detailsFreestyleSince": "Freestyle sejak",
+    "detailsSpokenLanguages": "Bahasa yang dituturkan"
   },
   "global/data-states": {
     "errorTitle": "Ralat berlaku",
@@ -1839,7 +1849,8 @@
     "placeholderMessage": "Tulis mesej (Ctrl+Enter untuk hantar)",
     "btnSend": "Hantar",
     "errForbidden": "Anda tidak dibenarkan menghantar mesej kepada pengguna ini.",
-    "tooltipDisabled": "Sembang acara tidak tersedia buat masa ini"
+    "tooltipDisabled": "Sembang acara tidak tersedia buat masa ini",
+    "statusReadAt": "Dibaca · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Sembang",
@@ -1849,6 +1860,7 @@
     "textNoChats": "Belum ada sembang untuk acara ini.",
     "textNoMessagesYet": "Belum ada mesej",
     "textDisabledTitle": "Sembang acara tidak tersedia buat masa ini",
-    "textDisabled": "Sembang acara dinyahaktifkan buat sementara. Ciri ini wujud, tetapi tidak boleh digunakan buat masa ini."
+    "textDisabled": "Sembang acara dinyahaktifkan buat sementara. Ciri ini wujud, tetapi tidak boleh digunakan buat masa ini.",
+    "unreadCountAria": "{count} mesej belum dibaca"
   }
 }

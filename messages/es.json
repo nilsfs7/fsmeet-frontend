@@ -120,6 +120,10 @@
     "tabGeneralLastName": "Apellidos",
     "tabGeneralArtistName": "Nombre del artista",
     "tabGeneralGender": "Sexo",
+    "tabGeneralStrongFoot": "Pie fuerte",
+    "tabGeneralStrongFootLeft": "Izquierdo",
+    "tabGeneralStrongFootRight": "Derecho",
+    "tabGeneralStrongFootNotSpecified": "Sin especificar",
     "tabGeneralCountry": "Nacionalidad",
     "tabGeneralSpokenLanguages": "Idiomas hablados",
     "tabGeneralSpokenLanguagesTooltip": "Puedes añadir hasta 5 idiomas. Pon primero el que mejor hablas.",
@@ -1386,7 +1390,13 @@
     "btnBookViaFreestyleActs": "Reservar vía FreestyleActs",
     "competitionHistoryShowAll": "Mostrar todos ({count})",
     "competitionHistoryShowLess": "Mostrar menos",
-    "toastUserDeleted": "Usuario eliminado."
+    "toastUserDeleted": "Usuario eliminado.",
+    "strongFoot": "Pie fuerte",
+    "strongFootLeft": "Izquierdo",
+    "strongFootRight": "Derecho",
+    "detailsSection": "Detalles",
+    "detailsFreestyleSince": "Freestyle desde",
+    "detailsSpokenLanguages": "Idiomas hablados"
   },
   "global/data-states": {
     "errorTitle": "Algo salió mal",
@@ -1839,7 +1849,8 @@
     "placeholderMessage": "Escribe un mensaje (Ctrl+Intro para enviar)",
     "btnSend": "Enviar",
     "errForbidden": "No tienes permiso para escribir a este usuario.",
-    "tooltipDisabled": "El chat del evento no está disponible actualmente"
+    "tooltipDisabled": "El chat del evento no está disponible actualmente",
+    "statusReadAt": "Leído · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "Chats",
@@ -1849,6 +1860,7 @@
     "textNoChats": "Aún no hay chats para este evento.",
     "textNoMessagesYet": "Aún sin mensajes",
     "textDisabledTitle": "El chat del evento no está disponible actualmente",
-    "textDisabled": "El chat del evento está desactivado temporalmente. La función existe, pero ahora mismo no se puede usar."
+    "textDisabled": "El chat del evento está desactivado temporalmente. La función existe, pero ahora mismo no se puede usar.",
+    "unreadCountAria": "{count} mensajes sin leer"
   }
 }

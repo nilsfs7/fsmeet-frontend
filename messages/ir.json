@@ -120,6 +120,10 @@
     "tabGeneralLastName": "نام خانوادگی",
     "tabGeneralArtistName": "نام مستعار / نام هنری",
     "tabGeneralGender": "جنسیت",
+    "tabGeneralStrongFoot": "پای قوی",
+    "tabGeneralStrongFootLeft": "چپ",
+    "tabGeneralStrongFootRight": "راست",
+    "tabGeneralStrongFootNotSpecified": "مشخص نشده",
     "tabGeneralCountry": "ملیت",
     "tabGeneralSpokenLanguages": "زبان‌های گفتاری",
     "tabGeneralSpokenLanguagesTooltip": "می‌توانید تا ۵ زبان اضافه کنید. زبانی را که بهتر صحبت می‌کنید اول بگذارید.",
@@ -1394,7 +1398,13 @@
     "btnBookViaFreestyleActs": "رزرو از طریق FreestyleActs",
     "competitionHistoryShowAll": "نمایش همه ({count})",
     "competitionHistoryShowLess": "نمایش کمتر",
-    "toastUserDeleted": "کاربر حذف شد."
+    "toastUserDeleted": "کاربر حذف شد.",
+    "strongFoot": "پای قوی",
+    "strongFootLeft": "چپ",
+    "strongFootRight": "راست",
+    "detailsSection": "جزئیات",
+    "detailsFreestyleSince": "شروع فری‌استایل از",
+    "detailsSpokenLanguages": "زبان‌های گفتاری"
   },
   "global/data-states": {
     "errorTitle": "مشکلی پیش آمد",
@@ -1822,7 +1832,8 @@
     "placeholderMessage": "پیام بنویسید (برای ارسال Ctrl+Enter)",
     "btnSend": "ارسال",
     "errForbidden": "شما اجازه ارسال پیام به این کاربر را ندارید.",
-    "tooltipDisabled": "گفتگوی رویداد در حال حاضر در دسترس نیست"
+    "tooltipDisabled": "گفتگوی رویداد در حال حاضر در دسترس نیست",
+    "statusReadAt": "خوانده شده · {time}"
   },
   "/events/eventid/chats": {
     "pageTitle": "گفتگوها",
@@ -1832,6 +1843,7 @@
     "textNoChats": "هنوز گفتگویی برای این رویداد وجود ندارد.",
     "textNoMessagesYet": "هنوز پیامی نیست",
     "textDisabledTitle": "گفتگوی رویداد در حال حاضر در دسترس نیست",
-    "textDisabled": "گفتگوی رویداد به‌طور موقت غیرفعال است. این قابلیت وجود دارد، اما در حال حاضر نمی‌توان از آن استفاده کرد."
+    "textDisabled": "گفتگوی رویداد به‌طور موقت غیرفعال است. این قابلیت وجود دارد، اما در حال حاضر نمی‌توان از آن استفاده کرد.",
+    "unreadCountAria": "{count} پیام خوانده‌نشده"
   }
 }
