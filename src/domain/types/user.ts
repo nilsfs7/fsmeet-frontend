@@ -1,5 +1,6 @@
 import { ShowExperience } from '@/domain/enums/show-experience';
 import { UserType } from '@/domain/enums/user-type';
+import { StrongFoot } from '@/domain/enums/strong-foot';
 import { UserVerificationState } from '@/domain/enums/user-verification-state';
 import { JobProfileState } from '../enums/job-profile-state';
 import { JobPreferredTravelMethod } from '../enums/job-preferred-travel-method';
@@ -13,6 +14,8 @@ export type User = {
   lastName?: string;
   nickName?: string;
   gender?: string;
+  /** Preferred foot ('left' | 'right'), or null if not specified. */
+  strongFoot?: StrongFoot | null;
   countryCode?: string;
   continentalCode?: string;
   /** Spoken language codes (ISO 639-1), strongest first. */

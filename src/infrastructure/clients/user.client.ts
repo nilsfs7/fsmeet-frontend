@@ -42,6 +42,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       lastName: data.lastName,
       nickName: data.nickName,
       gender: data.gender,
+      strongFoot: data.strongFoot ?? null,
       countryCode: data.countryCode,
       continentalCode: data.continentalCode,
       spokenLanguages: normalizeSpokenLanguages(data.spokenLanguages),
@@ -133,6 +134,7 @@ export async function getUsers(type?: UserType, gender?: Gender, countryCode?: s
       lastName: data.lastName,
       nickName: data.nickName,
       gender: data.gender,
+      strongFoot: data.strongFoot ?? null,
       countryCode: data.countryCode,
       continentalCode: data.continentalCode,
       spokenLanguages: normalizeSpokenLanguages(data.spokenLanguages),
@@ -253,6 +255,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.gender,
     user.countryCode,
     normalizeSpokenLanguages(user.spokenLanguages),
+    user.strongFoot,
     user.freestyleSince,
     user.instagramHandle,
     user.tikTokHandle,
@@ -316,6 +319,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.phoneNumber = user.private?.phoneNumber;
     user.preferredLanguageCode = user.private?.preferredLanguageCode;
     user.spokenLanguages = normalizeSpokenLanguages(user.spokenLanguages);
+    user.strongFoot = user.strongFoot ?? null;
 
     console.info('Updating user info successful');
 
