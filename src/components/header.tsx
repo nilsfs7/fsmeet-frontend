@@ -6,13 +6,13 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { IconArrowUpRight, IconCalendarEvent, IconChevronDown, IconHome, IconInfoCircle, IconMap2, IconMenu2, IconSpeakerphone, IconStopwatch, IconUsers, IconX } from '@tabler/icons-react';
+import { IconArrowUpRight, IconBallFootball, IconCalendarEvent, IconChevronDown, IconHome, IconInfoCircle, IconMap2, IconMenu2, IconSpeakerphone, IconStopwatch, IconUsers, IconX } from '@tabler/icons-react';
 import LanguagePicker from './language-picker';
 import { appShellContentClass } from '@/components/layout/app-shell-content';
 import { LogoFSMeet } from './logo';
 import ProfileMenu from './user/profile-menu';
 import { CreateEventButton } from '@/components/events/create-event-button';
-import { routeAbout, routeEvents, routeEventsCreate, routeHome, routeMap, routeUsers } from '@/domain/constants/routes';
+import { routeAbout, routeEvents, routeEventsCreate, routeHome, routeMap, routeTricks, routeUsers } from '@/domain/constants/routes';
 import { UserType } from '@/domain/enums/user-type';
 import { getVoiceBaseUrl } from '@/lib/voice-url';
 import { getTrainingBaseUrl } from '@/lib/training-url';
@@ -57,6 +57,7 @@ export const AppHeader = () => {
     { href: routeEvents, label: t('navEvents'), Icon: IconCalendarEvent, match: isEventsRoute },
     { href: routeMap, label: t('navMap'), Icon: IconMap2 },
     { href: routeUsers, label: t('navCommunity'), Icon: IconUsers },
+    { href: routeTricks, label: t('navTrickpedia'), Icon: IconBallFootball },
     ...(voiceUrl ? [{ href: voiceUrl, label: t('navVoice'), Icon: IconSpeakerphone, external: true }] : []),
     ...(trainingUrl ? [{ href: trainingUrl, label: t('navTraining'), Icon: IconStopwatch, external: true }] : []),
   ];
