@@ -25,7 +25,8 @@
     "exploreTrickpediaText": "قاعدة بيانات حركات الفري ستايل: شاهد الحركات وقيّمها واقترحها.",
     "exploreVoiceText": "شارك برأيك في المقترحات التي تشكل المشهد.",
     "exploreTrainingText": "درّب مهاراتك وتابع تقدّمك.",
-    "exploreAboutText": "تعرف على FSMeet ومن يطوره وكيف تدعمه."
+    "exploreAboutText": "تعرف على FSMeet ومن يطوره وكيف تدعمه.",
+    "badgeNew": "جديد"
   },
   "/about": {
     "pageTitle": "حول",

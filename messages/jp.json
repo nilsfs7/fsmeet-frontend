@@ -25,7 +25,8 @@
     "exploreTrickpediaText": "フリースタイルのトリックデータベース。トリックを見て、評価して、提案しよう。",
     "exploreVoiceText": "シーンを形作る提案に意見を届けよう。",
     "exploreTrainingText": "技を練習して上達を記録しよう。",
-    "exploreAboutText": "FSMeetについて、開発者と応援方法を知る。"
+    "exploreAboutText": "FSMeetについて、開発者と応援方法を知る。",
+    "badgeNew": "新着"
   },
   "/about": {
     "pageTitle": "概要",

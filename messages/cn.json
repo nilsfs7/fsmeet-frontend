@@ -25,7 +25,8 @@
     "exploreTrickpediaText": "花式足球动作数据库：观看、评分并推荐动作。",
     "exploreVoiceText": "就塑造圈子的提案发表意见。",
     "exploreTrainingText": "练习技巧，记录你的进步。",
-    "exploreAboutText": "了解 FSMeet、开发者以及如何支持它。"
+    "exploreAboutText": "了解 FSMeet、开发者以及如何支持它。",
+    "badgeNew": "新"
   },
   "/about": {
     "pageTitle": "关于",

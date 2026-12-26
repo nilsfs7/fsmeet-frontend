@@ -25,7 +25,8 @@
     "exploreTrickpediaText": "O banco de dados de manobras de freestyle: assista, avalie e sugira manobras.",
     "exploreVoiceText": "Dê sua opinião sobre propostas que moldam a cena.",
     "exploreTrainingText": "Treine suas habilidades e acompanhe seu progresso.",
-    "exploreAboutText": "Saiba o que é o FSMeet, quem o desenvolve e como apoiá-lo."
+    "exploreAboutText": "Saiba o que é o FSMeet, quem o desenvolve e como apoiá-lo.",
+    "badgeNew": "Novo"
   },
   "/about": {
     "pageTitle": "Sobre",

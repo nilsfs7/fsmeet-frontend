@@ -25,7 +25,8 @@
     "exploreTrickpediaText": "The freestyle trick database: watch, rate and propose tricks.",
     "exploreVoiceText": "Have your say on proposals that shape the scene.",
     "exploreTrainingText": "Train your skills and track your progress.",
-    "exploreAboutText": "Learn what FSMeet is, who builds it and how to support it."
+    "exploreAboutText": "Learn what FSMeet is, who builds it and how to support it.",
+    "badgeNew": "New"
   },
   "/about": {
     "pageTitle": "About",

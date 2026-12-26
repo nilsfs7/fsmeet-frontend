@@ -25,7 +25,8 @@
     "exploreTrickpediaText": "Die Freestyle-Trickdatenbank: Tricks ansehen, bewerten und vorschlagen.",
     "exploreVoiceText": "Stimme über Vorschläge ab, die die Szene prägen.",
     "exploreTrainingText": "Trainiere deine Skills und verfolge deinen Fortschritt.",
-    "exploreAboutText": "Erfahre, was FSMeet ist, wer es baut und wie du es unterstützen kannst."
+    "exploreAboutText": "Erfahre, was FSMeet ist, wer es baut und wie du es unterstützen kannst.",
+    "badgeNew": "Neu"
   },
   "/about": {
     "pageTitle": "Über FSMeet",
