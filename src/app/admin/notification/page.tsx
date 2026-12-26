@@ -16,7 +16,7 @@ import { NotificationAction } from '../../../domain/enums/notification-action';
 import ComboBox from '../../../components/common/combo-box';
 import { menuNotificationActions } from '../../../domain/constants/menus/menu-notification-action';
 import CheckBox from '../../../components/common/check-box';
-import { createPushNotification } from '../../../infrastructure/clients/app.client';
+import { sendToUser } from '../../../infrastructure/clients/notification.client';
 
 const defaultValArbitraryData: Record<string, string> = { isAnnouncement: 'true' };
 
@@ -25,7 +25,7 @@ export default function PushNotification() {
 
   const arbDataItems = ['eventId', 'username'];
 
-  const [token, setToken] = useState<string>('cThXZrzGRWGZLFZIXYft6o:APA91bELQ9BhDxs3zb65pVVDIMYaakoggRh9i-pJU__QK6Vi4wGzzc8EA-Ubn4xovQz6wtzy5XjvXJeH07XmKdFY6toYbtOYW3t_CFopXESc5FQtLAhEBDw');
+  const [username, setUsername] = useState<string>('');
   const [title, setTitle] = useState<string>('Admin Announcement');
   const [message, setMessage] = useState<string>('');
   const [action, setAction] = useState<NotificationAction>(NotificationAction.HOME);
@@ -93,7 +93,7 @@ export default function PushNotification() {
 
     if (dataOk) {
       try {
-        await createPushNotification(token, title, message, action, arbitraryData, session);
+        await sendToUser(username, title, message, action, arbitraryData, session);
         toast.success('Direct push notification successful');
       } catch (error: any) {
         toast.error(error.message);
@@ -107,17 +107,17 @@ export default function PushNotification() {
       <Toaster richColors />
 
       <div className="min-h-0 flex-1 flex flex-col">
-        <PageTitle title={'Push Notification'} description="Send a push notification to a single device token." />
+        <PageTitle title={'Push Notification'} description="Send a push notification to a single user." />
 
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 sm:px-6 md:px-8">
           <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 rounded-3xl border border-border bg-background p-5 shadow-xs sm:p-6">
             <div>
               <TextInput
-                id={'token'}
-                label={'Token'}
-                value={token}
+                id={'username'}
+                label={'Username'}
+                value={username}
                 onChange={e => {
-                  setToken(e.currentTarget.value);
+                  setUsername(e.currentTarget.value);
                 }}
               />
             </div>
