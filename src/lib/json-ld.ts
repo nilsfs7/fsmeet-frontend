@@ -1,7 +1,9 @@
-import { routeEvents, routeUsers } from '@/domain/constants/routes';
+import { routeEvents, routeTricks, routeUsers } from '@/domain/constants/routes';
 import { EventType } from '@/domain/enums/event-type';
 import type { Event } from '@/domain/types/event';
+import type { Trick } from '@/domain/types/trick';
 import type { User } from '@/domain/types/user';
+import { getYouTubeVideoId } from '@/functions/youtube';
 import { getUserTypeLabels } from '@/functions/user-type';
 import { getCountryNameByCode } from '@/functions/get-country-name-by-code';
 import { getSiteUrl, toAbsoluteUrl, truncateMetaDescription } from '@/lib/site-url';
@@ -145,3 +147,30 @@ export function buildPersonJsonLd(user: User): Record<string, unknown> {
   };
 }
 
+export function buildTrickJsonLd(trick: Trick, description: string): Record<string, unknown> {
+  const url = absolutePath(`${routeTricks}/${trick.id}`);
+  const youTubeVideoId = getYouTubeVideoId(trick.videoUrlYouTube);
+  const video = { '@type': 'VideoObject', name: trick.name, description, uploadDate: toIsoDate(trick.createdAt) };
+
+  const videos = [
+    ...(trick.videoUrl ? [{ ...video, contentUrl: trick.videoUrl }] : []),
+    ...(youTubeVideoId
+      ? [{ ...video, embedUrl: `https://www.youtube.com/embed/${youTubeVideoId}`, thumbnailUrl: `https://i.ytimg.com/vi/${youTubeVideoId}/hqdefault.jpg` }]
+      : []),
+  ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    name: trick.name,
+    ...(trick.shortName ? { alternateName: trick.shortName, termCode: trick.shortName } : {}),
+    description,
+    url,
+    inDefinedTermSet: {
+      '@type': 'DefinedTermSet',
+      name: 'Trickpedia',
+      url: absolutePath(routeTricks),
+    },
+    ...(videos.length ? { subjectOf: videos } : {}),
+  };
+}

@@ -3,7 +3,7 @@ import { heroSurfaceClassName } from '@/lib/hero-surface';
 import Link from 'next/link';
 import { imgFreestyler } from '@/domain/constants/images';
 import { Button, ctaActionButtonClassName } from '@/components/ui/button';
-import { routeAbout, routeEvents, routeHome, routeMap, routeUsers } from '@/domain/constants/routes';
+import { routeAbout, routeEvents, routeHome, routeMap, routeTricks, routeUsers } from '@/domain/constants/routes';
 import { auth } from '@/auth';
 import { EventsCarousel } from './components/events-carousel';
 import { getTranslations } from 'next-intl/server';
@@ -17,7 +17,7 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { buildOrganizationJsonLd } from '@/lib/json-ld';
 import { getVoiceBaseUrl } from '@/lib/voice-url';
 import { getTrainingBaseUrl } from '@/lib/training-url';
-import { IconArrowRight, IconArrowUpRight, IconInfoCircle, IconMap2, IconSpeakerphone, IconStopwatch, IconUsers } from '@tabler/icons-react';
+import { IconArrowRight, IconArrowUpRight, IconBallFootball, IconInfoCircle, IconMap2, IconSpeakerphone, IconStopwatch, IconUsers } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 import { headers } from 'next/headers';
 import { getRequestOrigin } from '@/lib/request-origin';
@@ -47,6 +47,7 @@ export default async function Home() {
   const explore = [
     { href: routeMap, label: t('navMap'), text: t('exploreMapText'), Icon: IconMap2, tone: 'bg-sky-50 text-sky-700' },
     { href: routeUsers, label: t('navCommunity'), text: t('exploreCommunityText'), Icon: IconUsers, tone: 'bg-violet-50 text-violet-700' },
+    { href: routeTricks, label: t('navTrickpedia'), text: t('exploreTrickpediaText'), Icon: IconBallFootball, tone: 'bg-rose-50 text-rose-700' },
     ...(voiceUrl ? [{ href: voiceUrl, label: t('navVoice'), text: t('exploreVoiceText'), Icon: IconSpeakerphone, tone: 'bg-amber-50 text-amber-700', external: true }] : []),
     ...(trainingUrl ? [{ href: trainingUrl, label: t('navTraining'), text: t('exploreTrainingText'), Icon: IconStopwatch, tone: 'bg-emerald-50 text-emerald-700', external: true }] : []),
     { href: routeAbout, label: t('navAbout'), text: t('exploreAboutText'), Icon: IconInfoCircle, tone: 'bg-neutral-100 text-neutral-700' },
@@ -104,7 +105,7 @@ export default async function Home() {
           {/* explore side features */}
           <section className="flex flex-col gap-4">
             <h2 className="text-heading-2">{t('exploreTitle')}</h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3', explore.length > 5 ? 'xl:grid-cols-6' : 'xl:grid-cols-5')}>
               {explore.map(item => (
                 <Link
                   key={item.href}
