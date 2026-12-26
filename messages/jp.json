@@ -1409,6 +1409,8 @@
     "accordionItemSocials": "SNS",
     "accordionItemAchievements": "実績",
     "accordionItemAchievementsNoAchievements": "実績はまだありません。",
+    "achievementTrickpediaContributor": "Trickpediaコントリビューター",
+    "achievementTrickpediaContributorDescription": "Trickpediaに承認されたトリックを提案しました。",
     "accordionItemBattleStatistics": "バトル統計",
     "accordionItemBattleStatisticsAmountBattles": "バトル数",
     "accordionItemBattleStatisticsAmountWins": "勝利数",

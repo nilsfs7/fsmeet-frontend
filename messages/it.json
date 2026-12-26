@@ -1409,6 +1409,8 @@
     "accordionItemSocials": "Social",
     "accordionItemAchievements": "Traguardi",
     "accordionItemAchievementsNoAchievements": "Ancora nessun traguardo.",
+    "achievementTrickpediaContributor": "Collaboratore Trickpedia",
+    "achievementTrickpediaContributorDescription": "Ha proposto un trick approvato per la Trickpedia.",
     "accordionItemBattleStatistics": "Statistiche delle battle",
     "accordionItemBattleStatisticsAmountBattles": "Battle",
     "accordionItemBattleStatisticsAmountWins": "Vittorie",

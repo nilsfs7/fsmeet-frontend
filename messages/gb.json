@@ -1409,6 +1409,8 @@
     "accordionItemSocials": "Socials",
     "accordionItemAchievements": "Achievements",
     "accordionItemAchievementsNoAchievements": "No achievements, yet.",
+    "achievementTrickpediaContributor": "Trickpedia Contributor",
+    "achievementTrickpediaContributorDescription": "Proposed a trick that was approved for the Trickpedia.",
     "accordionItemBattleStatistics": "Battle Statistics",
     "accordionItemBattleStatisticsAmountBattles": "Battles",
     "accordionItemBattleStatisticsAmountWins": "Wins",

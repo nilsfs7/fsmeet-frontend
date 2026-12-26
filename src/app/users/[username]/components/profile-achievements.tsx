@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { IconAward, IconGavel, IconHeartHandshake, IconTournament, IconTrophy } from '@tabler/icons-react';
+import { IconAward, IconBook2, IconGavel, IconHeartHandshake, IconTournament, IconTrophy } from '@tabler/icons-react';
 import type { Icon } from '@tabler/icons-react';
 import LoadingSpinner from '@/components/animation/loading-spinner';
 import { getAchievements } from '@/infrastructure/clients/achievements';
@@ -20,12 +20,22 @@ const achievementIcons: Record<string, Icon> = {
   competition: IconTrophy,
   tournament: IconTournament,
   judge: IconGavel,
+  'trickpedia-contributor': IconBook2,
 };
 
 const getAchievementIcon = (imageUrl?: string): Icon | undefined => {
   if (!imageUrl) return IconAward;
   const base = imageUrl.split('?')[0].split('/').pop()?.replace(/\.[a-z0-9]+$/i, '');
   return base ? achievementIcons[base] : undefined;
+};
+
+/** Backend achievement names that have a translation, keyed by the English name the API returns. */
+const achievementNameKeys: Record<string, string> = {
+  'Trickpedia Contributor': 'achievementTrickpediaContributor',
+};
+
+const achievementDescriptionKeys: Record<string, string> = {
+  'Trickpedia Contributor': 'achievementTrickpediaContributorDescription',
 };
 
 const levelTileClass: Record<AchievementLevel, string> = {
@@ -64,10 +74,14 @@ export function ProfileAchievements({ username }: ProfileAchievementsProps) {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {achievements.map((achievement, i) => {
             const AchievementIcon = getAchievementIcon(achievement.imageUrl);
+            const nameKey = achievementNameKeys[achievement.name];
+            const descriptionKey = achievementDescriptionKeys[achievement.name];
+            const name = nameKey ? t(nameKey) : achievement.name;
+            const description = descriptionKey ? t(descriptionKey) : achievement.description;
             const tile = levelTileClass[achievement.level] ?? levelTileClass[AchievementLevel.BASIC];
 
             return (
-              <div key={`achievement-${i}`} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-background p-2.5" title={achievement.description || achievement.name}>
+              <div key={`achievement-${i}`} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-background p-2.5" title={description || name}>
                 <div className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset', tile)}>
                   {AchievementIcon ? (
                     <AchievementIcon className="h-6 w-6" stroke={1.75} aria-hidden />
@@ -76,7 +90,7 @@ export function ProfileAchievements({ username }: ProfileAchievementsProps) {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium leading-snug text-foreground">{achievement.name}</div>
+                  <div className="text-sm font-medium leading-snug text-foreground">{name}</div>
                 </div>
               </div>
             );

@@ -1409,6 +1409,8 @@
     "accordionItemSocials": "社交账号",
     "accordionItemAchievements": "成就",
     "accordionItemAchievementsNoAchievements": "暂无成就。",
+    "achievementTrickpediaContributor": "Trickpedia 贡献者",
+    "achievementTrickpediaContributorDescription": "提出了一个被 Trickpedia 收录的技巧。",
     "accordionItemBattleStatistics": "对战统计",
     "accordionItemBattleStatisticsAmountBattles": "对战",
     "accordionItemBattleStatisticsAmountWins": "胜利",

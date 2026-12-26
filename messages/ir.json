@@ -1392,6 +1392,8 @@
     "accordionItemSocials": "شبکه‌های اجتماعی",
     "accordionItemAchievements": "دستاوردها",
     "accordionItemAchievementsNoAchievements": "هنوز دستاوردی وجود ندارد.",
+    "achievementTrickpediaContributor": "مشارکت‌کننده Trickpedia",
+    "achievementTrickpediaContributorDescription": "ترفندی پیشنهاد داده که برای Trickpedia تأیید شده است.",
     "accordionItemBattleStatistics": "آمار بتل‌ها",
     "accordionItemBattleStatisticsAmountBattles": "بتل‌ها",
     "accordionItemBattleStatisticsAmountWins": "بردها",

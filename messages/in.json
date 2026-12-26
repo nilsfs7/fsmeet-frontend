@@ -1409,6 +1409,8 @@
     "accordionItemSocials": "सोशल्स",
     "accordionItemAchievements": "उपलब्धियां",
     "accordionItemAchievementsNoAchievements": "अभी तक कोई उपलब्धियां नहीं।",
+    "achievementTrickpediaContributor": "ट्रिकपीडिया योगदानकर्ता",
+    "achievementTrickpediaContributorDescription": "एक ट्रिक प्रस्तावित की जिसे ट्रिकपीडिया के लिए स्वीकृत किया गया।",
     "accordionItemBattleStatistics": "बैटल आँकड़े",
     "accordionItemBattleStatisticsAmountBattles": "बैटल्स",
     "accordionItemBattleStatisticsAmountWins": "जीत",
