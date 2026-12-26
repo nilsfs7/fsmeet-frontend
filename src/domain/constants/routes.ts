@@ -7,6 +7,7 @@ export const routeAdminJobProfiles = '/admin/jobs';
 export const routePushNotification = '/admin/notification';
 export const routeAdminBroadcast = '/admin/broadcast';
 export const routeAdminScheduledMessaging = '/admin/scheduled-messaging';
+export const routeAdminTrickpedia = '/admin/trickpedia';
 
 export const routeWffaOverview = '/wffa';
 export const routeWffaFreestylerIdManagement = '/wffa/wffaid';
@@ -40,6 +41,10 @@ export const routeEventsCreate = '/events/create';
 export const routeEventsCreateSuccess = '/events/create/success';
 
 export const routeUsers = '/users';
+
+export const routeTricks = '/tricks';
+export const routeTricksPropose = '/tricks/propose';
+export const routeTrickProposals = '/tricks/proposals';
 
 export const routeMap = '/map';
 

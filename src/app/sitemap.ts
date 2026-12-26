@@ -11,6 +11,7 @@ import {
   routeMap,
   routeStatistics,
   routeTermsOfService,
+  routeTricks,
   routeUsers,
 } from '@/domain/constants/routes';
 import { EventState } from '@/domain/enums/event-state';
@@ -18,14 +19,17 @@ import { JobProfileState } from '@/domain/enums/job-profile-state';
 import { UserType } from '@/domain/enums/user-type';
 import { UserVerificationState } from '@/domain/enums/user-verification-state';
 import { getEvents } from '@/infrastructure/clients/event.client';
+import { getTricks } from '@/infrastructure/clients/trickpedia.client';
 import { getUsers } from '@/infrastructure/clients/user.client';
 import { getSiteUrl } from '@/lib/site-url';
+import type { Trick } from '@/domain/types/trick';
 import type { User } from '@/domain/types/user';
 
 const STATIC_PATHS: { path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }[] = [
   { path: routeHome, changeFrequency: 'daily', priority: 1 },
   { path: routeEvents, changeFrequency: 'daily', priority: 0.9 },
   { path: routeUsers, changeFrequency: 'daily', priority: 0.8 },
+  { path: routeTricks, changeFrequency: 'weekly', priority: 0.7 },
   { path: routeMap, changeFrequency: 'weekly', priority: 0.7 },
   { path: routeAbout, changeFrequency: 'monthly', priority: 0.5 },
   { path: routeContributors, changeFrequency: 'monthly', priority: 0.4 },
@@ -45,6 +49,21 @@ function isSitemapUser(user: User): boolean {
   return user.verificationState === UserVerificationState.VERIFIED || user.jobProfileState === JobProfileState.APPROVED;
 }
 
+async function getAllTricks(): Promise<Trick[]> {
+  const pageSize = 100;
+  const tricks: Trick[] = [];
+  let total = 0;
+
+  do {
+    const page = await getTricks({}, pageSize, tricks.length);
+    if (page.tricks.length === 0) break;
+    tricks.push(...page.tricks);
+    total = page.total;
+  } while (tricks.length < total);
+
+  return tricks;
+}
+
 /** Revalidate sitemap at most once per hour. */
 export const revalidate = 3600;
 
@@ -59,7 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const [eventsResult, usersResult] = await Promise.allSettled([getEvents(null, null, null, null, null), getUsers()]);
+  const [eventsResult, usersResult, tricksResult] = await Promise.allSettled([getEvents(null, null, null, null, null), getUsers(), getAllTricks()]);
 
   const eventEntries: MetadataRoute.Sitemap = [];
   if (eventsResult.status === 'fulfilled' && Array.isArray(eventsResult.value)) {
@@ -91,5 +110,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('sitemap: failed to load users', usersResult.reason);
   }
 
-  return [...staticEntries, ...eventEntries, ...userEntries];
+  const trickEntries: MetadataRoute.Sitemap = [];
+  if (tricksResult.status === 'fulfilled') {
+    for (const trick of tricksResult.value) {
+      trickEntries.push({
+        url: `${siteUrl}${routeTricks}/${trick.id}`,
+        lastModified: new Date(trick.updatedAt),
+        changeFrequency: 'weekly',
+        priority: 0.6,
+      });
+    }
+  } else {
+    console.error('sitemap: failed to load tricks', tricksResult.reason);
+  }
+
+  return [...staticEntries, ...eventEntries, ...userEntries, ...trickEntries];
 }

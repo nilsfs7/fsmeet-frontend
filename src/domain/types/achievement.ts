@@ -6,4 +6,9 @@ export type Achievement = {
   imageUrl: string;
   achievementTimes: string;
   level: AchievementLevel;
+  thresholds?: {
+    bronzeMin: number;
+    silverMin: number;
+    goldMin: number;
+  };
 };
