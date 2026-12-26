@@ -2,6 +2,7 @@ import { Action } from '@/domain/enums/action';
 import {
   routeAdminEvents,
   routeStatistics,
+  routeAdminTrickpedia,
   routeAdminUserVerification,
   routeAdminJobProfiles,
   routeHome,
@@ -14,7 +15,7 @@ import Navigation from '@/components/navigation';
 import PageTitle from '@/components/page-title';
 import { HubLinks } from '@/components/common/hub-links';
 import { PageInset } from '@/components/layout/page-inset';
-import { IconBellRinging, IconBriefcase, IconCalendarEvent, IconChartBar, IconClockHour4, IconRosetteDiscountCheck, IconSpeakerphone } from '@tabler/icons-react';
+import { IconBallFootball, IconBellRinging, IconBriefcase, IconCalendarEvent, IconChartBar, IconClockHour4, IconRosetteDiscountCheck, IconSpeakerphone } from '@tabler/icons-react';
 
 const sky = 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300';
 const amber = 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300';
@@ -34,6 +35,7 @@ export default async function AdminOverview() {
                 { href: routeAdminEvents, title: 'Events', description: 'Approve, deny or archive events', Icon: IconCalendarEvent },
                 { href: routeAdminUserVerification, title: 'User Verification', description: 'Review verification requests', Icon: IconRosetteDiscountCheck },
                 { href: routeAdminJobProfiles, title: 'Job Profiles', description: 'Approve freestyler job listings', Icon: IconBriefcase },
+                { href: routeAdminTrickpedia, title: 'Trickpedia', description: 'Review proposals and manage maintainers', Icon: IconBallFootball },
               ]}
             />
           </section>

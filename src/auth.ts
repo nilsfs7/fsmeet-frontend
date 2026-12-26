@@ -11,6 +11,8 @@ import {
   routeFeedback,
   routeHome,
   routeLogin,
+  routeTrickProposals,
+  routeTricksPropose,
   routeWffaOverview,
 } from './domain/constants/routes';
 import { AdministrativeUser } from './domain/enums/administrative-user';
@@ -92,6 +94,8 @@ const config = {
         pathname.startsWith(routeEventSubs) ||
         pathname.startsWith(routeEventsCreate) ||
         pathname.startsWith(routeWffaOverview) ||
+        pathname.startsWith(routeTricksPropose) ||
+        pathname.startsWith(routeTrickProposals) ||
         isManagementRoute(pathname)
       ) {
         return !!auth;
