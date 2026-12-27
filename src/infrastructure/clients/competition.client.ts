@@ -167,8 +167,8 @@ export async function createRounds(compId: string, rounds: Round[], session: Ses
   if (response.ok) {
     console.info('Creating rounds successful');
   } else {
-    const error = await response.json();
-    throw Error(error.message);
+    const error = await response.json().catch(() => null);
+    throw Error(toErrorMessage(error));
   }
 }
 
@@ -249,8 +249,8 @@ export async function updateRounds(compId: string, rounds: Round[], session: Ses
   if (response.ok) {
     console.info('Updating rounds successful');
   } else {
-    const error = await response.json();
-    throw Error(error.message);
+    const error = await response.json().catch(() => null);
+    throw Error(toErrorMessage(error));
   }
 }
 
