@@ -110,8 +110,27 @@ export async function getTrickProposals(session: Session | null): Promise<Trick[
   return await response.json();
 }
 
-export async function createTrickProposal(body: CreateTrickProposalBodyDto, session: Session | null): Promise<CreateTrickProposalResponseDto> {
-  const response = await send('POST', '/proposals', session, body);
+/**
+ * Creates a proposal together with its optional video in one multipart request.
+ * Null values are left out, the backend treats missing fields as null.
+ */
+export async function createTrickProposal(body: CreateTrickProposalBodyDto, video: File | null, session: Session | null): Promise<CreateTrickProposalResponseDto> {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(body)) {
+    if (value !== null && value !== undefined) form.append(key, String(value));
+  }
+  if (video) form.append('file', video);
+
+  const response = await fetch(`${getBaseUrl()}/proposals`, {
+    method: 'POST',
+    body: form,
+    headers: {
+      'x-platform': Platform.WEB,
+      Authorization: `Bearer ${session?.user?.accessToken}`,
+    },
+  });
+
+  if (!response.ok) throw await toError(response);
   return await response.json();
 }
 
