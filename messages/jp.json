@@ -1947,7 +1947,7 @@
     "difficultyHint": "あなたの提案値が最初の評価になります。",
     "inputYouTube": "YouTubeリンク（任意）",
     "inputVideo": "動画（任意）",
-    "videoHint": "MP4、MOV、WebM、最大{seconds}秒・{size}MB",
+    "videoHint": "MP4、MOV、WebM、最大{seconds}秒・{size}MB。音声トラックは自動的に削除されます。",
     "btnChooseVideo": "動画を選択",
     "btnRemoveVideo": "動画を削除",
     "mediaHint": "動画またはYouTubeリンク：少なくとも一方を追加してください。",

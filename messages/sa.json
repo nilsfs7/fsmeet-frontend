@@ -1947,7 +1947,7 @@
     "difficultyHint": "يُحتسب اقتراحك كأول تقييم.",
     "inputYouTube": "رابط YouTube (اختياري)",
     "inputVideo": "فيديو (اختياري)",
-    "videoHint": "MP4 أو MOV أو WebM، بحد أقصى {seconds} ثوانٍ و{size} ميغابايت",
+    "videoHint": "MP4 أو MOV أو WebM، بحد أقصى {seconds} ثوانٍ و{size} ميغابايت. تتم إزالة المسار الصوتي تلقائياً.",
     "btnChooseVideo": "اختر فيديو",
     "btnRemoveVideo": "إزالة الفيديو",
     "mediaHint": "فيديو أو رابط YouTube: أضف واحداً منهما على الأقل.",

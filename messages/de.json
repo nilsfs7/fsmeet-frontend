@@ -1947,7 +1947,7 @@
     "difficultyHint": "Dein Vorschlag zählt als erste Bewertung.",
     "inputYouTube": "YouTube-Link (optional)",
     "inputVideo": "Video (optional)",
-    "videoHint": "MP4, MOV oder WebM, max. {seconds} Sekunden und {size} MB",
+    "videoHint": "MP4, MOV oder WebM, max. {seconds} Sekunden und {size} MB. Die Tonspur wird automatisch entfernt.",
     "btnChooseVideo": "Video auswählen",
     "btnRemoveVideo": "Video entfernen",
     "mediaHint": "Video oder YouTube-Link: Gib mindestens eins von beiden an.",

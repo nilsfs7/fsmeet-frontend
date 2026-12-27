@@ -1947,7 +1947,7 @@
     "difficultyHint": "Cadangan anda dikira sebagai penilaian pertama.",
     "inputYouTube": "Pautan YouTube (pilihan)",
     "inputVideo": "Video (pilihan)",
-    "videoHint": "MP4, MOV atau WebM, maks. {seconds} saat dan {size} MB",
+    "videoHint": "MP4, MOV atau WebM, maks. {seconds} saat dan {size} MB. Runut audio akan dibuang secara automatik.",
     "btnChooseVideo": "Pilih video",
     "btnRemoveVideo": "Buang video",
     "mediaHint": "Video atau pautan YouTube: tambah sekurang-kurangnya satu.",

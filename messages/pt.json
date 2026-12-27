@@ -1947,7 +1947,7 @@
     "difficultyHint": "Sua sugestão conta como a primeira avaliação.",
     "inputYouTube": "Link do YouTube (opcional)",
     "inputVideo": "Vídeo (opcional)",
-    "videoHint": "MP4, MOV ou WebM, máx. {seconds} segundos e {size} MB",
+    "videoHint": "MP4, MOV ou WebM, máx. {seconds} segundos e {size} MB. A faixa de áudio é removida automaticamente.",
     "btnChooseVideo": "Escolher vídeo",
     "btnRemoveVideo": "Remover vídeo",
     "mediaHint": "Vídeo ou link do YouTube: adicione pelo menos um.",
