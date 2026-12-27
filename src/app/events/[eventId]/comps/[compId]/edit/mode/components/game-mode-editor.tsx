@@ -12,8 +12,8 @@ import DialogEditRound from '@/app/events/[eventId]/comps/[compId]/edit/mode/com
 import DialogEditMatch from '@/app/events/[eventId]/comps/[compId]/edit/mode/components/dialog-edit-match';
 import DialogDeleteMatch from '@/app/events/[eventId]/comps/[compId]/edit/mode/components/dialog-delete-match';
 import DialogDeleteRound from '@/app/events/[eventId]/comps/[compId]/edit/mode/components/dialog-delete-round';
-import { addDays, differenceInDays } from 'date-fns';
-import { toDate, toLocalIso, toUtcIso, toUtcTime } from '@/lib/date';
+import { toUtcIso, toUtcTime } from '@/lib/date';
+import { fillMissingRoundDates } from '@/lib/round-days';
 import { createRound, roundAddMatch, type Round } from '@/domain/types/round';
 import { createRounds, deleteRounds, getCompetitionParticipants, updateRounds } from '@/infrastructure/clients/competition.client';
 import ActionButton from '@/components/common/action-button';
@@ -47,11 +47,11 @@ export const GameModeEditor = ({ event, compId, roundsInit, participants }: IRou
 
   const [numParticipants] = useState<number>(participants.length);
   const [gameModeApplied, setGameModeApplied] = useState<boolean>();
-  const [rounds, setRounds] = useState<Round[]>(() => structuredClone(roundsInit));
+  const [rounds, setRounds] = useState<Round[]>(() => fillMissingRoundDates(event, structuredClone(roundsInit)));
   const [usersMap, setUsersMap] = useState<Map<string, User>>(new Map<string, User>());
   const [refreshKey, setRefreshKey] = useState(0);
-  // Saved game mode with local edits (e.g. reordered matches) that still need "Update".
-  const [unsavedChanges, setUnsavedChanges] = useState(false);
+  // Saved game mode with local edits (e.g. reordered matches or a filled in round date) that still need "Update".
+  const [unsavedChanges, setUnsavedChanges] = useState(() => rounds.some((round, index) => round.date !== roundsInit[index].date));
 
   const totalMatches = rounds.reduce((sum, round) => sum + round.matches.length, 0);
   const finalSet = rounds.length > 0 && rounds[rounds.length - 1].advancingTotal <= 1;
@@ -102,10 +102,6 @@ export const GameModeEditor = ({ event, compId, roundsInit, participants }: IRou
     return rounds[rounds.length - 1];
   };
 
-  function getDiffInNumOfDays(date1: Date, date2: Date): number {
-    return Math.abs(differenceInDays(date1, date2));
-  }
-
   function setRoundDateToMatchTime(roundDate: string | null, matchTime: string | null) {
     if (roundDate && matchTime) {
       // UTC calendar day of the round (`YYYY-MM-DD` prefix of the UTC ISO string)
@@ -129,7 +125,7 @@ export const GameModeEditor = ({ event, compId, roundsInit, participants }: IRou
   };
 
   const handleEditRoundClicked = async (roundIndex: number) => {
-    const url = `${routeEvents}/${event.id}/comps/${compId}/edit/mode?editround=1&rid=${roundIndex}&rname=${rounds[roundIndex].name}&rdate=${rounds[roundIndex].date}&rtimelimit=${rounds[roundIndex].timeLimit}&radvancing=${rounds[roundIndex].advancingTotal}`;
+    const url = `${routeEvents}/${event.id}/comps/${compId}/edit/mode?editround=1&rid=${roundIndex}&rname=${rounds[roundIndex].name}&rtimelimit=${rounds[roundIndex].timeLimit}&radvancing=${rounds[roundIndex].advancingTotal}`;
     router.replace(url);
   };
 
@@ -276,14 +272,9 @@ export const GameModeEditor = ({ event, compId, roundsInit, participants }: IRou
           handleConfirmAddRoundClicked(slotsPerMatch, advancingTotal, roundName, roundDate, roundTimeLimit);
         }}
         confirmText={t('dlgAddRoundBtnConfirm')}
-        roundIndex={rounds.length}
         availablePlayers={getAvailablePlayers()}
-        dateFrom={
-          getLastRound()?.date
-            ? toLocalIso(addDays(toDate(event.dateFrom), getDiffInNumOfDays(toDate(event.dateFrom), toDate(getLastRound().date))))
-            : event.dateFrom
-        }
-        dateTo={event.dateTo}
+        event={event}
+        rounds={rounds}
       />
 
       <DialogEditRound
@@ -294,8 +285,8 @@ export const GameModeEditor = ({ event, compId, roundsInit, participants }: IRou
           handleConfirmEditRoundClicked(roundIndex, roundName, roundDate, roundTimeLimit, advancingTotal);
         }}
         confirmText={t('dlgEditRoundBtnConfirm')}
-        dateFrom={event.dateFrom}
-        dateTo={event.dateTo}
+        event={event}
+        rounds={rounds}
       />
 
       <DialogDeleteRound
