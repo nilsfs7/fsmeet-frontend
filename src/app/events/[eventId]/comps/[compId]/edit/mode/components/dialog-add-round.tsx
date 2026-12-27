@@ -3,9 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Dialog from '@/components/dialog';
-import { startOfDay } from 'date-fns';
-import { formatLocalDate, toDate, toUtcIso } from '@/lib/date';
-import { getMenuAvailableDays } from '@/domain/constants/menus/menu-available-days';
+import type { Round } from '@/domain/types/round';
+import { getDefaultRoundDay, getSelectableRoundDays } from '@/lib/round-days';
 import { Input } from '@/components/ui/input';
 import { useTranslations } from 'next-intl';
 import { DialogDaySelect, DialogField, DialogStats, DialogToggle, dialogFormClassName } from './dialog-fields';
@@ -17,13 +16,12 @@ interface IDialogProps {
   onConfirm?: (slotsPerMatch: number, advancingTotal: number, roundName: string, roundDate: string, roundTimeLimit: boolean) => void;
   cancelText?: string;
   confirmText?: string;
-  roundIndex: number;
   availablePlayers: number;
-  dateFrom: string;
-  dateTo: string;
+  event: { dateFrom: string; dateTo: string };
+  rounds: Round[];
 }
 
-const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, confirmText, roundIndex, availablePlayers, dateFrom, dateTo }: IDialogProps) => {
+const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, confirmText, availablePlayers, event, rounds }: IDialogProps) => {
   const t = useTranslations('/events/eventid/comps/compid/edit/mode');
 
   const searchParams = useSearchParams();
@@ -31,8 +29,12 @@ const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, co
   const [slotsPerMatch, setSlotsPerMatch] = useState<number>(2);
   const [advancingTotal, setAdvancingTotal] = useState<number>(0);
   const [roundName, setRoundName] = useState<string>('');
-  const [roundDate, setRoundDate] = useState<string>(dateFrom);
+  const [selectedDay, setSelectedDay] = useState<string>('');
   const [roundTimeLimit, setRoundTimeLimit] = useState<boolean>(false);
+
+  // The first selectable day is the day of the last round.
+  const days = getSelectableRoundDays(event, rounds, rounds.length);
+  const day = days.find(d => d.value === selectedDay) ?? getDefaultRoundDay(days);
 
   function getAdvancing(): number {
     const availablePlayersHalf = Math.floor(availablePlayers / 2);
@@ -46,8 +48,8 @@ const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, co
 
   useEffect(() => {
     if (showDialog === '1') {
-      setRoundName(t('defaultRoundName', { index: roundIndex + 1 }));
-      setRoundDate(dateFrom);
+      setRoundName(t('defaultRoundName', { index: rounds.length + 1 }));
+      setSelectedDay('');
       setRoundTimeLimit(false);
       setAdvancingTotal(getAdvancing());
       setSlotsPerMatch(2);
@@ -60,7 +62,7 @@ const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, co
       queryParam={queryParam}
       onCancel={onCancel}
       onConfirm={() => {
-        onConfirm && onConfirm(slotsPerMatch, advancingTotal, roundName, roundDate, roundTimeLimit);
+        onConfirm && onConfirm(slotsPerMatch, advancingTotal, roundName, day.iso, roundTimeLimit);
       }}
       cancelText={cancelText}
       confirmText={confirmText}
@@ -71,14 +73,7 @@ const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, co
         </DialogField>
 
         <DialogField label={t('dlgAddRoundDay')} htmlFor="input-round-day">
-          <DialogDaySelect
-            id="input-round-day"
-            menus={getMenuAvailableDays(dateFrom, dateTo)}
-            value={formatLocalDate(roundDate, 'yyyy-MM-dd') || getMenuAvailableDays(dateFrom, dateTo)[0].value}
-            onChange={value => {
-              setRoundDate(toUtcIso(startOfDay(toDate(value))));
-            }}
-          />
+          <DialogDaySelect id="input-round-day" menus={days} value={day.value} onChange={setSelectedDay} />
         </DialogField>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -115,8 +110,14 @@ const DialogAddRound = ({ title, queryParam, onCancel, onConfirm, cancelText, co
 
         <DialogStats
           items={[
-            { label: t('dlgAddRoundAvailablePlayers'), value: availablePlayers },
-            { label: t('dlgAddRoundAmountMatches'), value: Math.ceil(availablePlayers / slotsPerMatch) },
+            {
+              label: t('dlgAddRoundAvailablePlayers'),
+              value: availablePlayers,
+            },
+            {
+              label: t('dlgAddRoundAmountMatches'),
+              value: Math.ceil(availablePlayers / slotsPerMatch),
+            },
           ]}
         />
 

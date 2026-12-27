@@ -3,9 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Dialog from '@/components/dialog';
-import { getMenuAvailableDays } from '@/domain/constants/menus/menu-available-days';
-import { startOfDay } from 'date-fns';
-import { formatLocalDate, toDate, toUtcIso } from '@/lib/date';
+import type { Round } from '@/domain/types/round';
+import { getDefaultRoundDay, getSelectableRoundDays } from '@/lib/round-days';
 import { Input } from '@/components/ui/input';
 import { useTranslations } from 'next-intl';
 import { DialogDaySelect, DialogField, DialogToggle, dialogFormClassName } from './dialog-fields';
@@ -17,34 +16,36 @@ interface IDialogProps {
   onConfirm?: (roundIndex: number, roundName: string, roundDate: string, roundTimeLimit: boolean, advancingTotal: number) => void;
   cancelText?: string;
   confirmText?: string;
-  dateFrom: string;
-  dateTo: string;
+  event: { dateFrom: string; dateTo: string };
+  rounds: Round[];
 }
 
-const DialogEditRound = ({ title, queryParam, onCancel, onConfirm, cancelText, confirmText, dateFrom, dateTo }: IDialogProps) => {
+const DialogEditRound = ({ title, queryParam, onCancel, onConfirm, cancelText, confirmText, event, rounds }: IDialogProps) => {
   const t = useTranslations('/events/eventid/comps/compid/edit/mode');
 
   const searchParams = useSearchParams();
   const showDialog = searchParams?.get(queryParam);
   const rname = searchParams?.get('rname') || '';
-  const rdate = searchParams?.get('rdate') || '';
   const rTimeLimit = searchParams?.get('rtimelimit') === 'true';
   const radvancing = +(searchParams?.get('radvancing') || 1);
   const roundIndex = +(searchParams?.get('rid') || 0);
 
   const [roundName, setRoundName] = useState<string>('');
   const [advancingTotal, setAdvancingTotal] = useState<number>(1);
-  const [roundDate, setRoundDate] = useState<string>(dateFrom);
+  const [selectedDay, setSelectedDay] = useState<string>('');
   const [roundTimeLimit, setRoundTimeLimit] = useState<boolean>(false);
+
+  const days = getSelectableRoundDays(event, rounds, roundIndex);
+  const day = days.find(d => d.value === selectedDay) ?? getDefaultRoundDay(days, rounds[roundIndex]);
 
   useEffect(() => {
     if (showDialog === '1') {
       setRoundName(rname);
-      setRoundDate(rdate);
+      setSelectedDay('');
       setAdvancingTotal(radvancing);
       setRoundTimeLimit(rTimeLimit);
     }
-  }, [showDialog, rname, rdate, rTimeLimit, radvancing]);
+  }, [showDialog, roundIndex, rname, rTimeLimit, radvancing]);
 
   return (
     <Dialog
@@ -52,7 +53,7 @@ const DialogEditRound = ({ title, queryParam, onCancel, onConfirm, cancelText, c
       queryParam={queryParam}
       onCancel={onCancel}
       onConfirm={() => {
-        onConfirm && onConfirm(roundIndex, roundName, roundDate, roundTimeLimit, advancingTotal);
+        onConfirm && onConfirm(roundIndex, roundName, day.iso, roundTimeLimit, advancingTotal);
       }}
       cancelText={cancelText}
       confirmText={confirmText}
@@ -64,14 +65,7 @@ const DialogEditRound = ({ title, queryParam, onCancel, onConfirm, cancelText, c
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DialogField label={t('dlgEditRoundDay')} htmlFor="input-round-day">
-            <DialogDaySelect
-              id="input-round-day"
-              menus={getMenuAvailableDays(dateFrom, dateTo)}
-              value={formatLocalDate(roundDate, 'yyyy-MM-dd') || getMenuAvailableDays(dateFrom, dateTo)[0].value}
-              onChange={value => {
-                setRoundDate(toUtcIso(startOfDay(toDate(value))));
-              }}
-            />
+            <DialogDaySelect id="input-round-day" menus={days} value={day.value} onChange={setSelectedDay} />
           </DialogField>
 
           <DialogField label={t('dlgEditRoundPlayersAdvancing')} htmlFor="input-advancingTotal">
