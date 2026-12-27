@@ -68,13 +68,22 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
     difficulty: withDifficulty && difficulty === null,
   };
   const invalidYouTube = !!videoUrlYouTube.trim() && !getYouTubeVideoId(videoUrlYouTube);
+
+  // a proposal or trick needs a video or a YouTube link; older entries without
+  // either can still be edited as long as no medium is removed
+  const hadMedium = !!trick && (!!trick.videoUrl || !!trick.videoUrlYouTube);
+  const hasVideo = !!video || (!!trick?.videoUrl && !removeVideo);
+  const hasYouTube = !!getYouTubeVideoId(videoUrlYouTube);
+  const missingMedium = (!trick || hadMedium) && !hasVideo && !hasYouTube;
+  // the stored video is the only medium
+  const storedVideoIsLastMedium = !!trick?.videoUrl && !trick.videoUrlYouTube;
   const requiredError = (isMissing: boolean) => (showErrors && isMissing ? t('errorRequired') : undefined);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (saving) return;
 
-    if (Object.values(missing).some(Boolean) || invalidYouTube) {
+    if (Object.values(missing).some(Boolean) || invalidYouTube || missingMedium) {
       setShowErrors(true);
       return;
     }
@@ -227,7 +236,14 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
         </div>
       )}
 
-      <TrickVideoInput video={video} currentVideoUrl={removeVideo ? null : trick?.videoUrl} onChange={setVideo} onRemoveCurrent={trick?.videoUrl ? () => setRemoveVideo(true) : undefined} />
+      <TrickVideoInput
+        video={video}
+        currentVideoUrl={removeVideo ? null : trick?.videoUrl}
+        onChange={setVideo}
+        onRemoveCurrent={trick?.videoUrl ? () => setRemoveVideo(true) : undefined}
+        removeCurrentDisabled={storedVideoIsLastMedium && !hasYouTube}
+      />
+      <p className="-mt-3 text-xs text-muted-foreground">{t('mediaHint')}</p>
 
       <TextInput
         id="trick-youtube"
@@ -235,7 +251,7 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
         type="url"
         placeholder="https://www.youtube.com/watch?v=..."
         value={videoUrlYouTube}
-        error={showErrors && invalidYouTube ? t('errorYouTube') : undefined}
+        error={showErrors && invalidYouTube ? t('errorYouTube') : showErrors && missingMedium ? t('errorMedium') : undefined}
         onChange={e => setVideoUrlYouTube(e.target.value)}
       />
 

@@ -35,14 +35,22 @@ export function EditTrickDialog({ trick, open, onClose }: IEditTrickDialog) {
 
   const handleSubmit = async ({ details, difficulty, video, removeVideo }: TrickFormValues) => {
     try {
+      // a new video is uploaded first, so that the YouTube link can be cleared afterwards
+      if (video) {
+        if (isProposal) await updateTrickProposalVideo(trick.id, video, session);
+        else await updateTrickVideo(trick.id, video, session);
+      }
+
       if (isProposal) {
         await updateTrickProposal(trick.id, { ...details, ...(difficulty !== null && difficulty !== trick.difficulty ? { difficulty } : {}) }, session);
-        if (video) await updateTrickProposalVideo(trick.id, video, session);
-        else if (removeVideo) await deleteTrickProposalVideo(trick.id, session);
       } else {
         await updateTrick(trick.id, details, session);
-        if (video) await updateTrickVideo(trick.id, video, session);
-        else if (removeVideo) await deleteTrickVideo(trick.id, session);
+      }
+
+      // the video is deleted last, so that a new YouTube link is stored before
+      if (!video && removeVideo) {
+        if (isProposal) await deleteTrickProposalVideo(trick.id, session);
+        else await deleteTrickVideo(trick.id, session);
       }
       onClose();
     } catch (error: any) {

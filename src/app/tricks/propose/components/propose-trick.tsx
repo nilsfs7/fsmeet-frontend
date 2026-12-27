@@ -9,45 +9,30 @@ import { AppDataStateEmpty } from '@/components/shared/app-data-state-empty';
 import { TrickForm, type TrickFormValues } from '@/components/trickpedia/trick-form';
 import { Button } from '@/components/ui/button';
 import { routeTrickProposals } from '@/domain/constants/routes';
-import { createTrickProposal, updateTrickProposalVideo } from '@/infrastructure/clients/trickpedia.client';
+import { createTrickProposal } from '@/infrastructure/clients/trickpedia.client';
 
 export function ProposeTrick() {
   const t = useTranslations('/tricks');
   const { data: session } = useSession();
-  const [result, setResult] = useState<{ videoError?: string }>();
+  const [proposed, setProposed] = useState(false);
 
   const handleSubmit = async ({ details, difficulty, video }: TrickFormValues) => {
     if (difficulty === null) return;
 
     try {
-      const { id } = await createTrickProposal({ ...details, difficulty }, session);
-
-      // the proposal exists from here on, so a failed upload must not lead to a second attempt with the same short name
-      let videoError: string | undefined;
-      if (video) {
-        await updateTrickProposalVideo(id, video, session).catch((error: Error) => {
-          videoError = error.message;
-          console.error(error.message);
-        });
-      }
-
-      setResult({ videoError });
+      await createTrickProposal({ ...details, difficulty }, video, session);
+      setProposed(true);
     } catch (error: any) {
       toast.error(error.message);
       console.error(error.message);
     }
   };
 
-  if (result) {
+  if (proposed) {
     return (
       <AppDataStateEmpty className="mx-auto" title={t('proposedTitle')} description={t('proposedText')}>
-        {result.videoError && (
-          <p className="text-sm font-medium text-critical" role="alert">
-            {t('videoFailed', { error: result.videoError })}
-          </p>
-        )}
         <div className="mt-2 flex flex-wrap justify-center gap-2">
-          <Button type="button" variant="action" onClick={() => setResult(undefined)}>
+          <Button type="button" variant="action" onClick={() => setProposed(false)}>
             {t('btnPropose')}
           </Button>
           <Button asChild variant="outline">
