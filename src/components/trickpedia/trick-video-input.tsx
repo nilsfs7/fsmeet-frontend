@@ -17,10 +17,12 @@ interface ITrickVideoInput {
   currentVideoUrl?: string | null;
   onChange: (video: File | null) => void;
   onRemoveCurrent?: () => void;
+  /** The stored video is the only medium and must not be removed. */
+  removeCurrentDisabled?: boolean;
 }
 
 /** Video picker with preview. Files that break a limit are refused right away. */
-export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurrent }: ITrickVideoInput) {
+export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurrent, removeCurrentDisabled }: ITrickVideoInput) {
   const t = useTranslations('/tricks');
   const [error, setError] = useState<TrickVideoError>();
 
@@ -32,6 +34,8 @@ export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurr
   }, [videoObjectUrl]);
 
   const previewUrl = videoObjectUrl ?? currentVideoUrl;
+  // a newly picked video can always be discarded, it does not remove the stored one
+  const removeDisabled = !video && !!onRemoveCurrent && !!removeCurrentDisabled;
 
   const handleFile = async (picked: File) => {
     const result = await validateTrickVideo(picked);
@@ -53,10 +57,11 @@ export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurr
         <>
           <video key={previewUrl} src={previewUrl} controls playsInline preload="metadata" className="max-h-64 w-full rounded-xl bg-black" />
           {(video || onRemoveCurrent) && (
-            <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleRemove}>
+            <Button type="button" variant="outline" size="sm" className="self-start" disabled={removeDisabled} onClick={handleRemove}>
               {t('btnRemoveVideo')}
             </Button>
           )}
+          {removeDisabled && <p className="text-xs text-muted-foreground">{t('lastMediumHint')}</p>}
         </>
       )}
 
