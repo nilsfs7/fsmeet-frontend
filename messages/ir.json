@@ -1930,7 +1930,7 @@
     "difficultyHint": "پیشنهاد شما به‌عنوان اولین امتیاز حساب می‌شود.",
     "inputYouTube": "لینک YouTube (اختیاری)",
     "inputVideo": "ویدیو (اختیاری)",
-    "videoHint": "MP4، MOV یا WebM، حداکثر {seconds} ثانیه و {size} مگابایت",
+    "videoHint": "MP4، MOV یا WebM، حداکثر {seconds} ثانیه و {size} مگابایت. صدای ویدیو به‌طور خودکار حذف می‌شود.",
     "btnChooseVideo": "انتخاب ویدیو",
     "btnRemoveVideo": "حذف ویدیو",
     "mediaHint": "ویدیو یا لینک YouTube: حداقل یکی را اضافه کنید.",

@@ -1947,7 +1947,7 @@
     "difficultyHint": "你的建议将计为第一个评分。",
     "inputYouTube": "YouTube 链接（可选）",
     "inputVideo": "视频（可选）",
-    "videoHint": "MP4、MOV 或 WebM，最长 {seconds} 秒，最大 {size} MB",
+    "videoHint": "MP4、MOV 或 WebM，最长 {seconds} 秒，最大 {size} MB。音轨会被自动移除。",
     "btnChooseVideo": "选择视频",
     "btnRemoveVideo": "移除视频",
     "mediaHint": "视频或 YouTube 链接：至少添加其中一项。",
