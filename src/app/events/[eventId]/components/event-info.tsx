@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from 'react';
 import { imgAccommodation, imgParticipantDrinks, imgParticipantDrinksAndSnacks, imgParticipantSnacks, imgPrizeMoney } from '@/domain/constants/images';
-import TextareaAutosize from 'react-textarea-autosize';
 import { Button, ctaActionButtonClassName } from '@/components/ui/button';
 import { QRCodeSVG } from 'qrcode.react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -22,6 +21,8 @@ import { LocationMap } from '../../../../components/location-map';
 import { cn } from '@/lib/utils';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Size } from '@/domain/enums/size';
+import { RichTextView } from '@/components/common/rich-text-view';
+import { richTextToPlainText } from '@/lib/rich-text/markdown';
 
 const cardSurface = cn('h-fit min-w-0 overflow-hidden rounded-2xl border border-border bg-background shadow-xs');
 
@@ -64,7 +65,7 @@ export const EventInfo = ({ event, eventAdmin, showMessengerInvitationUrl }: IEv
   const [donationQrOpen, setDonationQrOpen] = useState(false);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
 
-  const isDescriptionLong = (event.description?.length || 0) > 320;
+  const isDescriptionLong = richTextToPlainText(event.description).length > 320;
 
   let eventFee = event.participationFee > 0 ? `${convertCurrencyIntegerToDecimal(event.participationFee, event.currency).toFixed(2).replace('.', ',')} ${getCurrencySymbol(event.currency)}` : t('tabOverviewFeeFree');
   if (event.paymentMethodStripe.enabled && event.paymentMethodStripe.coverProviderFee) {
@@ -133,11 +134,7 @@ export const EventInfo = ({ event, eventAdmin, showMessengerInvitationUrl }: IEv
           <div className={sectionClass}>
             <h2 className={sectionTitleClass}>{t('sectionAbout')}</h2>
             <div className="flex h-fit min-w-0 flex-col text-[15px] leading-relaxed text-foreground/90">
-              <TextareaAutosize
-                readOnly
-                className={cn('h-full w-full resize-none bg-transparent text-foreground/90 outline-hidden', !descriptionExpanded && isDescriptionLong && 'max-h-28 overflow-hidden')}
-                value={event.description}
-              />
+              <RichTextView text={event.description} className={cn('w-full text-foreground/90', !descriptionExpanded && isDescriptionLong && 'max-h-28 overflow-hidden')} />
               {isDescriptionLong && (
                 <div className="mt-2">
                   <Button
