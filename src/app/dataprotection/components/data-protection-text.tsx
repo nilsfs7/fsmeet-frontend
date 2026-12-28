@@ -108,7 +108,7 @@ export function DataProtectionText() {
         <li>Zahlungsdaten</li>
         <li>Transaktionsdaten</li>
       </ul>
-      <p>Zahlungsmitteldaten wie Kreditkarten- oder Kontonummern werden direkt von Stripe verarbeitet. FSMeet speichert diese Daten nicht.</p>
+      <p>Zahlungsmitteldaten, die du bei einer Zahlung über Stripe angibst (z.&nbsp;B. Kreditkartennummer), werden direkt von Stripe verarbeitet. FSMeet speichert diese Daten nicht.</p>
       <p>Stripe kann Daten in die USA übertragen. Dies erfolgt auf Basis von Standardvertragsklauseln gemäß Art. 46 DSGVO.</p>
       <p>
         Weitere Informationen:{' '}
@@ -404,7 +404,7 @@ export function DataProtectionText() {
         <li>payment data</li>
         <li>transaction data</li>
       </ul>
-      <p>Payment method details such as credit card or bank account numbers are processed directly by Stripe. FSMeet does not store this data.</p>
+      <p>Payment method details you enter when paying via Stripe (e.g. credit card number) are processed directly by Stripe. FSMeet does not store this data.</p>
       <p>Stripe may transfer data to the United States. This transfer is based on Standard Contractual Clauses in accordance with Art. 46 GDPR.</p>
       <p>
         Further information:{' '}
