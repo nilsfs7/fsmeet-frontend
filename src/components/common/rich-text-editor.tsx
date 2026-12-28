@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { FieldLabel } from '@/components/common/field-label';
 
-export interface EventDescriptionEditorLabels {
+export interface RichTextEditorLabels {
   bold: string;
   italic: string;
   strikethrough: string;
@@ -16,12 +16,12 @@ export interface EventDescriptionEditorLabels {
   bulletList: string;
 }
 
-interface IEventDescriptionEditorProps {
+interface IRichTextEditorProps {
   id: string;
   label: string;
   placeholder?: string;
   value: string;
-  labels: EventDescriptionEditorLabels;
+  labels: RichTextEditorLabels;
   onChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
@@ -162,8 +162,8 @@ function ToolbarButton({ label, disabled, onClick, children }: ToolbarButtonProp
   );
 }
 
-/** Textarea for event descriptions with a toolbar that inserts the supported Markdown markers. */
-export function EventDescriptionEditor({ id, label, placeholder, value, labels, onChange }: IEventDescriptionEditorProps) {
+/** Textarea for descriptions with a toolbar that inserts the supported Markdown markers. */
+export function RichTextEditor({ id, label, placeholder, value, labels, onChange }: IRichTextEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pendingSelection = useRef<Selection | null>(null);
   const [, forceRender] = useState(0);

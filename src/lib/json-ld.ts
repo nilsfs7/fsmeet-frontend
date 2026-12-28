@@ -7,7 +7,7 @@ import { getYouTubeVideoId } from '@/functions/youtube';
 import { getUserTypeLabels } from '@/functions/user-type';
 import { getCountryNameByCode } from '@/functions/get-country-name-by-code';
 import { getSiteUrl, toAbsoluteUrl, truncateMetaDescription } from '@/lib/site-url';
-import { eventDescriptionToPlainText } from '@/lib/rich-text/event-description';
+import { richTextToPlainText } from '@/lib/rich-text/markdown';
 import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
 
 function absolutePath(path: string): string {
@@ -39,7 +39,7 @@ export function buildEventJsonLd(event: Event): Record<string, unknown> {
   const endDate = toIsoDate(event.dateTo);
   const isOnline = event.type === EventType.COMPETITION_ONLINE;
 
-  const plainDescription = eventDescriptionToPlainText(event.description).trim();
+  const plainDescription = richTextToPlainText(event.description).trim();
   const description = plainDescription
     ? truncateMetaDescription(plainDescription, 300)
     : undefined;

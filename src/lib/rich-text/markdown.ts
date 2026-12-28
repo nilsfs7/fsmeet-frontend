@@ -1,5 +1,5 @@
 /**
- * Minimal Markdown subset for event descriptions.
+ * Minimal Markdown subset for rich text descriptions (events and other types).
  *
  * Block syntax (at the start of a line):
  * - "# ", "## ", "### "  headings 1-3
@@ -158,7 +158,7 @@ function splitLines(text: string): string[] {
   return text.replace(/\r\n?/g, '\n').split('\n');
 }
 
-export function parseEventDescription(text: string | null | undefined): RichTextBlock[] {
+export function parseRichText(text: string | null | undefined): RichTextBlock[] {
   if (!text) return [];
   const blocks: RichTextBlock[] = [];
   let plainLines: RichTextInline[][] | null = null;
@@ -199,10 +199,10 @@ function inlineToPlainText(nodes: RichTextInline[]): string {
 }
 
 /** Returns the description without Markdown markers, keeping line breaks. List items keep a "- " prefix. */
-export function eventDescriptionToPlainText(text: string | null | undefined): string {
+export function richTextToPlainText(text: string | null | undefined): string {
   if (!text) return '';
   const lines: string[] = [];
-  for (const block of parseEventDescription(text)) {
+  for (const block of parseRichText(text)) {
     if (block.type === 'lines') {
       for (const line of block.lines) lines.push(inlineToPlainText(line));
     } else if (block.type === 'heading') {

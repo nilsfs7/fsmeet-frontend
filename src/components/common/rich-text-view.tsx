@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { parseEventDescription, type RichTextInline } from '@/lib/rich-text/event-description';
+import { parseRichText, type RichTextInline } from '@/lib/rich-text/markdown';
 import { cn } from '@/lib/utils';
 
 function renderInline(nodes: RichTextInline[], keyPrefix: string): ReactNode[] {
@@ -35,9 +35,9 @@ interface IRichTextViewProps {
   className?: string;
 }
 
-/** Renders an event description with the supported Markdown subset as React elements (no HTML injection). */
+/** Renders a description with the supported Markdown subset as React elements (no HTML injection). */
 export function RichTextView({ text, className }: IRichTextViewProps) {
-  const blocks = parseEventDescription(text);
+  const blocks = parseRichText(text);
 
   return (
     <div className={cn('whitespace-pre-wrap wrap-break-word', className)}>

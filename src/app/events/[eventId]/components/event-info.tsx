@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Size } from '@/domain/enums/size';
 import { RichTextView } from '@/components/common/rich-text-view';
-import { eventDescriptionToPlainText } from '@/lib/rich-text/event-description';
+import { richTextToPlainText } from '@/lib/rich-text/markdown';
 
 const cardSurface = cn('h-fit min-w-0 overflow-hidden rounded-2xl border border-border bg-background shadow-xs');
 
@@ -65,7 +65,7 @@ export const EventInfo = ({ event, eventAdmin, showMessengerInvitationUrl }: IEv
   const [donationQrOpen, setDonationQrOpen] = useState(false);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
 
-  const isDescriptionLong = eventDescriptionToPlainText(event.description).length > 320;
+  const isDescriptionLong = richTextToPlainText(event.description).length > 320;
 
   let eventFee = event.participationFee > 0 ? `${convertCurrencyIntegerToDecimal(event.participationFee, event.currency).toFixed(2).replace('.', ',')} ${getCurrencySymbol(event.currency)}` : t('tabOverviewFeeFree');
   if (event.paymentMethodStripe.enabled && event.paymentMethodStripe.coverProviderFee) {
