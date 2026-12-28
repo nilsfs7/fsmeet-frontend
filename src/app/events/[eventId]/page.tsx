@@ -33,6 +33,7 @@ import type { Metadata } from 'next';
 import { toAbsoluteUrl, truncateMetaDescription } from '@/lib/site-url';
 import { JsonLd } from '@/components/seo/json-ld';
 import { buildEventJsonLd } from '@/lib/json-ld';
+import { eventDescriptionToPlainText } from '@/lib/rich-text/event-description';
 
 const constrainedContentClass = 'mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6 md:px-8';
 
@@ -46,7 +47,7 @@ export async function generateMetadata(props: { params: Promise<{ eventId: strin
     const placeLabel = placeParts.join(', ');
     const fallbackDescription = [dateLabel, placeLabel].filter(Boolean).join(' · ');
     const t = await getTranslations('/events/eventid');
-    const description = truncateMetaDescription(event.description?.trim() || fallbackDescription || t('metaFallbackDescription'));
+    const description = truncateMetaDescription(eventDescriptionToPlainText(event.description).trim() || fallbackDescription || t('metaFallbackDescription'));
     const image = toAbsoluteUrl(event.imageUrlPoster);
     const canonicalPath = `${routeEvents}/${event.id}`;
 

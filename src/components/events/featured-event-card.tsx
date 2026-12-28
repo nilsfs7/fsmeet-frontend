@@ -9,6 +9,7 @@ import { Event } from '@/domain/types/event';
 import { routeEvents } from '@/domain/constants/routes';
 import { EventPosterPlaceholder } from '@/components/events/event-type-icon';
 import { getShortDateString } from '@/lib/format-date';
+import { eventDescriptionToPlainText } from '@/lib/rich-text/event-description';
 
 export interface FeaturedEventCardProps {
   event: Event;
@@ -83,7 +84,7 @@ export function FeaturedEventCard({ event, badgeLabel, linkLabel }: FeaturedEven
             </Link>
           </h3>
           <p className="type-body-sm text-foreground/75">{dateLine}</p>
-          {event.description ? <p className="type-body-sm line-clamp-6 wrap-break-word whitespace-pre-line text-foreground/85">{event.description}</p> : null}
+          {event.description ? <p className="type-body-sm line-clamp-6 wrap-break-word whitespace-pre-line text-foreground/85">{eventDescriptionToPlainText(event.description)}</p> : null}
           {cta}
         </div>
       </div>

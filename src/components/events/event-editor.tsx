@@ -8,6 +8,7 @@ import { Event } from '@/domain/types/event';
 import { EventType } from '@/domain/enums/event-type';
 import CheckBox from '../common/check-box';
 import TextInputLarge from '../common/text-input-large';
+import { EventDescriptionEditor } from './event-description-editor';
 import { PaymentMethodCash } from '@/domain/types/payment-method-cash';
 import { PaymentMethodSepa } from '@/domain/types/payment-method-sepa';
 import ComboBox from '../common/combo-box';
@@ -559,12 +560,20 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         </div>
       </div>
 
-      <TextInputLarge
+      <EventDescriptionEditor
         id={'description'}
         label={t('inputDescription')}
         placeholder="German Championship"
         value={description}
-        resizable={true}
+        labels={{
+          bold: t('btnBold'),
+          italic: t('btnItalic'),
+          strikethrough: t('btnStrikethrough'),
+          heading1: t('btnHeading1'),
+          heading2: t('btnHeading2'),
+          heading3: t('btnHeading3'),
+          bulletList: t('btnBulletList'),
+        }}
         onChange={e => {
           setDescription(e.currentTarget.value);
         }}
