@@ -1563,6 +1563,8 @@
     "cbType": "Tipo",
     "lblState": "Stato",
     "inputDescription": "Descrizione dell'evento",
+    "btnBold": "Grassetto",
+    "btnUnderline": "Sottolineato",
     "datePickerFrom": "Data iniziale",
     "datePickerTo": "Data finale",
     "datePickerRegistrationFrom": "Apertura iscrizioni",

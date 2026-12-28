@@ -1563,6 +1563,8 @@
     "cbType": "Jenis",
     "lblState": "Status",
     "inputDescription": "Penerangan Acara",
+    "btnBold": "Tebal",
+    "btnUnderline": "Garis bawah",
     "datePickerFrom": "Tarikh Dari",
     "datePickerTo": "Tarikh Hingga",
     "datePickerRegistrationFrom": "Pendaftaran Dibuka",

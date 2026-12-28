@@ -1563,6 +1563,8 @@
     "cbType": "类型",
     "lblState": "状态",
     "inputDescription": "活动描述",
+    "btnBold": "粗体",
+    "btnUnderline": "下划线",
     "datePickerFrom": "开始日期",
     "datePickerTo": "结束日期",
     "datePickerRegistrationFrom": "报名开启",

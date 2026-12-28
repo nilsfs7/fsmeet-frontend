@@ -1546,6 +1546,8 @@
     "cbType": "نوع",
     "lblState": "وضعیت",
     "inputDescription": "توضیحات رویداد",
+    "btnBold": "پررنگ",
+    "btnUnderline": "زیرخط‌دار",
     "datePickerFrom": "تاریخ آغاز",
     "datePickerTo": "تاریخ پایان",
     "datePickerRegistrationFrom": "شروع ثبت‌نام",

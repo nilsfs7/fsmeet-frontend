@@ -1538,6 +1538,8 @@
     "cbType": "Tipo",
     "lblState": "Estado",
     "inputDescription": "Descripción del evento",
+    "btnBold": "Negrita",
+    "btnUnderline": "Subrayado",
     "datePickerFrom": "Fecha de inicio",
     "datePickerTo": "Fecha de finalización",
     "datePickerRegistrationFrom": "Apertura de inscripciones",

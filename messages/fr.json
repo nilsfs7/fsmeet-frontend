@@ -1538,6 +1538,8 @@
     "cbType": "Type",
     "lblState": "État",
     "inputDescription": "Description de l'événement",
+    "btnBold": "Gras",
+    "btnUnderline": "Souligné",
     "datePickerFrom": "Date de début",
     "datePickerTo": "Date de fin",
     "datePickerRegistrationFrom": "Inscription ouverte",

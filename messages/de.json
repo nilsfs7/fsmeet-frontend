@@ -1538,6 +1538,8 @@
     "cbType": "Art",
     "lblState": "Status",
     "inputDescription": "Eventbeschreibung",
+    "btnBold": "Fett",
+    "btnUnderline": "Unterstrichen",
     "datePickerFrom": "Startdatum",
     "datePickerTo": "Enddatum",
     "datePickerRegistrationFrom": "Öffnung Registrierung",

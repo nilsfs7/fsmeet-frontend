@@ -1563,6 +1563,8 @@
     "cbType": "النوع",
     "lblState": "الحالة",
     "inputDescription": "وصف الفعالية",
+    "btnBold": "عريض",
+    "btnUnderline": "تسطير",
     "datePickerFrom": "من تاريخ",
     "datePickerTo": "إلى تاريخ",
     "datePickerRegistrationFrom": "فتح التسجيل",
