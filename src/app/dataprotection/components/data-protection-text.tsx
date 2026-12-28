@@ -72,7 +72,7 @@ export function DataProtectionText() {
       <ul>
         <li>Standortdaten werden nur bei aktiver Freigabe verarbeitet</li>
         <li>Anzeige erfolgt z.&nbsp;B. auf Karten</li>
-        <li>Daten werden zum Schutz der Nutzer technisch verfälscht</li>
+        <li>Daten werden zum Schutz (insbesondere Minderjähriger) technisch verfälscht</li>
       </ul>
       <p>
         <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO
@@ -278,9 +278,9 @@ export function DataProtectionText() {
       <h2>19. Beschwerderecht</h2>
       <p>Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren.</p>
 
-      <h2>20. Mindestalter</h2>
+      <h2>20. Altersgrenze für die Trickpedia</h2>
       <p>
-        Die Plattform richtet sich an Erwachsene ab 18 Jahren. Die Registrierung eines Accounts und das Hochladen von Inhalten sind nur Personen ab 18 Jahren gestattet.
+        Die Plattform kann auch von Minderjährigen genutzt werden. Das Einreichen von Vorschlägen, Videos und YouTube-Links sowie das Bewerten von Tricks in der Trickpedia ist nur Personen ab 18 Jahren gestattet.
       </p>
 
       <h2>21. Änderungen</h2>
@@ -360,7 +360,7 @@ export function DataProtectionText() {
       <ul>
         <li>Location data (latitude/longitude) is only processed if explicitly enabled by the user.</li>
         <li>It may be displayed on maps.</li>
-        <li>To protect users, location data is technically modified to prevent identification of exact residential addresses.</li>
+        <li>To protect users (especially minors), location data is technically modified to prevent identification of exact residential addresses.</li>
       </ul>
       <p>
         <strong>Legal basis:</strong> Art. 6(1)(a) GDPR
@@ -572,8 +572,8 @@ export function DataProtectionText() {
       <h2>19. Right to Lodge a Complaint</h2>
       <p>You have the right to lodge a complaint with a supervisory authority.</p>
 
-      <h2>20. Minimum Age</h2>
-      <p>The platform is aimed at adults aged 18 or older. Registering an account and uploading content is only permitted for persons aged 18 or older.</p>
+      <h2>20. Age Limit for Trickpedia</h2>
+      <p>The platform may also be used by minors. Submitting proposals, videos and YouTube links as well as rating tricks in Trickpedia is only permitted for persons aged 18 or older.</p>
 
       <h2>21. Changes</h2>
       <p>We reserve the right to update this Privacy Policy.</p>

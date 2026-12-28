@@ -22,13 +22,12 @@ export function TermsOfServiceText() {
       <h2>3. Accounts</h2>
       <ul>
         <li>Für die Nutzung ist ein Account erforderlich.</li>
-        <li>Die Registrierung eines Accounts und die Nutzung der Plattform, einschließlich des Hochladens von Inhalten, sind nur Personen ab 18 Jahren gestattet.</li>
         <li>Nutzer sind für die Sicherheit ihrer Zugangsdaten verantwortlich.</li>
         <li>Profile enthalten sowohl öffentliche als auch private Informationen.</li>
         <li>Öffentliche Profilinformationen (z.&nbsp;B. Name, Profilbild, Alter, Social Links) sind weltweit sichtbar.</li>
         <li>Standortdaten (Latitude/Longitude) werden nur veröffentlicht, wenn der Nutzer dies aktiv freigibt.</li>
         <li>Es besteht kein Anspruch auf exakte Standortdaten.</li>
-        <li>FSMeet kann Standortdaten zum Schutz der Nutzer technisch verändern.</li>
+        <li>FSMeet kann Standortdaten zum Schutz der Nutzer (insbesondere Minderjähriger) technisch verändern.</li>
       </ul>
 
       <h2>4. Inhalte von Nutzern</h2>
@@ -55,6 +54,7 @@ export function TermsOfServiceText() {
         <li>
           In der Trickpedia können eingeloggte Freestyler Tricks vorschlagen. Ein Vorschlag muss ein hochgeladenes Video, einen YouTube-Link oder beides enthalten.
         </li>
+        <li>Das Einreichen von Vorschlägen, Videos und YouTube-Links sowie das Bewerten von Tricks in der Trickpedia ist nur Personen ab 18 Jahren gestattet.</li>
         <li>Vorschläge werden von FSMeet bzw. von Maintainern geprüft und angenommen oder abgelehnt. Es besteht kein Anspruch auf Veröffentlichung.</li>
         <li>Die Prüfung dient der Qualität und Einheitlichkeit der Trickpedia. Sie ist keine rechtliche Prüfung der Inhalte.</li>
         <li>FSMeet und die Maintainer dürfen Angaben zu einem Trick korrigieren oder ergänzen und Videos ersetzen.</li>
@@ -190,13 +190,12 @@ export function TermsOfServiceText() {
       <h2>3. Accounts</h2>
       <ul>
         <li>Use of the Platform requires an account.</li>
-        <li>Registering an account and using the Platform, including uploading content, is only permitted for persons aged 18 or older.</li>
         <li>Users are responsible for maintaining the security of their login credentials.</li>
         <li>Profiles may contain both public and private information.</li>
         <li>Public profile information (e.g. name, profile picture, age, social links) is visible worldwide.</li>
         <li>Location data (latitude/longitude) is only published if the user explicitly enables it.</li>
         <li>There is no entitlement to the display of exact location data.</li>
-        <li>FSMeet may technically modify location data to protect users, preventing precise identification of residential addresses.</li>
+        <li>FSMeet may technically modify location data to protect users (especially minors), preventing precise identification of residential addresses.</li>
       </ul>
 
       <h2>4. User Content</h2>
@@ -220,6 +219,7 @@ export function TermsOfServiceText() {
       <h2>5. Trickpedia</h2>
       <ul>
         <li>In Trickpedia, logged-in freestylers can propose tricks. A proposal must include an uploaded video, a YouTube link, or both.</li>
+        <li>Submitting proposals, videos and YouTube links as well as rating tricks in Trickpedia is only permitted for persons aged 18 or older.</li>
         <li>Proposals are reviewed by FSMeet or by maintainers and are either accepted or rejected. There is no entitlement to publication.</li>
         <li>The review serves the quality and consistency of Trickpedia. It is not a legal review of the content.</li>
         <li>FSMeet and the maintainers may correct or complete the details of a trick and replace videos.</li>
