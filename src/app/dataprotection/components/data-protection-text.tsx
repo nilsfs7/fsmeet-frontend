@@ -84,8 +84,8 @@ export function DataProtectionText() {
       <h2>7. Eventbezogene Daten</h2>
       <p>Bei Event-Anmeldungen können verarbeitet werden:</p>
       <ul>
-        <li>E-Mail-Adresse</li>
         <li>Geburtstag</li>
+        <li>E-Mail-Adresse</li>
         <li>Telefonnummer</li>
         <li>Kleidergrößen</li>
         <li>weitere Angaben</li>
@@ -376,8 +376,8 @@ export function DataProtectionText() {
       <h2>7. Event-Related Data</h2>
       <p>During event registration, the following data may be processed:</p>
       <ul>
-        <li>email address</li>
         <li>date of birth</li>
+        <li>email address</li>
         <li>phone number</li>
         <li>clothing sizes</li>
         <li>other event-related information</li>
