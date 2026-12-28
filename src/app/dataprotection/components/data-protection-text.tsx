@@ -56,8 +56,11 @@ export function DataProtectionText() {
         <li>Alter</li>
         <li>Social Links</li>
         <li>weitere freiwillig angegebene Informationen (z.&nbsp;B. Künstlername, Nationalität, Geschlecht oder ähnliche Profildaten)</li>
-        <li>der Benutzername als „Vorgeschlagen von“ bei veröffentlichten Tricks in der Trickpedia</li>
-        <li>das Achievement „Trickpedia-Mitwirkender“ im öffentlichen Profil</li>
+        <li>
+          dein Benutzername mit Verlinkung auf dein Profil überall dort, wo du auf der Plattform öffentlich in Erscheinung trittst (z.&nbsp;B. bei Events, Wettkampfergebnissen oder
+          Tricks in der Trickpedia)
+        </li>
+        <li>Achievements, die du durch deine Aktivitäten auf der Plattform erhältst (z.&nbsp;B. für Event-Teilnahmen, Spenden oder Beiträge zur Trickpedia)</li>
       </ul>
       <h3>Private Daten</h3>
       <p>Diese sind nicht öffentlich:</p>
@@ -136,8 +139,8 @@ export function DataProtectionText() {
       <h3>a) Vorschläge und veröffentlichte Tricks</h3>
       <p>
         Wenn du einen Trick vorschlägst, verarbeiten wir die Angaben zum Trick, deinen Benutzernamen, die von dir vorgeschlagene Schwierigkeit und das hochgeladene Video oder den
-        YouTube-Link. Wird der Trick angenommen, sind der Trick, das Video und dein Benutzername als „Vorgeschlagen von“ öffentlich sichtbar. Außerdem kann dein öffentliches Profil das
-        Achievement „Trickpedia-Mitwirkender“ zeigen. Vorschläge werden vor der Prüfung in der Trickpedia nur dir, dem Admin und den Maintainern angezeigt.
+        YouTube-Link. Wird der Trick angenommen, sind der Trick, das Video und dein Benutzername als „Vorgeschlagen von“ öffentlich sichtbar. Beiträge zur Trickpedia können außerdem als
+        Achievement in deinem öffentlichen Profil erscheinen. Vorschläge werden vor der Prüfung in der Trickpedia nur dir, dem Admin und den Maintainern angezeigt.
       </p>
       <h3>b) Bewertungen</h3>
       <p>
@@ -344,8 +347,10 @@ export function DataProtectionText() {
         <li>age</li>
         <li>social links</li>
         <li>other voluntarily provided information (e.g. artist name, nationality, gender, or similar profile data)</li>
-        <li>the username shown as &quot;Proposed by&quot; next to published tricks in Trickpedia</li>
-        <li>the &quot;Trickpedia Contributor&quot; achievement on the public profile</li>
+        <li>
+          your username, linked to your profile, wherever you appear publicly on the platform (e.g. at events, in competition results or next to tricks in Trickpedia)
+        </li>
+        <li>achievements you earn through your activities on the platform (e.g. for event participation, donations or contributions to Trickpedia)</li>
       </ul>
       <h3>Private Data</h3>
       <p>The following data is not publicly visible:</p>
@@ -428,7 +433,7 @@ export function DataProtectionText() {
       <h3>a) Proposals and published tricks</h3>
       <p>
         When you propose a trick, we process the trick details, your username, the difficulty you suggest and the uploaded video or YouTube link. If the trick is accepted, the trick,
-        the video and your username as &quot;Proposed by&quot; are publicly visible. Your public profile may also show the &quot;Trickpedia Contributor&quot; achievement. Before review,
+        the video and your username as &quot;Proposed by&quot; are publicly visible. Contributions to Trickpedia may also appear as an achievement on your public profile. Before review,
         proposals are displayed in Trickpedia only to you, the admin and the maintainers.
       </p>
       <h3>b) Ratings</h3>
