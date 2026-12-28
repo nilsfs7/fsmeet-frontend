@@ -565,8 +565,15 @@ const EventEditor = ({ editorMode, users, event, onEventUpdate, onEventPosterUpd
         label={t('inputDescription')}
         placeholder="German Championship"
         value={description}
-        boldLabel={t('btnBold')}
-        underlineLabel={t('btnUnderline')}
+        labels={{
+          bold: t('btnBold'),
+          italic: t('btnItalic'),
+          strikethrough: t('btnStrikethrough'),
+          heading1: t('btnHeading1'),
+          heading2: t('btnHeading2'),
+          heading3: t('btnHeading3'),
+          bulletList: t('btnBulletList'),
+        }}
         onChange={e => {
           setDescription(e.currentTarget.value);
         }}
