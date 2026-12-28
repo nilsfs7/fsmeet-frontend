@@ -43,7 +43,7 @@ export function TermsOfServiceText() {
         <li>FSMeet darf den Benutzernamen des Nutzers als Vorschlagenden beim Trick anzeigen.</li>
         <li>
           Wer ein Video hochlädt oder einen YouTube-Link angibt, sichert zu, die dafür nötigen Rechte zu haben oder die Erlaubnis der Rechteinhaber. Das gilt auch für die im Video
-          abgebildeten Personen. Sind Minderjährige zu sehen, müssen deren Erziehungsberechtigte zugestimmt haben. Außerdem wird zugesichert, dass der eingereichte Inhalt nicht
+          abgebildeten Personen. Videos dürfen keine Minderjährigen zeigen. Außerdem wird zugesichert, dass der eingereichte Inhalt nicht
           rechtswidrig ist.
         </li>
         <li>FSMeet kann Inhalte jederzeit entfernen.</li>
@@ -54,7 +54,7 @@ export function TermsOfServiceText() {
         <li>
           In der Trickpedia können eingeloggte Freestyler Tricks vorschlagen. Ein Vorschlag muss ein hochgeladenes Video, einen YouTube-Link oder beides enthalten.
         </li>
-        <li>Das Einreichen von Vorschlägen, Videos und YouTube-Links sowie das Bewerten von Tricks in der Trickpedia ist nur Personen ab 18 Jahren gestattet.</li>
+        <li>Das Vorschlagen von Tricks in der Trickpedia, einschließlich des Einreichens von Videos und YouTube-Links, ist nur Personen ab 18 Jahren gestattet.</li>
         <li>Vorschläge werden von FSMeet bzw. von Maintainern geprüft und angenommen oder abgelehnt. Es besteht kein Anspruch auf Veröffentlichung.</li>
         <li>Die Prüfung dient der Qualität und Einheitlichkeit der Trickpedia. Sie ist keine rechtliche Prüfung der Inhalte.</li>
         <li>FSMeet und die Maintainer dürfen Angaben zu einem Trick korrigieren oder ergänzen und Videos ersetzen.</li>
@@ -211,7 +211,7 @@ export function TermsOfServiceText() {
         <li>FSMeet may display the user&apos;s username as the proposer next to the trick.</li>
         <li>
           Anyone who uploads a video or provides a YouTube link confirms that they hold the necessary rights or have the permission of the rights holders. This also applies to the
-          people shown in the video. If minors are shown, their legal guardians must have consented. They also confirm that the content is not illegal.
+          people shown in the video. Videos must not show minors. They also confirm that the content is not illegal.
         </li>
         <li>FSMeet reserves the right to remove content at any time.</li>
       </ul>
@@ -219,7 +219,7 @@ export function TermsOfServiceText() {
       <h2>5. Trickpedia</h2>
       <ul>
         <li>In Trickpedia, logged-in freestylers can propose tricks. A proposal must include an uploaded video, a YouTube link, or both.</li>
-        <li>Submitting proposals, videos and YouTube links as well as rating tricks in Trickpedia is only permitted for persons aged 18 or older.</li>
+        <li>Proposing tricks in Trickpedia, including submitting videos and YouTube links, is only permitted for persons aged 18 or older.</li>
         <li>Proposals are reviewed by FSMeet or by maintainers and are either accepted or rejected. There is no entitlement to publication.</li>
         <li>The review serves the quality and consistency of Trickpedia. It is not a legal review of the content.</li>
         <li>FSMeet and the maintainers may correct or complete the details of a trick and replace videos.</li>

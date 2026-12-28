@@ -280,7 +280,7 @@ export function DataProtectionText() {
 
       <h2>20. Altersgrenze für die Trickpedia</h2>
       <p>
-        Die Plattform kann auch von Minderjährigen genutzt werden. Das Einreichen von Vorschlägen, Videos und YouTube-Links sowie das Bewerten von Tricks in der Trickpedia ist nur Personen ab 18 Jahren gestattet.
+        Die Plattform kann auch von Minderjährigen genutzt werden. Das Vorschlagen von Tricks in der Trickpedia, einschließlich des Einreichens von Videos und YouTube-Links, ist nur Personen ab 18 Jahren gestattet. Videos dürfen keine Minderjährigen zeigen.
       </p>
 
       <h2>21. Änderungen</h2>
@@ -573,7 +573,7 @@ export function DataProtectionText() {
       <p>You have the right to lodge a complaint with a supervisory authority.</p>
 
       <h2>20. Age Limit for Trickpedia</h2>
-      <p>The platform may also be used by minors. Submitting proposals, videos and YouTube links as well as rating tricks in Trickpedia is only permitted for persons aged 18 or older.</p>
+      <p>The platform may also be used by minors. Proposing tricks in Trickpedia, including submitting videos and YouTube links, is only permitted for persons aged 18 or older. Videos must not show minors.</p>
 
       <h2>21. Changes</h2>
       <p>We reserve the right to update this Privacy Policy.</p>
