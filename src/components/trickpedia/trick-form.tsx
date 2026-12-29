@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { DifficultyScale } from './difficulty-scale';
 import { TRICK_CATEGORY_LABEL_KEY, TRICK_IN_OUT_LABEL_KEY } from './trick-labels';
 import { TrickVideoInput } from './trick-video-input';
+import { TrickVideoRules } from './trick-video-rules';
 
 const UNSPECIFIED = 'unspecified';
 
@@ -113,6 +114,7 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex w-full min-w-0 flex-col gap-5">
+      {!trick && <TrickVideoRules />}
       <TextInput
         id="trick-name"
         label={t('inputName')}
@@ -236,6 +238,7 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
         </div>
       )}
 
+      {trick && <TrickVideoRules />}
       <TrickVideoInput
         video={video}
         currentVideoUrl={removeVideo ? null : trick?.videoUrl}

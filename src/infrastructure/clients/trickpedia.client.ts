@@ -78,6 +78,12 @@ export async function getTrick(id: string): Promise<Trick | null> {
   return await response.json();
 }
 
+/** Reviewers only: who accepted an approved trick and when. */
+export async function getTrickAcceptance(id: string, session: Session | null): Promise<{ acceptedBy: string | null; acceptedAt: string | null }> {
+  const response = await send('GET', `/tricks/${encodeURIComponent(id)}/acceptance`, session);
+  return await response.json();
+}
+
 export async function updateTrick(id: string, body: PatchTrickBodyDto, session: Session | null): Promise<void> {
   await send('PATCH', `/tricks/${id}`, session, body);
 }
