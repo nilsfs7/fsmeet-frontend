@@ -10,6 +10,7 @@ import { ConfirmDialog } from '@/components/trickpedia/confirm-dialog';
 import { EditTrickDialog } from '@/components/trickpedia/edit-trick-dialog';
 import { TrickFacts } from '@/components/trickpedia/trick-facts';
 import { TrickVideoInput } from '@/components/trickpedia/trick-video-input';
+import { TrickVideoRules } from '@/components/trickpedia/trick-video-rules';
 import { TrickVideos } from '@/components/trickpedia/trick-videos';
 import { Button } from '@/components/ui/button';
 import { routeUsers } from '@/domain/constants/routes';
@@ -55,6 +56,8 @@ function ProposalCard({ proposal, isReviewer }: { proposal: Trick; isReviewer: b
       )}
 
       <TrickVideos trick={proposal} />
+
+      {isReviewer && <TrickVideoRules />}
 
       {isReviewer ? <ReviewActions proposal={proposal} /> : <VideoUpload proposalId={proposal.id} />}
     </article>
@@ -138,6 +141,7 @@ function VideoUpload({ proposalId }: { proposalId: string }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <TrickVideoRules />
       <TrickVideoInput video={video} onChange={setVideo} />
       {video && (
         <Button type="button" variant="action" className="self-end" disabled={saving} onClick={handleUpload}>
