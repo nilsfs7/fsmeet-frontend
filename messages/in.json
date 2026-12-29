@@ -1927,6 +1927,7 @@
     "yes": "हाँ",
     "no": "नहीं",
     "proposedBy": "सुझाव देने वाला",
+    "acceptedBy": "स्वीकृत करने वाला",
     "ratingAverage": "10 में से {difficulty}",
     "ratingCount": "{count, plural, =0 {कोई रेटिंग नहीं} one {# रेटिंग} other {# रेटिंग}}",
     "ratingOwn": "आपकी रेटिंग: {difficulty}",
