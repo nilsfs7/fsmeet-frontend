@@ -1927,6 +1927,7 @@
     "yes": "はい",
     "no": "いいえ",
     "proposedBy": "提案者",
+    "acceptedBy": "承認者",
     "ratingAverage": "10点中{difficulty}",
     "ratingCount": "{count, plural, =0 {評価なし} other {#件の評価}}",
     "ratingOwn": "あなたの評価：{difficulty}",
