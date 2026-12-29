@@ -1927,6 +1927,8 @@
     "yes": "Oui",
     "no": "Non",
     "proposedBy": "Proposé par",
+    "acceptedBy": "Accepté par",
+    "acceptedByUnknown": "Inconnu",
     "ratingAverage": "{difficulty} sur 10",
     "ratingCount": "{count, plural, =0 {Aucune évaluation} one {# évaluation} other {# évaluations}}",
     "ratingOwn": "Ton évaluation : {difficulty}",

@@ -1927,6 +1927,8 @@
     "yes": "是",
     "no": "否",
     "proposedBy": "推荐者",
+    "acceptedBy": "接受人",
+    "acceptedByUnknown": "未知",
     "ratingAverage": "{difficulty} / 10",
     "ratingCount": "{count, plural, =0 {暂无评分} other {# 个评分}}",
     "ratingOwn": "你的评分：{difficulty}",

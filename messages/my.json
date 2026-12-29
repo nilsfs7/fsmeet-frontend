@@ -1927,6 +1927,8 @@
     "yes": "Ya",
     "no": "Tidak",
     "proposedBy": "Dicadangkan oleh",
+    "acceptedBy": "Diterima oleh",
+    "acceptedByUnknown": "Tidak diketahui",
     "ratingAverage": "{difficulty} daripada 10",
     "ratingCount": "{count, plural, =0 {Tiada penilaian} other {# penilaian}}",
     "ratingOwn": "Penilaian anda: {difficulty}",

@@ -1927,6 +1927,8 @@
     "yes": "نعم",
     "no": "لا",
     "proposedBy": "اقترحها",
+    "acceptedBy": "قبله",
+    "acceptedByUnknown": "غير معروف",
     "ratingAverage": "{difficulty} من 10",
     "ratingCount": "{count, plural, =0 {لا توجد تقييمات} one {تقييم واحد} two {تقييمان} few {# تقييمات} other {# تقييماً}}",
     "ratingOwn": "تقييمك: {difficulty}",

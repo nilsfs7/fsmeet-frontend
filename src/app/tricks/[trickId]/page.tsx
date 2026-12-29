@@ -18,7 +18,8 @@ import type { Trick } from '@/domain/types/trick';
 import { formatDecimal } from '@/functions/format-decimal';
 import { getTrickpediaAccess } from '@/functions/get-trickpedia-access';
 import { getYouTubeVideoId } from '@/functions/youtube';
-import { getTrick, getTrickRating } from '@/infrastructure/clients/trickpedia.client';
+import { getTrick, getTrickAcceptance, getTrickRating } from '@/infrastructure/clients/trickpedia.client';
+import { htmlLangForLocale } from '@/i18n/locales';
 import { buildTrickJsonLd } from '@/lib/json-ld';
 import { truncateMetaDescription } from '@/lib/site-url';
 import { TrickAdminActions } from './components/trick-admin-actions';
@@ -70,7 +71,10 @@ export default async function TrickPage(props: PageProps) {
   if (!trick) notFound();
 
   const [access, description] = await Promise.all([getTrickpediaAccess(session), getDescription(trick)]);
-  const ownRating = access.canRate ? await getTrickRating(trick.id, session).catch(() => null) : null;
+  const [ownRating, acceptance] = await Promise.all([
+    access.canRate ? getTrickRating(trick.id, session).catch(() => null) : null,
+    access.isReviewer ? getTrickAcceptance(trick.id, session).catch(() => null) : null,
+  ]);
 
   return (
     <div className="min-h-0 flex-1 flex flex-col">
@@ -103,6 +107,26 @@ export default async function TrickPage(props: PageProps) {
                     {trick.proposer}
                   </Link>
                 </p>
+                {access.isReviewer && acceptance && (
+                  <p className="text-sm text-muted-foreground">
+                    {t('acceptedBy')}{' '}
+                    {acceptance.acceptedBy ? (
+                      <Link href={`${routeUsers}/${encodeURIComponent(acceptance.acceptedBy)}`} className="font-medium text-foreground hover:underline">
+                        {acceptance.acceptedBy}
+                      </Link>
+                    ) : (
+                      t('acceptedByUnknown')
+                    )}
+                    {acceptance.acceptedAt && (
+                      <>
+                        {' · '}
+                        <time dateTime={acceptance.acceptedAt}>
+                          {new Intl.DateTimeFormat(htmlLangForLocale(locale), { dateStyle: 'medium', timeZone: 'UTC', numberingSystem: 'latn' }).format(new Date(acceptance.acceptedAt))}
+                        </time>
+                      </>
+                    )}
+                  </p>
+                )}
               </section>
 
               <section className="flex flex-col gap-4 rounded-2xl border border-border bg-background p-4 shadow-xs sm:p-5">
