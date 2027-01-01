@@ -18,8 +18,8 @@ import { EventRegistrationType } from '@/domain/types/event-registration-type';
 import { createEventRegistration_v1, createEventRegistration_v2, createEventRegistrationCheckout, deleteEventRegistration, getEventRegistration } from '@/infrastructure/clients/event.client';
 import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconHourglass, IconPlaneDeparture, IconUserQuestion } from '@tabler/icons-react';
 import { EventRegistrationStatus } from '@/domain/enums/event-registration-status';
-import { addDays, differenceInDays, differenceInYears, startOfDay, subDays, subYears } from 'date-fns';
-import { toDate, toUtcIso } from '@/lib/date';
+import { addDays, differenceInDays, differenceInYears, subDays, subYears } from 'date-fns';
+import { toBirthdayDateOnly, toDate, toDateOnly } from '@/lib/date';
 import Dialog from '@/components/dialog';
 import ActionButton from '@/components/common/action-button';
 import { Action } from '@/domain/enums/action';
@@ -193,7 +193,7 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
   const handleBirthdayChanged = (value: Date) => {
     if (value) {
       const newUser = Object.assign({}, user);
-      newUser.birthday = toUtcIso(startOfDay(value));
+      newUser.birthday = toDateOnly(value);
       newUser.age = differenceInYears(new Date(), toDate(newUser.birthday));
       setUser(newUser);
       setUserInfoChanged(true);
@@ -1001,7 +1001,7 @@ export const EventRegistrationProcess = ({ event, competitions, attendee }: IEve
                         <RegistrationFieldRow id="birthday" label={t('pageParticipantSectionUserInfoBirthday')} required>
                           <DatePicker
                             id="birthday"
-                            date={toDate(user.birthday)}
+                            date={user.birthday ? toDate(toBirthdayDateOnly(user.birthday) ?? user.birthday) : undefined}
                             fromDate={new Date(1970, 0, 1)}
                             toDate={subYears(new Date(), 6)}
                             required
