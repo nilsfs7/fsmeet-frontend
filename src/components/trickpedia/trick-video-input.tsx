@@ -16,13 +16,11 @@ interface ITrickVideoInput {
   /** Url of the already uploaded video. */
   currentVideoUrl?: string | null;
   onChange: (video: File | null) => void;
-  onRemoveCurrent?: () => void;
-  /** The stored video is the only medium and must not be removed. */
-  removeCurrentDisabled?: boolean;
+  required?: boolean;
 }
 
 /** Video picker with preview. Files that break a limit are refused right away. */
-export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurrent, removeCurrentDisabled }: ITrickVideoInput) {
+export function TrickVideoInput({ video, currentVideoUrl, onChange, required }: ITrickVideoInput) {
   const t = useTranslations('/tricks');
   const [error, setError] = useState<TrickVideoError>();
 
@@ -34,9 +32,6 @@ export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurr
   }, [videoObjectUrl]);
 
   const previewUrl = videoObjectUrl ?? currentVideoUrl;
-  // a newly picked video can always be discarded, it does not remove the stored one
-  const removeDisabled = !video && !!onRemoveCurrent && !!removeCurrentDisabled;
-
   const handleFile = async (picked: File) => {
     const result = await validateTrickVideo(picked);
     setError(result.error);
@@ -46,22 +41,27 @@ export function TrickVideoInput({ video, currentVideoUrl, onChange, onRemoveCurr
   const handleRemove = () => {
     setError(undefined);
     if (video) onChange(null);
-    else onRemoveCurrent?.();
   };
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm font-medium leading-none">{t('inputVideo')}</span>
+      <span className="text-sm font-medium leading-none">
+        {t('inputVideo')}
+        {required && (
+          <span className="ms-0.5 text-critical" aria-hidden="true">
+            *
+          </span>
+        )}
+      </span>
 
       {previewUrl && (
         <>
           <video key={previewUrl} src={previewUrl} controls playsInline preload="metadata" className="max-h-64 w-full rounded-xl bg-black" />
-          {(video || onRemoveCurrent) && (
-            <Button type="button" variant="outline" size="sm" className="self-start" disabled={removeDisabled} onClick={handleRemove}>
+          {video && (
+            <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleRemove}>
               {t('btnRemoveVideo')}
             </Button>
           )}
-          {removeDisabled && <p className="text-xs text-muted-foreground">{t('lastMediumHint')}</p>}
         </>
       )}
 

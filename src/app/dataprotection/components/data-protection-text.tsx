@@ -140,8 +140,8 @@ export function DataProtectionText() {
       <h2>11. Trickpedia</h2>
       <h3>a) Vorschläge und veröffentlichte Tricks</h3>
       <p>
-        Wenn du einen Trick vorschlägst, verarbeiten wir die Angaben zum Trick, deinen Benutzernamen, die von dir vorgeschlagene Schwierigkeit und das hochgeladene Video oder den
-        YouTube-Link. Wird der Trick angenommen, sind der Trick, das Video und dein Benutzername als „Vorgeschlagen von“ öffentlich sichtbar. Beiträge zur Trickpedia können außerdem als
+        Wenn du einen Trick vorschlägst, verarbeiten wir die Angaben zum Trick, deinen Benutzernamen, die von dir vorgeschlagene Schwierigkeit und das hochgeladene Video.
+        Wird der Trick angenommen, sind der Trick, das Video und dein Benutzername als „Vorgeschlagen von“ öffentlich sichtbar. Beiträge zur Trickpedia können außerdem als
         Achievement in deinem öffentlichen Profil erscheinen. Vorschläge werden vor der Prüfung in der Trickpedia nur dir, dem Admin und den Maintainern angezeigt.
       </p>
       <h3>b) Bewertungen</h3>
@@ -159,25 +159,16 @@ export function DataProtectionText() {
         Zur Benachrichtigung von Maintainern und Vorschlagenden nutzen wir Push-Nachrichten über Firebase Cloud Messaging (Google) und E-Mails über unseren E-Mail-Dienstleister Brevo
         (siehe Ziffer 14). Dabei werden Benutzername, E-Mail-Adresse und Vorname verarbeitet.
       </p>
-      <h3>e) YouTube</h3>
-      <p>
-        Auf Trickseiten werden YouTube-Videos erst geladen, wenn du auf „YouTube-Video abspielen“ klickst. Dabei wird der erweiterte Datenschutzmodus (youtube-nocookie.com) verwendet. Beim Abspielen
-        werden Daten wie deine IP-Adresse an Google übertragen, möglicherweise in die USA. Wird ein Link zu einem Trick mit YouTube-Video geteilt, können Vorschaudienste von
-        Messenger- und Social-Media-Anbietern ein Vorschaubild von YouTube laden.
-      </p>
-      <p>
-        <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO und §&nbsp;25 Abs. 1 TDDDG (Einwilligung durch das Abspielen)
-      </p>
-      <h3>f) Zweck und Rechtsgrundlage</h3>
+      <h3>e) Zweck und Rechtsgrundlage</h3>
       <p>
         <strong>Zweck:</strong> Betrieb der Trickpedia
         <br />
         <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO. Für die öffentliche Anzeige zusätzlich Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer gemeinschaftlichen
         Trick-Datenbank mit Namensnennung). Für Benachrichtigungen Art. 6 Abs. 1 lit. b DSGVO bzw. Art. 6 Abs. 1 lit. f DSGVO (Betrieb und Moderation der Trickpedia).
       </p>
-      <h3>g) Übermittlung in Drittländer</h3>
+      <h3>f) Übermittlung in Drittländer</h3>
       <p>
-        Firebase Cloud Messaging, YouTube (Google) und AWS sind Anbieter mit Sitz in den USA. Soweit dabei Daten in die USA übermittelt werden, erfolgt dies auf Grundlage des
+        Firebase Cloud Messaging (Google) und AWS sind Anbieter mit Sitz in den USA. Soweit dabei Daten in die USA übermittelt werden, erfolgt dies auf Grundlage des
         EU-US Data Privacy Frameworks, sofern der jeweilige Anbieter zertifiziert ist, oder auf Grundlage von Standardvertragsklauseln gemäß Art. 46 DSGVO.
       </p>
 
@@ -282,7 +273,7 @@ export function DataProtectionText() {
 
       <h2>20. Altersgrenze für die Trickpedia</h2>
       <p>
-        Die Plattform kann auch von Minderjährigen genutzt werden. Das Vorschlagen von Tricks in der Trickpedia, einschließlich des Einreichens von Videos und YouTube-Links, ist nur Personen ab 18 Jahren gestattet. Videos dürfen keine Minderjährigen zeigen.
+        Die Plattform kann auch von Minderjährigen genutzt werden. Das Vorschlagen von Tricks in der Trickpedia, einschließlich des Einreichens von Videos, ist nur Personen ab 18 Jahren gestattet. Videos dürfen keine Minderjährigen zeigen.
       </p>
 
       <h2>21. Änderungen</h2>
@@ -433,7 +424,7 @@ export function DataProtectionText() {
       <h2>11. Trickpedia</h2>
       <h3>a) Proposals and published tricks</h3>
       <p>
-        When you propose a trick, we process the trick details, your username, the difficulty you suggest and the uploaded video or YouTube link. If the trick is accepted, the trick,
+        When you propose a trick, we process the trick details, your username, the difficulty you suggest and the uploaded video. If the trick is accepted, the trick,
         the video and your username as &quot;Proposed by&quot; are publicly visible. Contributions to Trickpedia may also appear as an achievement on your public profile. Before review,
         proposals are displayed in Trickpedia only to you, the admin and the maintainers.
       </p>
@@ -451,25 +442,16 @@ export function DataProtectionText() {
         To notify maintainers and proposers, we use push notifications via Firebase Cloud Messaging (Google) and emails via our email service provider Brevo (see Section 14). This
         involves processing the username, email address and first name.
       </p>
-      <h3>e) YouTube</h3>
-      <p>
-        On trick pages, YouTube videos are only loaded when you click &quot;Play YouTube video&quot;, using YouTube&apos;s privacy-enhanced mode (youtube-nocookie.com). When a video is played, data
-        such as your IP address is transferred to Google, possibly in the USA. If a link to a trick with a YouTube video is shared, preview services of messaging and social media
-        providers may load a preview image from YouTube.
-      </p>
-      <p>
-        <strong>Legal basis:</strong> Art. 6(1)(a) GDPR and § 25(1) TDDDG (consent given by playing the video)
-      </p>
-      <h3>f) Purpose and legal basis</h3>
+      <h3>e) Purpose and legal basis</h3>
       <p>
         <strong>Purpose:</strong> Operating Trickpedia
         <br />
         <strong>Legal basis:</strong> Art. 6(1)(b) GDPR; for the public display additionally Art. 6(1)(f) GDPR (interest in a community trick database with attribution). For
         notifications, Art. 6(1)(b) GDPR or Art. 6(1)(f) GDPR (operation and moderation of Trickpedia).
       </p>
-      <h3>g) Transfers to third countries</h3>
+      <h3>f) Transfers to third countries</h3>
       <p>
-        Firebase Cloud Messaging, YouTube (Google) and AWS are providers based in the USA. Where data is transferred to the USA, this is based on the EU-US Data Privacy Framework,
+        Firebase Cloud Messaging (Google) and AWS are providers based in the USA. Where data is transferred to the USA, this is based on the EU-US Data Privacy Framework,
         if the respective provider is certified, or on Standard Contractual Clauses pursuant to Art. 46 GDPR.
       </p>
 
@@ -578,7 +560,7 @@ export function DataProtectionText() {
       <p>You have the right to lodge a complaint with a supervisory authority.</p>
 
       <h2>20. Age Limit for Trickpedia</h2>
-      <p>The platform may also be used by minors. Proposing tricks in Trickpedia, including submitting videos and YouTube links, is only permitted for persons aged 18 or older. Videos must not show minors.</p>
+      <p>The platform may also be used by minors. Proposing tricks in Trickpedia, including submitting videos, is only permitted for persons aged 18 or older. Videos must not show minors.</p>
 
       <h2>21. Changes</h2>
       <p>We reserve the right to update this Privacy Policy.</p>

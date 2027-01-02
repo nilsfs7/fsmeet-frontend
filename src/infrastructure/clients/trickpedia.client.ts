@@ -96,10 +96,6 @@ export async function updateTrickVideo(id: string, video: File, session: Session
   await uploadVideo(`/tricks/${id}/video`, video, session);
 }
 
-export async function deleteTrickVideo(id: string, session: Session | null): Promise<void> {
-  await send('DELETE', `/tricks/${id}/video`, session);
-}
-
 /** Own rating, null if not rated yet. */
 export async function getTrickRating(id: string, session: Session | null): Promise<number | null> {
   const response = await send('GET', `/tricks/${id}/rating`, session);
@@ -117,15 +113,15 @@ export async function getTrickProposals(session: Session | null): Promise<Trick[
 }
 
 /**
- * Creates a proposal together with its optional video in one multipart request.
+ * Creates a proposal together with its required video in one multipart request.
  * Null values are left out, the backend treats missing fields as null.
  */
-export async function createTrickProposal(body: CreateTrickProposalBodyDto, video: File | null, session: Session | null): Promise<CreateTrickProposalResponseDto> {
+export async function createTrickProposal(body: CreateTrickProposalBodyDto, video: File, session: Session | null): Promise<CreateTrickProposalResponseDto> {
   const form = new FormData();
   for (const [key, value] of Object.entries(body)) {
     if (value !== null && value !== undefined) form.append(key, String(value));
   }
-  if (video) form.append('file', video);
+  form.append('file', video);
 
   const response = await fetch(`${getBaseUrl()}/proposals`, {
     method: 'POST',
@@ -154,10 +150,6 @@ export async function rejectTrickProposal(id: string, session: Session | null): 
 
 export async function updateTrickProposalVideo(id: string, video: File, session: Session | null): Promise<void> {
   await uploadVideo(`/proposals/${id}/video`, video, session);
-}
-
-export async function deleteTrickProposalVideo(id: string, session: Session | null): Promise<void> {
-  await send('DELETE', `/proposals/${id}/video`, session);
 }
 
 export async function getTrickpediaMaintainers(session: Session | null): Promise<string[]> {

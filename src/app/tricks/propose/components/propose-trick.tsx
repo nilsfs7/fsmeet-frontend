@@ -17,7 +17,7 @@ export function ProposeTrick() {
   const [proposed, setProposed] = useState(false);
 
   const handleSubmit = async ({ details, difficulty, video }: TrickFormValues) => {
-    if (difficulty === null) return;
+    if (difficulty === null || video === null) return;
 
     try {
       await createTrickProposal({ ...details, difficulty }, video, session);

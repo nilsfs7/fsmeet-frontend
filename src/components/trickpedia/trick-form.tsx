@@ -12,7 +12,6 @@ import { TrickCategory } from '@/domain/enums/trickpedia/trick-category';
 import { TrickInOut } from '@/domain/enums/trickpedia/trick-in-out';
 import type { Trick, TrickDetails } from '@/domain/types/trick';
 import { formatDecimal } from '@/functions/format-decimal';
-import { getYouTubeVideoId } from '@/functions/youtube';
 import { cn } from '@/lib/utils';
 import { DifficultyScale } from './difficulty-scale';
 import { TRICK_CATEGORY_LABEL_KEY, TRICK_IN_OUT_LABEL_KEY } from './trick-labels';
@@ -26,8 +25,6 @@ export type TrickFormValues = {
   /** Null if the form has no difficulty field. */
   difficulty: number | null;
   video: File | null;
-  /** The uploaded video should be deleted (never set together with a new video). */
-  removeVideo: boolean;
 };
 
 interface ITrickForm {
@@ -53,9 +50,7 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
   const [alternative, setAlternative] = useState(trick?.alternative ?? false);
   const [includesCrossover, setIncludesCrossover] = useState(trick?.includesCrossover ?? false);
   const [difficulty, setDifficulty] = useState<number | null>(withDifficulty ? (trick?.difficulty ?? null) : null);
-  const [videoUrlYouTube, setVideoUrlYouTube] = useState(trick?.videoUrlYouTube ?? '');
   const [video, setVideo] = useState<File | null>(null);
-  const [removeVideo, setRemoveVideo] = useState(false);
 
   const [showErrors, setShowErrors] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -68,23 +63,14 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
     revolutions: isLower && revolutions === null,
     difficulty: withDifficulty && difficulty === null,
   };
-  const invalidYouTube = !!videoUrlYouTube.trim() && !getYouTubeVideoId(videoUrlYouTube);
-
-  // a proposal or trick needs a video or a YouTube link; older entries without
-  // either can still be edited as long as no medium is removed
-  const hadMedium = !!trick && (!!trick.videoUrl || !!trick.videoUrlYouTube);
-  const hasVideo = !!video || (!!trick?.videoUrl && !removeVideo);
-  const hasYouTube = !!getYouTubeVideoId(videoUrlYouTube);
-  const missingMedium = (!trick || hadMedium) && !hasVideo && !hasYouTube;
-  // the stored video is the only medium
-  const storedVideoIsLastMedium = !!trick?.videoUrl && !trick.videoUrlYouTube;
+  const missingMedium = !video && !trick?.videoUrl;
   const requiredError = (isMissing: boolean) => (showErrors && isMissing ? t('errorRequired') : undefined);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (saving) return;
 
-    if (Object.values(missing).some(Boolean) || invalidYouTube || missingMedium) {
+    if (Object.values(missing).some(Boolean) || missingMedium) {
       setShowErrors(true);
       return;
     }
@@ -101,11 +87,9 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
           inOut: isLower ? inOut : null,
           lastInOut: showLastInOut ? lastInOut : null,
           includesCrossover: isLower && includesCrossover,
-          videoUrlYouTube: videoUrlYouTube.trim() || null,
         },
         difficulty,
         video,
-        removeVideo: removeVideo && !video,
       });
     } finally {
       setSaving(false);
@@ -239,24 +223,12 @@ export function TrickForm({ trick, withDifficulty, difficultyHint, submitLabel, 
       )}
 
       {trick && <TrickVideoRules />}
-      <TrickVideoInput
-        video={video}
-        currentVideoUrl={removeVideo ? null : trick?.videoUrl}
-        onChange={setVideo}
-        onRemoveCurrent={trick?.videoUrl ? () => setRemoveVideo(true) : undefined}
-        removeCurrentDisabled={storedVideoIsLastMedium && !hasYouTube}
-      />
-      <p className="-mt-3 text-xs text-muted-foreground">{t('mediaHint')}</p>
-
-      <TextInput
-        id="trick-youtube"
-        label={t('inputYouTube')}
-        type="url"
-        placeholder="https://www.youtube.com/watch?v=..."
-        value={videoUrlYouTube}
-        error={showErrors && invalidYouTube ? t('errorYouTube') : showErrors && missingMedium ? t('errorMedium') : undefined}
-        onChange={e => setVideoUrlYouTube(e.target.value)}
-      />
+      <TrickVideoInput video={video} currentVideoUrl={trick?.videoUrl} onChange={setVideo} required={!trick || !trick.videoUrl} />
+      {showErrors && missingMedium && (
+        <div className="-mt-3">
+          <FieldError message={t('errorMedium')} />
+        </div>
+      )}
 
       <div className="flex flex-wrap justify-end gap-2">
         {cancelButton}
