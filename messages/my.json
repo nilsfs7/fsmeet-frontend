@@ -228,7 +228,18 @@
     "tabJobBio": "Bio",
     "tabJobBioPlaceholder": "A short description for your FreestyleActs profile.",
     "tabGeneralWffaId": "WFFA ID {id}",
-    "tabGeneralWffaIdTooltip": "Assigned by the WFFA and cannot be changed"
+    "tabGeneralWffaIdTooltip": "Assigned by the WFFA and cannot be changed",
+    "emailChangeSectionTitle": "Email Address",
+    "emailChangeDescription": "Change the email address of your account. We send a confirmation link to the new address. Your current address stays active until you confirm.",
+    "emailChangeLblNewEmail": "New email address",
+    "emailChangeLblCurrentPassword": "Current password",
+    "emailChangeBtnSubmit": "Change email address",
+    "emailChangeToastRequested": "Confirmation link sent to {email}",
+    "emailChangeErrInvalidEmail": "Please enter a valid email address.",
+    "emailChangeErrMissingPassword": "Please enter your current password.",
+    "emailChangeErrWrongPassword": "The current password is wrong.",
+    "emailChangeErrNotAvailable": "This email address is not available.",
+    "emailChangeErrGeneric": "The email change could not be requested. Please try again later."
   },
   "/account/deleted": {
     "textGoodbye": "Selamat tinggal!",
@@ -1360,6 +1371,18 @@
     "successText": "Akaun anda telah disahkan. Anda kini boleh log masuk.",
     "failureText": "Pautan pengesahan tidak sah atau telah tamat tempoh, atau akaun telah disahkan. Cuba log masuk.",
     "btnBackHome": "Kembali ke laman utama"
+  },
+  "/email/change/confirm": {
+    "successTitle": "Email address changed",
+    "successText": "Your new email address is confirmed. You can now log in with it.",
+    "failureTitle": "Email change not confirmed",
+    "failureText": "The confirmation link is invalid, has expired or has already been used. Request a new email change in your account settings.",
+    "failureMissingToken": "This confirmation link is incomplete. Open the link from your confirmation email.",
+    "failureNotAvailable": "This email address is no longer available. Request a new email change with a different address.",
+    "failureGeneric": "The email change could not be confirmed. Please try again later.",
+    "btnGoToAccount": "Go to account",
+    "btnGoToLogin": "Go to login",
+    "btnBackHome": "Back home"
   },
   "/registration/pending": {
     "registrationPendingText1": "Pautan pengesahan telah dihantar kepada",

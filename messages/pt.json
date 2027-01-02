@@ -228,7 +228,18 @@
     "tabJobBio": "Bio",
     "tabJobBioPlaceholder": "Uma breve descrição para o teu perfil FreestyleActs.",
     "tabGeneralWffaId": "WFFA-ID {id}",
-    "tabGeneralWffaIdTooltip": "Atribuído pela WFFA e não pode ser alterado"
+    "tabGeneralWffaIdTooltip": "Atribuído pela WFFA e não pode ser alterado",
+    "emailChangeSectionTitle": "Endereço de e-mail",
+    "emailChangeDescription": "Altere o endereço de e-mail da sua conta. Enviamos um link de confirmação para o novo endereço. O seu endereço atual continua ativo até confirmar.",
+    "emailChangeLblNewEmail": "Novo endereço de e-mail",
+    "emailChangeLblCurrentPassword": "Palavra-passe atual",
+    "emailChangeBtnSubmit": "Alterar endereço de e-mail",
+    "emailChangeToastRequested": "Link de confirmação enviado para {email}",
+    "emailChangeErrInvalidEmail": "Introduza um endereço de e-mail válido.",
+    "emailChangeErrMissingPassword": "Introduza a sua palavra-passe atual.",
+    "emailChangeErrWrongPassword": "A palavra-passe atual está incorreta.",
+    "emailChangeErrNotAvailable": "Este endereço de e-mail não está disponível.",
+    "emailChangeErrGeneric": "Não foi possível pedir a alteração do e-mail. Tente novamente mais tarde."
   },
   "/account/deleted": {
     "textGoodbye": "Até logo!",
@@ -1359,6 +1370,18 @@
     "btnProceed": "Continuar",
     "successText": "Sua conta foi confirmada. Agora você pode entrar.",
     "failureText": "O link de confirmação é inválido ou expirou, ou a conta já está confirmada. Tente entrar.",
+    "btnBackHome": "Voltar ao início"
+  },
+  "/email/change/confirm": {
+    "successTitle": "Endereço de e-mail alterado",
+    "successText": "O seu novo endereço de e-mail está confirmado. Já pode iniciar sessão com ele.",
+    "failureTitle": "Alteração de e-mail não confirmada",
+    "failureText": "O link de confirmação é inválido, expirou ou já foi utilizado. Peça uma nova alteração nas definições da sua conta.",
+    "failureMissingToken": "Este link de confirmação está incompleto. Abra o link do seu e-mail de confirmação.",
+    "failureNotAvailable": "Este endereço de e-mail já não está disponível. Peça uma nova alteração com outro endereço.",
+    "failureGeneric": "Não foi possível confirmar a alteração do e-mail. Tente novamente mais tarde.",
+    "btnGoToAccount": "Ir para a conta",
+    "btnGoToLogin": "Ir para o login",
     "btnBackHome": "Voltar ao início"
   },
   "/registration/pending": {

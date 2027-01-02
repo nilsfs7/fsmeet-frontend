@@ -590,3 +590,48 @@ export async function scheduleMapListingReminders(session: Session | null): Prom
   const error = await response.json();
   throw Error(error.message);
 }
+
+export class EmailChangeError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function requestEmailChange(newEmail: string, password: string, session: Session | null): Promise<void> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/users/email/change`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    body: JSON.stringify({ newEmail: newEmail, password: password }),
+    headers: {
+      ...defaultHeaders,
+      Authorization: `Bearer ${session?.user?.accessToken}`,
+    },
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: response.statusText }));
+    throw new EmailChangeError(response.status, Array.isArray(error.message) ? error.message.join(' ') : error.message);
+  }
+}
+
+export async function confirmEmailChange(requestToken: string): Promise<void> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/users/email/change`;
+
+  const response = await fetch(url, {
+    method: 'PATCH',
+    body: JSON.stringify({ requestToken: requestToken }),
+    headers: {
+      ...defaultHeaders,
+    },
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: response.statusText }));
+    throw new EmailChangeError(response.status, Array.isArray(error.message) ? error.message.join(' ') : error.message);
+  }
+}

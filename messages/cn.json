@@ -228,7 +228,18 @@
     "tabJobBio": "Bio",
     "tabJobBioPlaceholder": "A short description for your FreestyleActs profile.",
     "tabGeneralWffaId": "WFFA ID {id}",
-    "tabGeneralWffaIdTooltip": "Assigned by the WFFA and cannot be changed"
+    "tabGeneralWffaIdTooltip": "Assigned by the WFFA and cannot be changed",
+    "emailChangeSectionTitle": "电子邮箱地址",
+    "emailChangeDescription": "更改您账户的电子邮箱地址。我们会向新地址发送确认链接。在您确认之前，当前地址仍然有效。",
+    "emailChangeLblNewEmail": "新电子邮箱地址",
+    "emailChangeLblCurrentPassword": "当前密码",
+    "emailChangeBtnSubmit": "更改电子邮箱地址",
+    "emailChangeToastRequested": "确认链接已发送至 {email}",
+    "emailChangeErrInvalidEmail": "请输入有效的电子邮箱地址。",
+    "emailChangeErrMissingPassword": "请输入您当前的密码。",
+    "emailChangeErrWrongPassword": "当前密码不正确。",
+    "emailChangeErrNotAvailable": "该电子邮箱地址不可用。",
+    "emailChangeErrGeneric": "无法请求更改电子邮箱地址。请稍后重试。"
   },
   "/account/deleted": {
     "textGoodbye": "再见！",
@@ -1359,6 +1370,18 @@
     "btnProceed": "继续",
     "successText": "你的账号已确认，现在可以登录了。",
     "failureText": "确认链接无效或已过期，或账号已确认。请尝试登录。",
+    "btnBackHome": "返回首页"
+  },
+  "/email/change/confirm": {
+    "successTitle": "电子邮箱地址已更改",
+    "successText": "您的新电子邮箱地址已确认。现在可以使用它登录。",
+    "failureTitle": "电子邮箱更改未确认",
+    "failureText": "确认链接无效、已过期或已被使用。请在账户设置中重新请求更改。",
+    "failureMissingToken": "此确认链接不完整。请打开确认邮件中的链接。",
+    "failureNotAvailable": "该电子邮箱地址已不可用。请使用其他地址重新请求更改。",
+    "failureGeneric": "无法确认电子邮箱地址的更改。请稍后重试。",
+    "btnGoToAccount": "前往账户",
+    "btnGoToLogin": "前往登录",
     "btnBackHome": "返回首页"
   },
   "/registration/pending": {
