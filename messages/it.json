@@ -228,7 +228,20 @@
     "tabJobBio": "Bio",
     "tabJobBioPlaceholder": "Una breve descrizione per il tuo profilo FreestyleActs.",
     "tabGeneralWffaId": "WFFA-ID {id}",
-    "tabGeneralWffaIdTooltip": "Assegnato dalla WFFA e non può essere modificato"
+    "tabGeneralWffaIdTooltip": "Assegnato dalla WFFA e non può essere modificato",
+    "emailChangeSectionTitle": "Indirizzo email",
+    "emailChangeDescription": "Cambia l’indirizzo email del tuo account. Inviamo un link di conferma al nuovo indirizzo. Il tuo indirizzo attuale resta attivo finché non confermi.",
+    "emailChangePending": "Conferma in sospeso per {email}. Apri il link in quella email entro 24 ore.",
+    "emailChangeLblNewEmail": "Nuovo indirizzo email",
+    "emailChangeLblCurrentPassword": "Password attuale",
+    "emailChangeBtnSubmit": "Cambia indirizzo email",
+    "emailChangeBtnResend": "Invia un nuovo link di conferma",
+    "emailChangeToastRequested": "Email di conferma inviata al nuovo indirizzo.",
+    "emailChangeErrInvalidEmail": "Inserisci un indirizzo email valido.",
+    "emailChangeErrMissingPassword": "Inserisci la tua password attuale.",
+    "emailChangeErrWrongPassword": "La password attuale è errata.",
+    "emailChangeErrNotAvailable": "Questo indirizzo email non è disponibile.",
+    "emailChangeErrGeneric": "Non è stato possibile richiedere il cambio di email. Riprova più tardi."
   },
   "/account/deleted": {
     "textGoodbye": "Arrivederci!",
@@ -1359,6 +1372,18 @@
     "btnProceed": "Procedi",
     "successText": "Il tuo account è confermato. Ora puoi accedere.",
     "failureText": "Il link di conferma non è valido o è scaduto, oppure l'account è già confermato. Prova ad accedere.",
+    "btnBackHome": "Torna alla home"
+  },
+  "/email/change/confirm": {
+    "successTitle": "Indirizzo email cambiato",
+    "successText": "Il tuo nuovo indirizzo email è confermato. Ora puoi accedere con esso.",
+    "failureTitle": "Cambio email non confermato",
+    "failureText": "Il link di conferma non è valido, è scaduto o è già stato utilizzato. Richiedi un nuovo cambio nelle impostazioni del tuo account.",
+    "failureMissingToken": "Questo link di conferma è incompleto. Apri il link nella tua email di conferma.",
+    "failureNotAvailable": "Questo indirizzo email non è più disponibile. Richiedi un nuovo cambio con un altro indirizzo.",
+    "failureGeneric": "Non è stato possibile confermare il cambio di email. Riprova più tardi.",
+    "btnGoToAccount": "Vai all’account",
+    "btnGoToLogin": "Vai al login",
     "btnBackHome": "Torna alla home"
   },
   "/registration/pending": {

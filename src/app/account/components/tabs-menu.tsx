@@ -53,6 +53,7 @@ import Separator from '@/components/separator';
 import { ActionButtonCopyToClipboard } from '@/components/common/action-button-copy-to-clipboard';
 import { menuSupportedLanguages } from '../../../domain/constants/menus/menu-supported-languages';
 import { SpokenLanguagesEditor } from './spoken-languages-editor';
+import { EmailChangeCard } from './email-change-card';
 import { normalizeSpokenLanguages } from '@/domain/constants/spoken-languages';
 import { JOB_BIO_MAX_LENGTH } from '@/infrastructure/clients/dtos/user/update-user.body.dto';
 import { cn } from '@/lib/utils';
@@ -1420,6 +1421,8 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
               </SettingsCard>
             </>
           )}
+
+          <EmailChangeCard pendingEmail={user.pendingEmail} />
 
           <SettingsCard title={t('tabAccountSectionAccountManagement')} icon={<IconLogout stroke={1.75} aria-hidden />}>
             <Button type="button" variant="outline" className="h-10 w-full rounded-xl px-4 sm:w-fit" onClick={handleLogoutClicked}>

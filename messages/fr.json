@@ -228,7 +228,20 @@
     "tabJobBio": "Bio",
     "tabJobBioPlaceholder": "A short description for your FreestyleActs profile.",
     "tabGeneralWffaId": "WFFA ID {id}",
-    "tabGeneralWffaIdTooltip": "Assigned by the WFFA and cannot be changed"
+    "tabGeneralWffaIdTooltip": "Assigned by the WFFA and cannot be changed",
+    "emailChangeSectionTitle": "Adresse e-mail",
+    "emailChangeDescription": "Modifiez l’adresse e-mail de votre compte. Nous envoyons un lien de confirmation à la nouvelle adresse. Votre adresse actuelle reste active jusqu’à la confirmation.",
+    "emailChangePending": "Confirmation en attente pour {email}. Ouvrez le lien dans cet e-mail dans les 24 heures.",
+    "emailChangeLblNewEmail": "Nouvelle adresse e-mail",
+    "emailChangeLblCurrentPassword": "Mot de passe actuel",
+    "emailChangeBtnSubmit": "Changer l’adresse e-mail",
+    "emailChangeBtnResend": "Envoyer un nouveau lien de confirmation",
+    "emailChangeToastRequested": "E-mail de confirmation envoyé à la nouvelle adresse.",
+    "emailChangeErrInvalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "emailChangeErrMissingPassword": "Veuillez saisir votre mot de passe actuel.",
+    "emailChangeErrWrongPassword": "Le mot de passe actuel est incorrect.",
+    "emailChangeErrNotAvailable": "Cette adresse e-mail n’est pas disponible.",
+    "emailChangeErrGeneric": "La demande de changement d’adresse e-mail a échoué. Veuillez réessayer plus tard."
   },
   "/account/deleted": {
     "textGoodbye": "Au revoir !",
@@ -1334,6 +1347,18 @@
     "btnProceed": "Continuer",
     "successText": "Ton compte est confirmé. Tu peux maintenant te connecter.",
     "failureText": "Le lien de confirmation est invalide ou a expiré, ou le compte est déjà confirmé. Essaie de te connecter.",
+    "btnBackHome": "Retour à l’accueil"
+  },
+  "/email/change/confirm": {
+    "successTitle": "Adresse e-mail modifiée",
+    "successText": "Votre nouvelle adresse e-mail est confirmée. Vous pouvez maintenant vous connecter avec celle-ci.",
+    "failureTitle": "Changement d’adresse e-mail non confirmé",
+    "failureText": "Le lien de confirmation est invalide, a expiré ou a déjà été utilisé. Demandez un nouveau changement dans les paramètres de votre compte.",
+    "failureMissingToken": "Ce lien de confirmation est incomplet. Ouvrez le lien de votre e-mail de confirmation.",
+    "failureNotAvailable": "Cette adresse e-mail n’est plus disponible. Demandez un nouveau changement avec une autre adresse.",
+    "failureGeneric": "Le changement d’adresse e-mail n’a pas pu être confirmé. Veuillez réessayer plus tard.",
+    "btnGoToAccount": "Aller au compte",
+    "btnGoToLogin": "Aller à la connexion",
     "btnBackHome": "Retour à l’accueil"
   },
   "/registration/pending": {
