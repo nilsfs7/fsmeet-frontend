@@ -58,3 +58,23 @@ export function parseYearMonth(value: string): Date | null {
   const date = new Date(Number(match[1]), month - 1, Number(match[3] ?? 1));
   return isValidDate(date) ? date : null;
 }
+
+/** Local calendar date of a Date as YYYY-MM-DD, without converting to UTC. */
+export function toDateOnly(value: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return String(value.getFullYear()).padStart(4, '0') + '-' + pad(value.getMonth() + 1) + '-' + pad(value.getDate());
+}
+
+/**
+ * Birthday as a calendar date YYYY-MM-DD.
+ * Date-only strings are returned unchanged. A legacy ISO timestamp is the UTC
+ * instant of the local midnight of the birthday, so a UTC time of 12:00 or
+ * later belongs to the next calendar day.
+ */
+export function toBirthdayDateOnly(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  if (DATE_ONLY.test(value)) return value;
+  const instant = new Date(value);
+  if (Number.isNaN(instant.getTime())) return undefined;
+  return new Date(instant.getTime() + 12 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}

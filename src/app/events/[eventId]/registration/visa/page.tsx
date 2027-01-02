@@ -14,8 +14,8 @@ import { useTranslations } from 'next-intl';
 import { createVisaInvitationRequest } from '@/infrastructure/clients/event.client';
 import TextInput from '@/components/common/text-input';
 import { DatePicker } from '@/components/common/date-picker';
-import { startOfDay, subYears } from 'date-fns';
-import { toDate, toUtcIso } from '@/lib/date';
+import { subYears } from 'date-fns';
+import { toBirthdayDateOnly, toDate, toDateOnly } from '@/lib/date';
 import ComboBox from '@/components/common/combo-box';
 import { menuCountries } from '@/domain/constants/menus/menu-countries';
 import { getUser } from '@/infrastructure/clients/user.client';
@@ -111,7 +111,7 @@ export default function VisaInvitationRequest(props: { params: Promise<{ eventId
 
   const handleBirthdayChanged = (value: Date) => {
     if (value) {
-      setBirthday(toUtcIso(startOfDay(value)));
+      setBirthday(toDateOnly(value));
     }
   };
 
@@ -136,7 +136,7 @@ export default function VisaInvitationRequest(props: { params: Promise<{ eventId
         setLastName(user?.lastName ? user.lastName : '');
         setCountryCode(user?.countryCode ? user.countryCode : '');
         setPassportNumber('');
-        setBirthday(user?.birthday ? user.birthday : '');
+        setBirthday(user?.birthday ? (toBirthdayDateOnly(user.birthday) ?? '') : '');
       });
     }
   }, [session]);

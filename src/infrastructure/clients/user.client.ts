@@ -1,3 +1,4 @@
+import { toBirthdayDateOnly } from '@/lib/date';
 import { UserType } from '@/domain/enums/user-type';
 import { UserVerificationState } from '@/domain/enums/user-verification-state';
 import { JobProfileState } from '@/domain/enums/job-profile-state';
@@ -58,7 +59,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       jobOfferWalkActs: data.job?.offerWalkActs,
       jobOfferWorkshops: data.job?.offerWorkshops,
       jobBio: data.job?.bio ?? null,
-      birthday: data.private?.birthday,
+      birthday: toBirthdayDateOnly(data.private?.birthday),
       tShirtSize: data.private?.tShirtSize,
       houseNumber: data.private?.houseNumber,
       street: data.private?.street,
@@ -150,7 +151,7 @@ export async function getUsers(type?: UserType, gender?: Gender, countryCode?: s
       jobOfferWalkActs: data.job?.offerWalkActs,
       jobOfferWorkshops: data.job?.offerWorkshops,
       jobBio: data.job?.bio ?? null,
-      birthday: data.private?.birthday,
+      birthday: toBirthdayDateOnly(data.private?.birthday),
       tShirtSize: data.private?.tShirtSize,
       houseNumber: data.private?.houseNumber,
       street: data.private?.street,
@@ -266,7 +267,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.jobOfferWorkshops,
     user.jobBio?.trim() ? user.jobBio.trim() : null,
     new UpdatePrivateUserInfoBodyDto(
-      user.birthday,
+      toBirthdayDateOnly(user.birthday),
       //@ts-ignore TODO
       user.tShirtSize,
       user.houseNumber,
