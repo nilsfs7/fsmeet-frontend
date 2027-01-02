@@ -35,8 +35,8 @@ import SocialLink from '@/components/user/social-link';
 import { SocialPlatform } from '@/domain/enums/social-platform';
 import { menuFreestyleSinceWithUnspecified } from '@/domain/constants/menus/menu-freestyle-since';
 import { DatePicker } from '@/components/common/date-picker';
-import { startOfDay, subYears } from 'date-fns';
-import { toDate, toUtcIso } from '@/lib/date';
+import { subYears } from 'date-fns';
+import { toBirthdayDateOnly, toDate, toDateOnly } from '@/lib/date';
 import { menuTShirtSizesWithUnspecified } from '@/domain/constants/menus/menu-t-shirt-sizes';
 import { menuShowExperience } from '@/domain/constants/menus/menu-show-experience';
 import { menuJobPreferredTravelMethod } from '@/domain/constants/menus/menu-job-preferred-travel-method';
@@ -232,7 +232,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
       youTubeHandle: userInfo.youTubeHandle,
       website: websiteAdjusted,
       verificationState: userInfo.verificationState,
-      birthday: userInfo.birthday,
+      birthday: toBirthdayDateOnly(userInfo.birthday),
       tShirtSize: userInfo.tShirtSize,
       houseNumber: userInfo.houseNumber,
       street: userInfo.street,
@@ -368,7 +368,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
   const handleBirthdayChanged = (value: Date) => {
     if (value) {
       const newUserInfo = Object.assign({}, userInfo);
-      newUserInfo.birthday = toUtcIso(startOfDay(value));
+      newUserInfo.birthday = toDateOnly(value);
       setUserInfo(newUserInfo);
       cacheUserInfo(newUserInfo);
     }
@@ -982,7 +982,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
                 <FieldRow label={t('tabGeneralBirthday')} id="birthday" visibility="shared" visibilityTooltip={t('visibilityBirthday')}>
                   <div className={FIELD_CONTROL_TALL_INNER}>
                     <DatePicker
-                      date={userInfo.birthday ? toDate(userInfo.birthday) : undefined}
+                      date={userInfo.birthday ? toDate(toBirthdayDateOnly(userInfo.birthday) ?? userInfo.birthday) : undefined}
                       defaultMonth={subYears(new Date(), 20)}
                       fromDate={new Date(1970, 0, 1)}
                       toDate={subYears(new Date(), 6)}

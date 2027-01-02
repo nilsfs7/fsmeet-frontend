@@ -13,7 +13,6 @@ export type TrickDetails = {
   /** Side of the last revolution. Only for lowers with at least 1.5 revolutions. */
   lastInOut: TrickInOut | null;
   includesCrossover: boolean;
-  videoUrlYouTube: string | null;
 };
 
 export type Trick = TrickDetails & {
