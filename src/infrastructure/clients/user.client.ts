@@ -78,7 +78,6 @@ export async function getUser(username: string, session?: Session | null): Promi
       phoneNumber: data.private?.phoneNumber,
       stripeAccountId: data.private?.stripeAccountId,
       preferredLanguageCode: data.private?.preferredLanguageCode,
-      pendingEmail: data.private?.pendingEmail ?? null,
       wffaId: data.wffaId,
       isWffaMember: data.isWffaMember,
     };
@@ -320,7 +319,6 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.phoneCountryCode = user.private?.phoneCountryCode;
     user.phoneNumber = user.private?.phoneNumber;
     user.preferredLanguageCode = user.private?.preferredLanguageCode;
-    user.pendingEmail = user.private?.pendingEmail ?? null;
     user.spokenLanguages = normalizeSpokenLanguages(user.spokenLanguages);
     user.strongFoot = user.strongFoot ?? null;
 
@@ -621,10 +619,10 @@ export async function requestEmailChange(newEmail: string, password: string, ses
 }
 
 export async function confirmEmailChange(requestToken: string): Promise<void> {
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/users/email/change/confirm`;
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/users/email/change`;
 
   const response = await fetch(url, {
-    method: 'POST',
+    method: 'PATCH',
     body: JSON.stringify({ requestToken: requestToken }),
     headers: {
       ...defaultHeaders,

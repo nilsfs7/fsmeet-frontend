@@ -1422,7 +1422,7 @@ export const TabsMenu = ({ user }: ITabsMenu) => {
             </>
           )}
 
-          <EmailChangeCard pendingEmail={user.pendingEmail} />
+          <EmailChangeCard />
 
           <SettingsCard title={t('tabAccountSectionAccountManagement')} icon={<IconLogout stroke={1.75} aria-hidden />}>
             <Button type="button" variant="outline" className="h-10 w-full rounded-xl px-4 sm:w-fit" onClick={handleLogoutClicked}>

@@ -12,13 +12,12 @@ import { cn } from '@/lib/utils';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function EmailChangeCard({ pendingEmail }: { pendingEmail?: string | null }) {
+export function EmailChangeCard() {
   const t = useTranslations('/account');
   const { data: session } = useSession();
 
   const [newEmail, setNewEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [pending, setPending] = useState<string | null>(pendingEmail ?? null);
   const [emailError, setEmailError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
 
@@ -37,10 +36,9 @@ export function EmailChangeCard({ pendingEmail }: { pendingEmail?: string | null
     setSubmitting(true);
     try {
       await requestEmailChange(email, password, session);
-      setPending(email.toLowerCase());
       setNewEmail('');
       setPassword('');
-      toast.success(t('emailChangeToastRequested'));
+      toast.success(t('emailChangeToastRequested', { email: email.toLowerCase() }));
     } catch (error: any) {
       if (error instanceof EmailChangeError && error.status === 401) {
         toast.error(t('emailChangeErrWrongPassword'));
@@ -69,12 +67,6 @@ export function EmailChangeCard({ pendingEmail }: { pendingEmail?: string | null
         </div>
       </div>
 
-      {pending && (
-        <p className="rounded-xl bg-brand-soft px-3 py-2 text-sm text-foreground" data-testid="email-change-pending">
-          {t('emailChangePending', { email: pending })}
-        </p>
-      )}
-
       <div className="flex min-w-0 flex-col gap-4">
         <TextInput
           id="emailChangeNewEmail"
@@ -98,7 +90,7 @@ export function EmailChangeCard({ pendingEmail }: { pendingEmail?: string | null
           }}
         />
         <Button type="button" variant="action" className={cn(ctaActionButtonClassName, 'w-full sm:w-fit')} disabled={submitting || !newEmail || !password} onClick={handleSubmit}>
-          {pending ? t('emailChangeBtnResend') : t('emailChangeBtnSubmit')}
+          {t('emailChangeBtnSubmit')}
         </Button>
       </div>
     </section>

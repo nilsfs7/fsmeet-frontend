@@ -52,7 +52,6 @@ export type User = {
   phoneNumber?: string | null;
   stripeAccountId?: string;
   preferredLanguageCode?: string;
-  pendingEmail?: string | null;
   wffaId?: string;
   isWffaMember?: boolean;
 };
