@@ -78,6 +78,7 @@ export async function getUser(username: string, session?: Session | null): Promi
       phoneNumber: data.private?.phoneNumber,
       stripeAccountId: data.private?.stripeAccountId,
       preferredLanguageCode: data.private?.preferredLanguageCode,
+      pendingEmail: data.private?.pendingEmail ?? null,
       wffaId: data.wffaId,
       isWffaMember: data.isWffaMember,
     };
@@ -319,6 +320,7 @@ export async function updateUser(user: User, session: Session | null): Promise<U
     user.phoneCountryCode = user.private?.phoneCountryCode;
     user.phoneNumber = user.private?.phoneNumber;
     user.preferredLanguageCode = user.private?.preferredLanguageCode;
+    user.pendingEmail = user.private?.pendingEmail ?? null;
     user.spokenLanguages = normalizeSpokenLanguages(user.spokenLanguages);
     user.strongFoot = user.strongFoot ?? null;
 
@@ -589,4 +591,49 @@ export async function scheduleMapListingReminders(session: Session | null): Prom
 
   const error = await response.json();
   throw Error(error.message);
+}
+
+export class EmailChangeError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function requestEmailChange(newEmail: string, password: string, session: Session | null): Promise<void> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/users/email/change`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    body: JSON.stringify({ newEmail: newEmail, password: password }),
+    headers: {
+      ...defaultHeaders,
+      Authorization: `Bearer ${session?.user?.accessToken}`,
+    },
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: response.statusText }));
+    throw new EmailChangeError(response.status, Array.isArray(error.message) ? error.message.join(' ') : error.message);
+  }
+}
+
+export async function confirmEmailChange(requestToken: string): Promise<void> {
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1/users/email/change/confirm`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    body: JSON.stringify({ requestToken: requestToken }),
+    headers: {
+      ...defaultHeaders,
+    },
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: response.statusText }));
+    throw new EmailChangeError(response.status, Array.isArray(error.message) ? error.message.join(' ') : error.message);
+  }
 }

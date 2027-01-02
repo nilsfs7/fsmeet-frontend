@@ -25,6 +25,7 @@ export const routeRegistrationPending = '/registration/pending';
 export const routeLogin = '/login';
 export const routePasswordForgot = '/password/forgot';
 export const routePasswordPending = '/password/forgot/pending';
+export const routeEmailChangeConfirm = '/email/change/confirm';
 export const routeAds = '/ads';
 export const routeJobs = '/jobs';
 export const routeAccount = '/account';

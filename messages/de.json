@@ -228,7 +228,20 @@
     "tabJobBio": "Bio",
     "tabJobBioPlaceholder": "Kurze Beschreibung für dein FreestyleActs-Profil.",
     "tabGeneralWffaId": "WFFA-ID {id}",
-    "tabGeneralWffaIdTooltip": "Wird von der WFFA vergeben und kann nicht geändert werden"
+    "tabGeneralWffaIdTooltip": "Wird von der WFFA vergeben und kann nicht geändert werden",
+    "emailChangeSectionTitle": "E-Mail-Adresse",
+    "emailChangeDescription": "Ändere die E-Mail-Adresse deines Kontos. Wir senden einen Bestätigungslink an die neue Adresse. Deine bisherige Adresse bleibt aktiv, bis du bestätigt hast.",
+    "emailChangePending": "Bestätigung ausstehend an {email}. Öffne den Link in dieser E-Mail innerhalb von 24 Stunden.",
+    "emailChangeLblNewEmail": "Neue E-Mail-Adresse",
+    "emailChangeLblCurrentPassword": "Aktuelles Passwort",
+    "emailChangeBtnSubmit": "E-Mail-Adresse ändern",
+    "emailChangeBtnResend": "Neuen Bestätigungslink senden",
+    "emailChangeToastRequested": "Bestätigungs-E-Mail an die neue Adresse gesendet.",
+    "emailChangeErrInvalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "emailChangeErrMissingPassword": "Bitte gib dein aktuelles Passwort ein.",
+    "emailChangeErrWrongPassword": "Das aktuelle Passwort ist falsch.",
+    "emailChangeErrNotAvailable": "Diese E-Mail-Adresse ist nicht verfügbar.",
+    "emailChangeErrGeneric": "Die Änderung der E-Mail-Adresse konnte nicht angefragt werden. Bitte versuche es später erneut."
   },
   "/account/deleted": {
     "textGoodbye": "Mach's gut!",
@@ -1334,6 +1347,18 @@
     "btnProceed": "Fortfahren",
     "successText": "Dein Konto ist bestätigt. Du kannst dich jetzt anmelden.",
     "failureText": "Der Bestätigungslink ist ungültig oder abgelaufen, oder das Konto ist bereits bestätigt. Versuche dich anzumelden.",
+    "btnBackHome": "Zur Startseite"
+  },
+  "/email/change/confirm": {
+    "successTitle": "E-Mail-Adresse geändert",
+    "successText": "Deine neue E-Mail-Adresse ist bestätigt. Du kannst dich jetzt damit einloggen.",
+    "failureTitle": "E-Mail-Änderung nicht bestätigt",
+    "failureText": "Der Bestätigungslink ist ungültig, abgelaufen oder wurde bereits verwendet. Fordere in deinen Kontoeinstellungen eine neue Änderung an.",
+    "failureMissingToken": "Dieser Bestätigungslink ist unvollständig. Öffne den Link aus deiner Bestätigungs-E-Mail.",
+    "failureNotAvailable": "Diese E-Mail-Adresse ist nicht mehr verfügbar. Fordere eine neue Änderung mit einer anderen Adresse an.",
+    "failureGeneric": "Die Änderung der E-Mail-Adresse konnte nicht bestätigt werden. Bitte versuche es später erneut.",
+    "btnGoToAccount": "Zum Konto",
+    "btnGoToLogin": "Zum Login",
     "btnBackHome": "Zur Startseite"
   },
   "/registration/pending": {
