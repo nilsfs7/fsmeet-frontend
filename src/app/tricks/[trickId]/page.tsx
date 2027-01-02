@@ -17,7 +17,6 @@ import { Action } from '@/domain/enums/action';
 import type { Trick } from '@/domain/types/trick';
 import { formatDecimal } from '@/functions/format-decimal';
 import { getTrickpediaAccess } from '@/functions/get-trickpedia-access';
-import { getYouTubeVideoId } from '@/functions/youtube';
 import { getTrick, getTrickAcceptance, getTrickRating } from '@/infrastructure/clients/trickpedia.client';
 import { htmlLangForLocale } from '@/i18n/locales';
 import { buildTrickJsonLd } from '@/lib/json-ld';
@@ -53,15 +52,13 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const title = trick.shortName ? `${trick.name} (${trick.shortName})` : trick.name;
   const description = await getDescription(trick);
   const url = `${routeTricks}/${trick.id}`;
-  const youTubeVideoId = getYouTubeVideoId(trick.videoUrlYouTube);
-  const images = youTubeVideoId ? [`https://i.ytimg.com/vi/${youTubeVideoId}/hqdefault.jpg`] : undefined;
 
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title, description, url, images, ...(trick.videoUrl ? { videos: [trick.videoUrl] } : {}) },
-    twitter: { card: images ? 'summary_large_image' : 'summary', title, description, images },
+    openGraph: { type: 'article', title, description, url, ...(trick.videoUrl ? { videos: [trick.videoUrl] } : {}) },
+    twitter: { card: 'summary', title, description },
   };
 }
 
@@ -91,7 +88,7 @@ export default async function TrickPage(props: PageProps) {
 
           <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start">
             <section aria-label={t('videoTitle')} className="min-w-0">
-              {trick.videoUrl || trick.videoUrlYouTube ? (
+              {trick.videoUrl ? (
                 <TrickVideos trick={trick} />
               ) : (
                 <div className="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-border px-4 text-center text-sm text-muted-foreground">{t('videoNone')}</div>

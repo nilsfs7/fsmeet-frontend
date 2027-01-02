@@ -9,8 +9,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { TrickState } from '@/domain/enums/trickpedia/trick-state';
 import type { Trick } from '@/domain/types/trick';
 import {
-  deleteTrickProposalVideo,
-  deleteTrickVideo,
   updateTrick,
   updateTrickProposal,
   updateTrickProposalVideo,
@@ -33,9 +31,9 @@ export function EditTrickDialog({ trick, open, onClose }: IEditTrickDialog) {
 
   const isProposal = trick.state === TrickState.PROPOSED;
 
-  const handleSubmit = async ({ details, difficulty, video, removeVideo }: TrickFormValues) => {
+  const handleSubmit = async ({ details, difficulty, video }: TrickFormValues) => {
     try {
-      // a new video is uploaded first, so that the YouTube link can be cleared afterwards
+      // a new video is uploaded first, because a trick must always have a video
       if (video) {
         if (isProposal) await updateTrickProposalVideo(trick.id, video, session);
         else await updateTrickVideo(trick.id, video, session);
@@ -45,12 +43,6 @@ export function EditTrickDialog({ trick, open, onClose }: IEditTrickDialog) {
         await updateTrickProposal(trick.id, { ...details, ...(difficulty !== null && difficulty !== trick.difficulty ? { difficulty } : {}) }, session);
       } else {
         await updateTrick(trick.id, details, session);
-      }
-
-      // the video is deleted last, so that a new YouTube link is stored before
-      if (!video && removeVideo) {
-        if (isProposal) await deleteTrickProposalVideo(trick.id, session);
-        else await deleteTrickVideo(trick.id, session);
       }
       onClose();
     } catch (error: any) {

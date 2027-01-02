@@ -28,7 +28,7 @@ export function TrickCard({ trick }: { trick: Trick }) {
               {formatDecimal(trick.revolutions, locale)}
             </span>
           )}
-          {(trick.videoUrl || trick.videoUrlYouTube) && <IconVideo className="h-4 w-4" stroke={1.75} role="img" aria-label={t('hasVideo')} />}
+          {trick.videoUrl && <IconVideo className="h-4 w-4" stroke={1.75} role="img" aria-label={t('hasVideo')} />}
         </div>
       </div>
 
